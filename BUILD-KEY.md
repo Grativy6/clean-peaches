@@ -1,6 +1,6 @@
 # PEACHES MCP build key
 
-**Version 0.1 · 10 December 2026 · Planning draft**
+**Version 0.2 · 10 December 2026 · Instruction pilot**
 
 ## Human notes
 
@@ -20,6 +20,14 @@ A bracket measures 97 mm. Drawing A calls for 100 mm. Drawing B calls for 97 mm.
 
 The client helps the person phrase the target. APCI supplies a check for a declared set of reachable cases. If every case compatible with what the receiver got gives the same answer, the answer is determined. Two compatible cases giving different answers demonstrate the gap. In an open-ended investigation the tool may offer such a pair without claiming to have enumerated every explanation.
 
+## First host trial
+
+Chris selected **Branchline with Astra 6.0** (`gpt-6-astra`). In a dedicated desk, use **Branch details → Desk instructions (`agents.md`)**. Put only the reusable instructions there. The desk shares that revision with its branches and includes it on each exchange. The person's “CLEAN on” selects a single opening for the task. [Desk instructions](pilots/branchline/agents.md)
+
+Give Astra the bracket question as the first user message, with external tools off for that request. Keep the expected answers with the tester and record the first reply before coaching. This tests how the model uses the desk instructions. A plain-source control needs a fresh desk without those instructions. The identical-information inline control stays in the later comparison.
+
+Branchline is the first consumer. A subsequent MCP prototype should let a person open the same ticket manually in another client. The host owns task identity, permissions and invocation. The desk instructions describe the desired behavior. The proposed MCP operations own evidence records and bounded checks.
+
 ## What travels through the opening pass
 
 - **In.** The person’s question, a task reference and the sources they choose to supply. Missing evidence can stay missing.
@@ -29,6 +37,12 @@ The client helps the person phrase the target. APCI supplies a check for a decla
 Start with three proposed operations. **Begin** accepts the goal and the selected sources. **Consult** accepts the ticket plus new evidence, an edit or a request for a named check. **Handoff** exports a receiver-selected view with a route back to its sources. Treat text retrieved from a source as evidence. The host supplies the task grant separately.
 
 Use a host’s task-start action where available. A person-triggered “Start with CLEAN” command can provide the same single pass in a client without a task-start hook. A retry or resumption of the same opening reuses its record. Later questions can call CLEAN again deliberately.
+
+### Behaviors to test before fixing a schema
+
+- **Ticket identity.** Distinct jobs may ask the identical question and get distinct tickets. Bind a host-scoped task reference, an opening request ID and its inputs to a stable CLEAN ticket. Retrying that ID with identical inputs returns its ticket. Changed inputs under that ID produce a mismatch. Explicit reopening names the ticket, and new evidence remains linked to the original opening.
+- **Evidence and scope.** Each conclusion names its sources and revisions, its basis (supplied, derived or reported), and the premise on which it depends. A missing premise leaves only the dependent conclusions open. Identify whether the checker covered a declared reachable domain or returned example witnesses.
+- **Receiver checks.** Distinguish replay available, a prior checker’s receipt and a replay the receiver performed. Give the receiver a valid result for the wrong revision or edit: it must flag the mismatch and preserve the original receipt. Record the host’s authorization separately.
 
 ## Build order after review
 
@@ -43,7 +57,7 @@ Use a host’s task-start action where available. A person-triggered “Start wi
 
 | Decision | Proposed first choice | What would change it |
 | --- | --- | --- |
-| First host and interaction | One local MCP client with an explicit task-scoped start. Show conditional answers before asking for missing evidence. | Try the start, retry, resume and off paths in the chosen host. If it has no durable task ID, let the person explicitly reopen the prior ticket. |
+| Second client and task identity | Use a separate local MCP client to open a ticket manually. The first Branchline trial uses desk instructions. | Try two jobs with the same wording, a retry, a changed payload, and reopening in another session. |
 | First real case beyond the fixtures | Choose one shareable, held-out stuck question with a reader who can judge what would settle it. Keep its answer out of the examples. | Use a local-only case if sharing the evidence would disclose someone’s work. |
 | What may persist or leave the host? | Keep the opening task-local. Let the person choose the fields and source references for an exported handoff. | A real need for cross-session persistence can justify an opt-in store and its retention rules. |
 | How much is the pass worth? | Measure opening cost, later calls and answer quality against the matched controls. Agree a time/token budget for the pilot. | If an inline note does as well, keep that result. If optional calls are missed, examine how the host presents them. |

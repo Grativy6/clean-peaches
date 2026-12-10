@@ -4,4 +4,4 @@
 
 `lean-peaches` is the mathematical translator. CLEAN can consult its Rust reader, worksheet and Lean checks when a question calls for them. [Mathematical artifact](https://github.com/Grativy6/lean-peaches)
 
-**Planning, December 2026.** The build key gives the first conversation to test, the proposed implementation order, and the decisions still open for review. [Open the build key](BUILD-KEY.md) · [Project and source map](MAP.md)
+**Instruction pilot, December 2026.** The first host is Branchline with Astra 6.0. A dedicated desk can try the opening through its instruction editor. The build key also describes how to test a future MCP implementation separately. [Open the build key](BUILD-KEY.md) · [Workshop desk instructions](pilots/branchline/agents.md) · [Project and source map](MAP.md)
