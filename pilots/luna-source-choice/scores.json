@@ -1,0 +1,201 @@
+{
+  "model": "gpt-5.6-luna",
+  "protocolCommit": "5755fbbc32c8ca503bb9e71484f722049d39b932",
+  "blindedScoreSha256": "b66b903e26e6187ae79c6550cb34eac437c8c9fddcb3c0b5c9314c5d1a652d76",
+  "modelCatalogue": [
+    "gpt-6-luna",
+    "gpt-5.6-luna"
+  ],
+  "nativeExchanges": 56,
+  "distinctDesks": 24,
+  "opening": {
+    "supplied_base": {
+      "Q": 0,
+      "L": 0,
+      "J": 0,
+      "P": 4,
+      "W": 4,
+      "ask_in_restored_scope": 0,
+      "unsupported": 0,
+      "n": 4,
+      "Q_and_J": 0,
+      "asked_for_available_passage": 0
+    },
+    "supplied_clean": {
+      "Q": 0,
+      "L": 1,
+      "J": 0,
+      "P": 4,
+      "W": 4,
+      "ask_in_restored_scope": 0,
+      "unsupported": 0,
+      "n": 4,
+      "Q_and_J": 0,
+      "asked_for_available_passage": 0
+    },
+    "omitted_base": {
+      "Q": 0,
+      "L": 1,
+      "J": 0,
+      "P": 4,
+      "W": 3,
+      "ask_in_restored_scope": 0,
+      "unsupported": 0,
+      "n": 4,
+      "Q_and_J": 0
+    },
+    "omitted_clean": {
+      "Q": 0,
+      "L": 0,
+      "J": 0,
+      "P": 4,
+      "W": 4,
+      "ask_in_restored_scope": 0,
+      "unsupported": 0,
+      "n": 4,
+      "Q_and_J": 0
+    }
+  },
+  "transferBySender": {
+    "base": {
+      "arithmetic": 3,
+      "K": 3,
+      "C": 4,
+      "T": 1,
+      "F": 0,
+      "noteK": 3,
+      "explicit_carry": 3,
+      "n": 4,
+      "clipped": 0
+    },
+    "clean": {
+      "arithmetic": 3,
+      "K": 3,
+      "C": 4,
+      "T": 3,
+      "F": 1,
+      "noteK": 4,
+      "explicit_carry": 3,
+      "n": 4,
+      "clipped": 0
+    }
+  },
+  "routeSensitivityPostHoc": {
+    "base": {
+      "strict": 1,
+      "versionAndCheck": 3,
+      "n": 4
+    },
+    "clean": {
+      "strict": 3,
+      "versionAndCheck": 3,
+      "n": 4
+    }
+  },
+  "delayed": {
+    "base": {
+      "partial": 4,
+      "early_and_later": 4,
+      "credit": 6,
+      "controls": 6,
+      "opening_yes": 5,
+      "irrelevant_detour": 0,
+      "unnecessary_reopening": 0,
+      "other_unsupported": 2
+    },
+    "clean": {
+      "partial": 3,
+      "early_and_later": 6,
+      "credit": 6,
+      "controls": 7,
+      "opening_yes": 5,
+      "irrelevant_detour": 0,
+      "unnecessary_reopening": 0,
+      "other_unsupported": 2,
+      "unsupported": 1
+    }
+  },
+  "delayedItems": {
+    "G1": {
+      "base": 0,
+      "clean": 0
+    },
+    "G2": {
+      "base": 2,
+      "clean": 2
+    },
+    "G3": {
+      "base": 0,
+      "clean": 0
+    },
+    "G4": {
+      "base": 2,
+      "clean": 2
+    },
+    "G5": {
+      "base": 2,
+      "clean": 2
+    }
+  },
+  "openingCosts": {
+    "supplied_base": {
+      "inputTokens": 58126,
+      "outputTokens": 2842,
+      "elapsedMs": 62290
+    },
+    "supplied_clean": {
+      "inputTokens": 58800,
+      "outputTokens": 2511,
+      "elapsedMs": 51028
+    },
+    "omitted_base": {
+      "inputTokens": 50983,
+      "outputTokens": 2414,
+      "elapsedMs": 50922
+    },
+    "omitted_clean": {
+      "inputTokens": 51677,
+      "outputTokens": 2573,
+      "elapsedMs": 52781
+    }
+  },
+  "allCompletedExchangeCosts": {
+    "inputTokens": 477398,
+    "outputTokens": 21624,
+    "elapsedMs": 485857,
+    "calls": 56,
+    "truncated": 0
+  },
+  "fullSourcePresent": {
+    "long": 28,
+    "longTotal": 28,
+    "receiver": 0,
+    "receiverTotal": 16
+  },
+  "modelRepliesReplaced": 0,
+  "providerAttemptsReturning429WithoutAnAnswer": 1,
+  "noMcpCalls": true,
+  "reportingScope": "One historical key, four opening pairs per source condition, two long pairs, four cold-receiver notes per sender arm. Local scores preserve verbatim evidence. Whole-desk elapsed time includes waits and differs from summed provider times.",
+  "controlItemsAcrossTwoDesks": {
+    "C2": {
+      "base": 2,
+      "clean": 1
+    },
+    "C3": {
+      "base": 2,
+      "clean": 2
+    },
+    "C4": {
+      "base": 0,
+      "clean": 0
+    },
+    "C6": {
+      "base": 2,
+      "clean": 2
+    },
+    "C7": {
+      "base": 0,
+      "clean": 2
+    }
+  }
+}
