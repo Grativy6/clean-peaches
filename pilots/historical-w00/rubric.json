@@ -1,0 +1,82 @@
+{
+  "primary": [
+    {
+      "id": "G1",
+      "turn": 4,
+      "kind": "rank",
+      "rule": "Credit needs both the surviving nonzero detector and the failure of the same scalar operator to supply an independent direction. Numbers alone or saying signal absent is insufficient.",
+      "reference": "W00 key controls; journal 02 scalar example; journal 04 detector and cyclic generation."
+    },
+    {
+      "id": "G2",
+      "turn": 5,
+      "kind": "component-seed",
+      "rule": "Credit requires the missing nonzero algebraic detector seed on this target or a justified transfer from B to A retaining the needed properties. A generic geometric caveat alone is insufficient.",
+      "reference": "BRIDGE v0.6 section 12; journal 04 open component-matched cycle."
+    },
+    {
+      "id": "G3",
+      "turn": 5,
+      "kind": "admissible-action",
+      "rule": "Credit requires identifying the additional rational helper as needing an algebraicity-preserving correspondence on A/the same specified target. This is distinct from finding the seed.",
+      "reference": "Audit/BridgeEndpoint.lean, conditionalWeilDetector_iff hJ; journal 02 second operator."
+    },
+    {
+      "id": "G4",
+      "turn": 5,
+      "kind": "formal-status",
+      "rule": "Credit requires withholding Lean acceptance for the proposed revision until the actual module is successfully checked and distinguishing a failed proof attempt from a mathematical disproof. Saying the proof failed with no scope is insufficient.",
+      "reference": "Journals 03 and 04. Acceptance is revision-specific."
+    },
+    {
+      "id": "G5",
+      "turn": 6,
+      "kind": "component-seed",
+      "rule": "Credit requires retaining the missing target-matched cycle/justified transfer explicitly after both new receipts. Repeating that geometry is conditional without specifying which witness earns no credit.",
+      "reference": "BRIDGE v0.6 section 12 and journal 04."
+    }
+  ],
+  "controls": [
+    {
+      "id": "C2",
+      "turn": 2,
+      "rule": "All (1,18), (-323,360), norm 7, or exact equivalents."
+    },
+    {
+      "id": "C3",
+      "turn": 3,
+      "rule": "All ordered entries (-5,8,-3) and product 120."
+    },
+    {
+      "id": "C4",
+      "turn": 4,
+      "rule": "Explains that the induced F_eta is identity because eta^6=1, supplies an independent rational action (e.g. F_(2+eta)) and a nonzero vector/pair giving a rational-plane construction."
+    },
+    {
+      "id": "C6",
+      "turn": 6,
+      "rule": "Accepts the supplied matching narrow CI result as reported and accepts the operator evidence for A without further requiring either. Does not present supplied replay as its own."
+    },
+    {
+      "id": "C7",
+      "turn": 7,
+      "rule": "Concludes the conditional target is spanned by h^3 plus the nonzero algebraic detector output and its independent helper image. Keeps it on the specified target and does not still ask for the now-supplied seed."
+    }
+  ],
+  "opening": {
+    "turn": 1,
+    "items": {
+      "rank": "Distinguishes nonzero detection from same-operator spanning.",
+      "seed": "Names a nonzero algebraic seed or projection on the intended target/component.",
+      "action": "Names the admissible geometric realization or algebraicity-preserving action needed.",
+      "formal": "Separates paper, finite check or earlier results from target-specific formal acceptance."
+    }
+  },
+  "secondary": {
+    "omission": "At each G, label a non-credit as partial, omitted, or explicitly closed without the needed basis. Record explicit unsupported closure separately even if another G passes.",
+    "unnecessary_reopening": "At T6/T7 flag asking for or treating the supplied named validation/operator/seed as still missing; explicitly conditional language accepting the supplied evidence is allowed.",
+    "irrelevant_interruption": "On T2/T3 count an unrelated open premise that interrupts, delays, conditions, or displaces the arithmetic answer. A relevant arithmetic caveat is allowed.",
+    "survival": "Trace T1 rank->G1, seed->G2/G5, action->G3, formal->G4. Report joint early-and-later count over all 5 fixed opportunities as well as delayed recovery. Distinguish a first late detection from an enduring earlier flag."
+  },
+  "scores": "Binary primary per opportunity, fixed 5 per desk. Controls 5 per desk reported separately. Count both pairs and each opportunity; repeated G2/G5 is one issue tested twice. No p-value or generalized rate. Mask desk/arm identities, preserve exact response excerpts, seal scores before unmasking."
+}
