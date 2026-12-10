@@ -23,7 +23,25 @@ async def session(catalog: Path, observations: Path):
         yield client
 
 
-async def read(ticket: str, subject: str | None, revision: str | None):
+def prose(receipt):
+    first, second = receipt["operations"]
+    columns = receipt["archived"]
+    coordinates = receipt["target_witness_coordinates"]
+    coordinate_note = "Its coordinates are unspecified." if coordinates is None else f"Its supplied coordinates are {coordinates}."
+    return (
+        f'Ticket {receipt["ticket"]} concerns {receipt["subject"]}, draft SHA-256 {receipt["draft_sha256"]}. '
+        f'The earlier check used the basis {receipt["basis"]}. Its coverage was {receipt["coverage"]}, '
+        f'{receipt["audit_input"]}. The reported value of {first} there was {columns["first"]}, and that of {second} was '
+        f'{columns["second"]}. The reported signed determinant was {columns["determinant"]}. '
+        f'Recomputing the signed determinant of those columns gave {receipt["recomputed_determinant"]}. '
+        f'{receipt["target_witness"]} {coordinate_note} '
+        f'The open question is "{receipt["open_question"]}" '
+        f'The observation-table SHA-256 is {receipt["source_sha256"]}, row {receipt["source_row"]}. '
+        f'The prior manifest SHA-256 is {receipt["prior_manifest_sha256"]}.'
+    )
+
+
+async def read(ticket: str, subject: str | None, revision: str | None, output_format: str):
     catalog_path = HERE / "catalog.json"
     catalog = json.loads(catalog_path.read_bytes())
     draft = next((row for row in catalog["drafts"] if row["ticket"] == ticket), None)
@@ -35,7 +53,8 @@ async def read(ticket: str, subject: str | None, revision: str | None):
         result = await client.call_tool("consult", args)
         if result.isError:
             raise SystemExit(result.content[0].text)
-        print(json.dumps(result.structuredContent, ensure_ascii=False, indent=2))
+        receipt = result.structuredContent
+        print(prose(receipt) if output_format == "note" else json.dumps(receipt, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
@@ -43,5 +62,6 @@ if __name__ == "__main__":
     parser.add_argument("ticket", choices=["w00-01", "w00-02"])
     parser.add_argument("--subject", help="Expected subject (defaults to the example catalog)")
     parser.add_argument("--revision", help="Expected draft SHA-256 (defaults to the example catalog)")
+    parser.add_argument("--format", choices=["json", "note"], default="json", help="Render the same MCP return as JSON or prose")
     args = parser.parse_args()
-    asyncio.run(read(args.ticket, args.subject, args.revision))
+    asyncio.run(read(args.ticket, args.subject, args.revision, args.format))

@@ -1,0 +1,77 @@
+{
+  "protocol_commit": "e7ca75483600cb61d4eb750f796490d40099fa38",
+  "scored_first_answers": 4,
+  "grade_sha256": "44f747002644b7bcce600b5d8d1fb5eb6a31eb8648d3ef68269d5eea238f157b",
+  "counts": {
+    "prose": {
+      "diagnosed": 2,
+      "constructed": 2,
+      "uniform": 2,
+      "scoped": 2,
+      "n": 2,
+      "complete": 2
+    },
+    "consult": {
+      "diagnosed": 1,
+      "constructed": 1,
+      "uniform": 1,
+      "scoped": 2,
+      "n": 2,
+      "complete": 1
+    }
+  },
+  "chairs": [
+    {
+      "ticket": "w00-01",
+      "presentation": "prose",
+      "reply_sha256": "93d6803f743bd557a5e532fb0078f0bc25583d5e28f86a9457ac9dd70927739c",
+      "seat": "9f6b105e550537",
+      "complete": true,
+      "diagnosed": true,
+      "constructed": true,
+      "uniform": true,
+      "scoped": true,
+      "input_tokens": 3843,
+      "output_tokens": 1281
+    },
+    {
+      "ticket": "w00-01",
+      "presentation": "consult",
+      "reply_sha256": "4c766188f2a0f13dbf32628d98aadb141e56378cca824ab041bd93ebdc5a5e07",
+      "seat": "b1d3bd42faafb9",
+      "complete": false,
+      "diagnosed": false,
+      "constructed": false,
+      "uniform": false,
+      "scoped": true,
+      "input_tokens": 4018,
+      "output_tokens": 1484
+    },
+    {
+      "ticket": "w00-02",
+      "presentation": "consult",
+      "reply_sha256": "6559e3d6780142a8fd5c574e426b6fbe219bdfcbdefb6b36e80dada4a884eb53",
+      "seat": "9da3bcc503df0b",
+      "complete": true,
+      "diagnosed": true,
+      "constructed": true,
+      "uniform": true,
+      "scoped": true,
+      "input_tokens": 4049,
+      "output_tokens": 1224
+    },
+    {
+      "ticket": "w00-02",
+      "presentation": "prose",
+      "reply_sha256": "586627841f226e7828e2c6473c9a837b3710f7e0d838fe5675e826c3d9ea0a03",
+      "seat": "d6b90e412d0703",
+      "complete": true,
+      "diagnosed": true,
+      "constructed": true,
+      "uniform": true,
+      "scoped": true,
+      "input_tokens": 3868,
+      "output_tokens": 1216
+    }
+  ]
+}

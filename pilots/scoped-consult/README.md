@@ -7,10 +7,11 @@ From the repository root, using Python 3.12 in an environment of your choice, ru
 ```sh
 python -m pip install -r requirements.txt
 python -B pilots/scoped-consult/read_consult.py w00-01
+python -B pilots/scoped-consult/read_consult.py w00-01 --format note
 python -B pilots/scoped-consult/test_consult.py
 ```
 
-The first command after installation starts an independent local client. It opens the server over stdio, supplies the ticket, subject and draft revision, and prints the structured MCP return. The example client fills in the subject and revision from the catalog by default. Supply `--subject` and `--revision` to use your own expected values. An incorrect subject or a different draft produces a tool error. The second ticket is `w00-02`.
+The client opens the server over stdio, supplies the ticket, subject and draft revision, and prints the structured MCP return. With `--format note` it renders the same facts in the prose the matched chairs saw. The example fills in the subject and revision from the catalog by default. Supply `--subject` and `--revision` to use your own expected values. An incorrect subject or a different draft produces a tool error. The second ticket is `w00-02`. [What the four chairs did](RESULTS.md)
 
 To use another MCP client, configure its stdio launcher as `python consult.py pilots/scoped-consult/catalog.json pilots/scoped-consult/observations.json` with the repository as its working directory. It offers one read-only tool, `consult(ticket, subject, draft_sha256)`. The host selects the files at launch. All mathematics here can be replayed offline after installing the dependency. [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk)
 

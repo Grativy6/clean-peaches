@@ -1,6 +1,8 @@
 # PEACHES MCP
 
-`clean-peaches` is the proposed task-opening companion for AI clients using the Model Context Protocol (MCP). A person starts a task with CLEAN on. The model gets one pass to establish the question, give any answer the evidence already supports, and name the missing fact that would change the answer. The tool then stays in the model’s pocket.
+`clean-peaches` is an experimental companion for AI clients using the Model Context Protocol (MCP). A person starts a task with CLEAN on. The opening design gives the model one pass to establish the question, answer what the evidence supports, and name the missing fact that would change the answer. The tool then stays in the model’s pocket.
+
+**Try Consult.** The local stdio prototype returns the measured columns for one draft, recomputes their determinant, and keeps the actual witness’s unknown coordinates separate from the checker’s test input. One of two fresh Luna chairs finished the general proof from the structured return. Both chairs given the same facts in prose finished it. [Run the example](pilots/scoped-consult/README.md) · [Read the four outcomes](pilots/scoped-consult/RESULTS.md)
 
 `lean-peaches` is the mathematical translator. CLEAN can consult its Rust reader, worksheet and Lean checks when a question calls for them. [Mathematical artifact](https://github.com/Grativy6/lean-peaches)
 

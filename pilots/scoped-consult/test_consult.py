@@ -44,8 +44,8 @@ class ConsultTests(unittest.IsolatedAsyncioTestCase):
                 self.assertTrue((await client.call_tool("consult", query)).isError)
 
             rows = json.loads(source)
-            case = rows[query_row := catalog["drafts"][-1]["row"]]
-            case.update(first=[2, -3], second=[-4, 5], determinant=-2)
+            query_row = catalog["drafts"][-1]["row"]
+            rows[query_row].update(first=[2, -3], second=[-4, 5], determinant=-2)
             for reported, fails in [(-2, False), (2, True)]:
                 rows[query_row]["determinant"] = reported
                 data = json.dumps(rows).encode("utf-8")
