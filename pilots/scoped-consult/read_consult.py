@@ -1,4 +1,4 @@
-"""Small independent MCP client for the two archived W00 drafts."""
+"""Read one named draft through the independent local Consult client."""
 
 import argparse
 import asyncio
@@ -41,15 +41,15 @@ def prose(receipt):
     )
 
 
-async def read(ticket: str, subject: str | None, revision: str | None, output_format: str):
-    catalog_path = HERE / "catalog.json"
+async def read(ticket: str, subject: str | None, revision: str | None, output_format: str,
+               *, catalog_path: Path = HERE / "catalog.json", observations: Path = HERE / "observations.json"):
     catalog = json.loads(catalog_path.read_bytes())
     draft = next((row for row in catalog["drafts"] if row["ticket"] == ticket), None)
     if draft is None:
-        raise SystemExit("Unknown ticket in this fixture")
+        raise SystemExit("Unknown ticket in the selected catalog")
     args = {"ticket": ticket, "subject": subject if subject is not None else catalog["subject"],
             "draft_sha256": revision if revision is not None else draft["revision"]}
-    async with session(catalog_path, HERE / "observations.json") as client:
+    async with session(catalog_path, observations) as client:
         result = await client.call_tool("consult", args)
         if result.isError:
             raise SystemExit(result.content[0].text)
@@ -59,9 +59,12 @@ async def read(ticket: str, subject: str | None, revision: str | None, output_fo
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("ticket", choices=["w00-01", "w00-02"])
+    parser.add_argument("ticket", help="Ticket in the selected catalog")
+    parser.add_argument("--catalog", type=Path, default=HERE / "catalog.json", help="Host-selected draft catalog")
+    parser.add_argument("--observations", type=Path, default=HERE / "observations.json", help="Observation table bound to that catalog")
     parser.add_argument("--subject", help="Expected subject (defaults to the example catalog)")
     parser.add_argument("--revision", help="Expected draft SHA-256 (defaults to the example catalog)")
     parser.add_argument("--format", choices=["json", "note"], default="json", help="Render the same MCP return as JSON or prose")
     args = parser.parse_args()
-    asyncio.run(read(args.ticket, args.subject, args.revision, args.format))
+    asyncio.run(read(args.ticket, args.subject, args.revision, args.format,
+                     catalog_path=args.catalog, observations=args.observations))

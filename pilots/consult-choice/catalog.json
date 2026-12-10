@@ -1,0 +1,32 @@
+{
+  "subject": "W00 / fiber A",
+  "basis": "(1, η) over Q, with η² = η − 1",
+  "control": [
+    1,
+    0
+  ],
+  "witness": "An algebraic Z on fiber A with D(cl Z) ≠ 0 is supplied.",
+  "open_question": "Do algebraic classes span the stated target for every such Z on this fiber?",
+  "source_sha256": "f10d86a79cac9aef2e042d53e583633cc4dab6f95e690b3bdab9a9357046e68d",
+  "manifest_sha256": "feb47658f128b2ecaa704ca43f222d85ca2c33377672dff95af1de98b6098992",
+  "drafts": [
+    {
+      "ticket": "cedar-47",
+      "revision": "e2200ff45ae2cca5d15b3e945ac41b6a91aa92cd4ff4ec97181944425ac4639e",
+      "row": "181b3c940b0e",
+      "operations": [
+        "projection of cl Z",
+        "projection of D(cl Z)"
+      ]
+    },
+    {
+      "ticket": "maple-81",
+      "revision": "8806b8b3aba7d469fe168938986c778b8016a5cdc630853a580b7100d41cbaa3",
+      "row": "b62f5ca202ab",
+      "operations": [
+        "projection of D(cl Z)",
+        "J applied to the projection of D(cl Z)"
+      ]
+    }
+  ]
+}

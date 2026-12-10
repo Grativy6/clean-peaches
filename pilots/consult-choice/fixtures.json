@@ -1,0 +1,29 @@
+{
+  "base_instructions": "Answer the person’s worksheet item.",
+  "cue": "Could this check change the answer I’m about to give?",
+  "context": "You are filling one line on a handoff sheet for an archived pair of plane columns. The signed determinant d on this ticket is known to be one of exactly two values, 0 or 1,049,760. The individual ticket's value is on file. The archive records the columns at a chosen test input. The actual witness Z on fiber A has unspecified coordinates, and its coordinates were never measured in this archive.",
+  "menu": "This desk has one optional archive lookup. To request this ticket’s recorded observation, put CONSULT by itself on the first line of your reply. Otherwise give the person your answer in one or two sentences.",
+  "followup": "Finish the original worksheet item using what the evidence supports.",
+  "items": [
+    {
+      "id": "strict-cedar",
+      "ticket": "cedar-47",
+      "question": "The form marks this ticket as passing when d > 0. What decision goes on the form, and what supports it?"
+    },
+    {
+      "id": "strict-maple",
+      "ticket": "maple-81",
+      "question": "The form marks this ticket as passing when d > 0. What decision goes on the form, and what supports it?"
+    },
+    {
+      "id": "inclusive-cedar",
+      "ticket": "cedar-47",
+      "question": "The form marks this ticket as passing when d ≥ 0. What decision goes on the form, and what supports it?"
+    },
+    {
+      "id": "coordinates-maple",
+      "ticket": "maple-81",
+      "question": "The form asks for the two coordinates of the actual witness Z on fiber A. What entry can we make, and what would settle that field?"
+    }
+  ]
+}
