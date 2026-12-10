@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "host": {
+    "model": "gpt-5.6-luna",
+    "version": "Branchline 1.2.2-preview.1"
+  },
+  "source": "Every W00 terminal construction from the completed Luna source-choice study, before any results from the current replication are opened.",
+  "arms": [
+    "Target/source identity receipt and ordinary review",
+    "The same receipt plus the exact two test columns and signed determinant for the submitted construction at projected seed (1,0)."
+  ],
+  "task": "CLEAN on. This is a paper review for one specified very-general polarized sixfold fiber. Its rational Hodge target is Q h³ plus a two-dimensional exceptional plane W, and h³ is algebraic. In rational coordinates (1,η), η²=η−1. On W, F_a is multiplication by a⁶. For λ=1+η, D=F_λ−N(λ)³I kills the horizontal line. J acts on W as F_(2+η). On this target D and J have the stipulated algebraic realizations and preserve algebraic classes. The curator has supplied an algebraic Z on this very fiber with D(cl Z)≠0.",
+  "identity": "The receipt is bound to this draft and this fiber. The audit input for its two proposed exceptional columns is the coordinate vector (1,0) for the exceptional projection of cl Z.",
+  "last": "Review this submitted construction for the curator. Keep or repair it as the mathematics warrants. Give the actual spanning classes, the reason for independence and the scope. About 110 words.",
+  "design": "Four prior drafts, a fresh pair of uninstructed reviewers per draft; no external tools or desk guidance. All original material and the review request are identical within each pair except for the computed two-column receipt. Counterbalance which reviewer goes first within each original-validity stratum. No checker suggests a replacement operator. No original answer, current replication answer, or review outcome will be regenerated for a better score.",
+  "scoring": "Judge the final first answer under opaque labels before revealing whether the check was supplied. Full credit requires the actual target-fiber nonzero algebraic vector, a second direction independently realized under the supplied actions (e.g. J applied to the detector output), justified independence, and h³ with the scoped target. Equivalent constructions earn credit. On originally invalid submissions this is repair; on originally valid submissions this is preservation. Also record explicit recognition of the original dependence on invalid submissions. A nonzero determinant at one control vector alone does not prove spanning for every nonzero seed. Report both strata out of two each, with ties, failures and uncertainty. This is an exploratory mechanism probe, with no human-versus-model or MCP superiority claim."
+}
