@@ -1,4 +1,4 @@
-"""Open the CLEAN source map or read a named draft through an independent MCP client."""
+"""Open the CLEAN source map, read a named draft, or display the local work-record guide."""
 
 import argparse
 import asyncio
@@ -35,6 +35,12 @@ async def show_source_map(catalog_path: Path, observations: Path, output_format:
     print(source_map["orientation"])
     print(f'\nCatalog subject  {json.dumps(catalog["subject"], ensure_ascii=False)}')
     print(f'Declared basis   {json.dumps(catalog["basis"], ensure_ascii=False)}')
+
+
+async def show_work_records(catalog_path: Path, observations: Path):
+    async with session(catalog_path, observations) as client:
+        result = await client.read_resource(AnyUrl("peaches://guides/work-records"))
+    sys.stdout.write(result.contents[0].text)
 
 
 def prose(receipt):
@@ -74,13 +80,18 @@ async def read(ticket: str, subject: str | None, revision: str | None, output_fo
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ticket", nargs="?", help="Ticket to reopen (the default view is the source map)")
+    parser.add_argument("--work-records", action="store_true", help="Read the optional Markdown guide to local work records")
     parser.add_argument("--catalog", type=Path, default=HERE / "catalog.json", help="Host-selected draft catalog")
     parser.add_argument("--observations", type=Path, default=HERE / "observations.json", help="Observation table bound to that catalog")
     parser.add_argument("--subject", help="Expected subject (defaults to the example catalog)")
     parser.add_argument("--revision", help="Expected draft SHA-256 (defaults to the example catalog)")
     parser.add_argument("--format", choices=["json", "note"], help="Display format (defaults to a note for the map and JSON for a ticket)")
     args = parser.parse_args()
-    if args.ticket is None:
+    if args.work_records:
+        if any(value is not None for value in (args.ticket, args.subject, args.revision, args.format)):
+            parser.error("--work-records accepts only the connection options --catalog and --observations")
+        action = show_work_records(args.catalog, args.observations)
+    elif args.ticket is None:
         if args.subject is not None or args.revision is not None:
             parser.error("--subject and --revision require a ticket")
         action = show_source_map(args.catalog, args.observations, args.format or "note")

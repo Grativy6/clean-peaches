@@ -4,6 +4,8 @@
 
 **Open the source map.** A fresh connection describes the kind of observation on this shelf, its limits and the route from a draft to its evidence. The read-only resource `peaches://source-map` adds the subject, basis and expected table digest declared by the selected catalog. The reference client opens this view when started without a ticket. [See the opening on your machine](pilots/scoped-consult/README.md#first-contact)
 
+**Keeping local work records.** An optional guide at `peaches://guides/work-records` describes how a host can show the user the workspace’s write grant, maintain a small `MAP.md`, and link to each receipt after it is written. The reference client displays it with `--work-records`. [Read the guide](WORK-RECORDS.md)
+
 **Try Consult.** The local stdio prototype returns the measured columns for one draft, recomputes their determinant, and keeps the actual witness’s unknown coordinates separate from the checker’s test input. One of two fresh Luna chairs finished the general proof from the structured return. Both chairs given the same facts in prose finished it. [Run the example](pilots/scoped-consult/README.md) · [Read the four outcomes](pilots/scoped-consult/RESULTS.md)
 
 When lookup was optional, two groups of fresh Luna desks each made two calls. The ordinary desks used both on decisions the archive could settle. Desks with an extra question about whether to check spent one call on unmeasured coordinates and left one answerable ticket undecided. [Optional lookup results and replay](pilots/consult-choice/RESULTS.md)

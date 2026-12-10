@@ -12,6 +12,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, TypeAdapter
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Pair = tuple[StrictInt, StrictInt]
 SOURCE_MAP_URI = "peaches://source-map"
+WORK_RECORDS_URI = "peaches://guides/work-records"
 ORIENTATION = (
     "CLEAN PEACHES links a draft revision to its evidence. "
     "This catalog describes two columns reported at one test input. "
@@ -93,6 +94,12 @@ def make_server(catalog: Catalog, source: Path) -> FastMCP:
                 "recomputes": "signed determinant of the two archived columns",
             },
         }
+
+    @server.resource(WORK_RECORDS_URI, name="work_records", title="Local work records",
+                     description="Optional guide to visible, user-authorized workspace maps and receipts.",
+                     mime_type="text/markdown")
+    def work_records() -> str:
+        return Path(__file__).resolve().with_name("WORK-RECORDS.md").read_text(encoding="utf-8")
 
     @server.tool()
     def consult(ticket: str, subject: str, draft_sha256: Digest) -> Receipt:

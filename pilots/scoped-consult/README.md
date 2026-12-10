@@ -14,6 +14,8 @@ python -B pilots/scoped-consult/read_consult.py --format json
 
 Every fresh MCP connection gets a short overview in the `instructions` field of its `initialize` reply. The overview is declarative. A client that displays resources can also read `peaches://source-map` as JSON. Its catalog section identifies the subject, basis and expected digest supplied by the host’s index. Its observation format describes the recorded fields. Its route describes the optional calculation. Reading the map performs no observation lookup and works even if the table is unavailable. A host decides whether and when to show this context to a person or model. [MCP resources](https://modelcontextprotocol.io/specification/2025-11-25/server/resources)
 
+To read the optional [local work-record guide](../../WORK-RECORDS.md), run `python -B pilots/scoped-consult/read_consult.py --work-records`. This reads the Markdown resource `peaches://guides/work-records`. The host owns the local recording setting, writes and user-visible file links.
+
 ## Reopen a ticket
 
 A named draft returns the actual columns a previous checker observed at one input. The server verifies the selected observation table against its expected digest and recomputes the signed determinant. The open question in that receipt belongs to the archived draft.
@@ -28,7 +30,7 @@ The client opens the server over stdio, supplies the ticket, subject and draft r
 
 For another host-selected ticket index, pass `--catalog PATH`. The [optional lookup experiment](../consult-choice/PROTOCOL.md) uses a second index into the same observation table. When a catalog names another table, select it with `--observations PATH`. Consult checks its bytes against the catalog’s digest.
 
-To use another MCP client, configure its stdio launcher as `python consult.py pilots/scoped-consult/catalog.json pilots/scoped-consult/observations.json` with the repository as its working directory. It offers the source map and one read-only tool, `consult(ticket, subject, draft_sha256)`. The host selects the files at launch. All mathematics here can be replayed offline after installing the dependency. [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk)
+To use another MCP client, configure its stdio launcher as `python consult.py pilots/scoped-consult/catalog.json pilots/scoped-consult/observations.json` with the repository as its working directory. It offers the source map, the work-record guide and one read-only tool, `consult(ticket, subject, draft_sha256)`. The host selects the files at launch. All mathematics here can be replayed offline after installing the dependency. [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk)
 
 ## What came from where
 

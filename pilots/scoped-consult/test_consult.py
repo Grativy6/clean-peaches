@@ -16,6 +16,19 @@ from read_consult import HERE, SERVER, session
 
 
 class CatalogClientTests(unittest.TestCase):
+    def test_work_records_guide_from_an_empty_workspace(self):
+        expected = (SERVER.parent / "WORK-RECORDS.md").read_text(encoding="utf-8")
+        with TemporaryDirectory() as tmp:
+            workspace = Path(tmp)
+            command = [sys.executable, "-B", str(HERE / "read_consult.py"), "--work-records",
+                       "--observations", str(workspace / "absent.json")]
+            guide = subprocess.run(command, cwd=workspace, capture_output=True, text=True, encoding="utf-8", check=True)
+            self.assertEqual(guide.stdout, expected)
+            mixed = subprocess.run([*command, "w00-01"], cwd=workspace, capture_output=True)
+            self.assertEqual(mixed.returncode, 2)
+            self.assertFalse(mixed.stdout)
+            self.assertEqual(list(workspace.iterdir()), [])
+
     def test_open_without_ticket(self):
         with TemporaryDirectory() as tmp:
             command = [sys.executable, "-B", str(HERE / "read_consult.py"),
@@ -26,6 +39,7 @@ class CatalogClientTests(unittest.TestCase):
         self.assertTrue(note.stdout.startswith(opening["orientation"]))
         self.assertIn(opening["catalog"]["subject"], note.stdout)
         self.assertIn("peaches://source-map", note.stdout)
+        self.assertNotIn("receipt-archives/", note.stdout)
 
     def test_alternate_catalog_and_observation_path(self):
         catalog = HERE.parent / "consult-choice" / "catalog.json"
@@ -62,6 +76,13 @@ class ConsultTests(unittest.IsolatedAsyncioTestCase):
                 resources = await client.list_resources()
                 uri = AnyUrl("peaches://source-map")
                 self.assertIn(uri, [r.uri for r in resources.resources])
+                guide_uri = AnyUrl("peaches://guides/work-records")
+                guide_entry = next(r for r in resources.resources if r.uri == guide_uri)
+                self.assertEqual(guide_entry.mimeType, "text/markdown")
+                self.assertNotIn(str(guide_uri), hello.instructions)
+                guide = (await client.read_resource(guide_uri)).contents[0]
+                self.assertEqual(guide.mimeType, "text/markdown")
+                self.assertEqual(guide.text, (SERVER.parent / "WORK-RECORDS.md").read_text(encoding="utf-8"))
                 content = (await client.read_resource(uri)).contents[0]
                 self.assertEqual(content.mimeType, "application/json")
                 first = json.loads(content.text)
