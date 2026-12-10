@@ -11,6 +11,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictInt, TypeAdapter
 
 Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Pair = tuple[StrictInt, StrictInt]
+SOURCE_MAP_URI = "peaches://source-map"
+ORIENTATION = (
+    "CLEAN PEACHES links a draft revision to its evidence. "
+    "This catalog describes two columns reported at one test input. "
+    "The consult tool can reopen those columns and recompute their signed determinant. "
+    "The actual witness’s coordinates lie outside that observation. "
+    f"The source map is at {SOURCE_MAP_URI}."
+)
 
 
 class Draft(BaseModel):
@@ -60,11 +68,35 @@ def make_server(catalog: Catalog, source: Path) -> FastMCP:
     drafts = {draft.ticket: draft for draft in catalog.drafts}
     if len(drafts) != len(catalog.drafts):
         raise ValueError("Duplicate ticket in the host catalog")
-    server = FastMCP("CLEAN PEACHES")
+    server = FastMCP("CLEAN PEACHES", instructions=ORIENTATION)
+
+    @server.resource(SOURCE_MAP_URI, name="source_map", title="CLEAN PEACHES source map",
+                     description="Catalog scope, recorded fields, and the route from a draft to its observation.",
+                     mime_type="application/json")
+    def source_map() -> dict:
+        return {
+            "orientation": ORIENTATION,
+            "catalog": {
+                "subject": catalog.subject,
+                "basis": catalog.basis,
+                "expected_observation_sha256": catalog.source_sha256,
+            },
+            "observation_format": {
+                "coverage": "one audit input",
+                "recorded_fields": list(Columns.model_fields),
+                "unmeasured_fields": ["target_witness_coordinates"],
+            },
+            "route": {
+                "from": "the draft handle supplied by the host",
+                "tool": "consult",
+                "arguments": ["ticket", "subject", "draft_sha256"],
+                "recomputes": "signed determinant of the two archived columns",
+            },
+        }
 
     @server.tool()
     def consult(ticket: str, subject: str, draft_sha256: Digest) -> Receipt:
-        """Retrieve a prior two-column observation and recompute its signed determinant."""
+        """Reopens a draft’s two archived columns at one test input and recomputes their signed determinant."""
         draft = drafts.get(ticket)
         if draft is None:
             raise ValueError("Unknown ticket")

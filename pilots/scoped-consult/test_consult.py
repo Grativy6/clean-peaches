@@ -8,10 +8,25 @@ import sys
 from tempfile import TemporaryDirectory
 import unittest
 
-from read_consult import HERE, session
+from mcp import ClientSession, StdioServerParameters
+from mcp.client.stdio import stdio_client
+from pydantic import AnyUrl
+
+from read_consult import HERE, SERVER, session
 
 
 class CatalogClientTests(unittest.TestCase):
+    def test_open_without_ticket(self):
+        with TemporaryDirectory() as tmp:
+            command = [sys.executable, "-B", str(HERE / "read_consult.py"),
+                       "--observations", str(Path(tmp) / "absent.json")]
+            note = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", check=True)
+            data = subprocess.run([*command, "--format", "json"], capture_output=True, check=True)
+        opening = json.loads(data.stdout)
+        self.assertTrue(note.stdout.startswith(opening["orientation"]))
+        self.assertIn(opening["catalog"]["subject"], note.stdout)
+        self.assertIn("peaches://source-map", note.stdout)
+
     def test_alternate_catalog_and_observation_path(self):
         catalog = HERE.parent / "consult-choice" / "catalog.json"
         command = [sys.executable, "-B", str(HERE / "read_consult.py"),
@@ -30,6 +45,47 @@ class CatalogClientTests(unittest.TestCase):
 
 
 class ConsultTests(unittest.IsolatedAsyncioTestCase):
+    async def test_handshake_and_map_before_any_lookup(self):
+        catalog = json.loads((HERE / "catalog.json").read_bytes())
+        catalog["subject"] = "Test shelf / fiber B"
+        catalog["open_question"] = "Archived question about the other fiber"
+        with TemporaryDirectory() as tmp:
+            index = Path(tmp) / "index.json"
+            index.write_text(json.dumps(catalog), encoding="utf-8")
+            launch = StdioServerParameters(command=sys.executable, args=[
+                "-B", str(SERVER), str(index), str(Path(tmp) / "absent.json")])
+            async with stdio_client(launch) as (reader, writer), ClientSession(reader, writer) as client:
+                hello = await client.initialize()
+                self.assertIn("one test input", hello.instructions)
+                self.assertIn("peaches://source-map", hello.instructions)
+                self.assertNotIn(catalog["subject"], hello.instructions)
+                resources = await client.list_resources()
+                uri = AnyUrl("peaches://source-map")
+                self.assertIn(uri, [r.uri for r in resources.resources])
+                content = (await client.read_resource(uri)).contents[0]
+                self.assertEqual(content.mimeType, "application/json")
+                first = json.loads(content.text)
+                self.assertEqual(first["orientation"], hello.instructions)
+                self.assertEqual(first["catalog"]["subject"], catalog["subject"])
+                self.assertEqual(first["catalog"]["basis"], catalog["basis"])
+                self.assertEqual(first["catalog"]["expected_observation_sha256"], catalog["source_sha256"])
+                self.assertEqual(first["observation_format"]["unmeasured_fields"], ["target_witness_coordinates"])
+                tools = (await client.list_tools()).tools
+                route = first["route"]
+                tool = next(t for t in tools if t.name == route["tool"])
+                self.assertEqual(route["arguments"], tool.inputSchema["required"])
+                # The schema describes the shape of a row. Values and archived questions belong to a chosen ticket.
+                for draft in catalog["drafts"]:
+                    self.assertNotIn(draft["revision"], content.text)
+                self.assertNotIn(catalog["open_question"], content.text)
+                self.assertNotIn("recomputed_determinant", first)
+                draft = catalog["drafts"][0]
+                failed = await client.call_tool("consult", {"ticket": draft["ticket"], "subject": catalog["subject"],
+                                                            "draft_sha256": draft["revision"]})
+                self.assertTrue(failed.isError)
+                self.assertIn("Observation source unavailable", failed.content[0].text)
+                self.assertEqual((await client.read_resource(uri)).contents[0].text, content.text)
+
     async def test_receipts_and_source_failures(self):
         catalog = json.loads((HERE / "catalog.json").read_bytes())
         source = (HERE / "observations.json").read_bytes()

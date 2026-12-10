@@ -1,4 +1,4 @@
-"""Read one named draft through the independent local Consult client."""
+"""Open the CLEAN source map or read a named draft through an independent MCP client."""
 
 import argparse
 import asyncio
@@ -9,6 +9,7 @@ import sys
 
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
+from pydantic import AnyUrl
 
 
 HERE = Path(__file__).resolve().parent
@@ -21,6 +22,19 @@ async def session(catalog: Path, observations: Path):
     async with stdio_client(launch) as (reader, writer), ClientSession(reader, writer) as client:
         await client.initialize()
         yield client
+
+
+async def show_source_map(catalog_path: Path, observations: Path, output_format: str):
+    async with session(catalog_path, observations) as client:
+        result = await client.read_resource(AnyUrl("peaches://source-map"))
+    source_map = json.loads(result.contents[0].text)
+    if output_format == "json":
+        print(json.dumps(source_map, ensure_ascii=False, indent=2))
+        return
+    catalog = source_map["catalog"]
+    print(source_map["orientation"])
+    print(f'\nCatalog subject  {json.dumps(catalog["subject"], ensure_ascii=False)}')
+    print(f'Declared basis   {json.dumps(catalog["basis"], ensure_ascii=False)}')
 
 
 def prose(receipt):
@@ -59,12 +73,18 @@ async def read(ticket: str, subject: str | None, revision: str | None, output_fo
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("ticket", help="Ticket in the selected catalog")
+    parser.add_argument("ticket", nargs="?", help="Ticket to reopen (the default view is the source map)")
     parser.add_argument("--catalog", type=Path, default=HERE / "catalog.json", help="Host-selected draft catalog")
     parser.add_argument("--observations", type=Path, default=HERE / "observations.json", help="Observation table bound to that catalog")
     parser.add_argument("--subject", help="Expected subject (defaults to the example catalog)")
     parser.add_argument("--revision", help="Expected draft SHA-256 (defaults to the example catalog)")
-    parser.add_argument("--format", choices=["json", "note"], default="json", help="Render the same MCP return as JSON or prose")
+    parser.add_argument("--format", choices=["json", "note"], help="Display format (defaults to a note for the map and JSON for a ticket)")
     args = parser.parse_args()
-    asyncio.run(read(args.ticket, args.subject, args.revision, args.format,
-                     catalog_path=args.catalog, observations=args.observations))
+    if args.ticket is None:
+        if args.subject is not None or args.revision is not None:
+            parser.error("--subject and --revision require a ticket")
+        action = show_source_map(args.catalog, args.observations, args.format or "note")
+    else:
+        action = read(args.ticket, args.subject, args.revision, args.format or "json",
+                      catalog_path=args.catalog, observations=args.observations)
+    asyncio.run(action)

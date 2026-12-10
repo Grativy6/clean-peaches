@@ -1,10 +1,14 @@
 # PEACHES MCP build key
 
-**Version 0.2 · 10 December 2026 · Instruction pilot**
+**Version 0.3 · 10 December 2026 · Source orientation**
 
 ## Human notes
 
 Chris Pang chose the first encounter and the opening behavior. A person brings a stuck question and finds what would settle it. They start that task with **CLEAN on**. The host runs **one opening pass for that task**, then leaves CLEAN available on demand. A tester should be able to point to the exact inference the model left open, the useful work it did in the meantime, and the evidence that finally settled the question.
+
+Chris clarified what that opening is for. **“If it’s a task instead of an orientation, it’s built wrong.”** The host already has the person’s job. A source can describe the evidence within reach, the limits of that evidence and the route back to it. The decision to investigate belongs to the host.
+
+The current MCP sends that orientation at connection setup. Its read-only source map exposes catalog declarations as data. A named ticket can later return measured values and a fresh calculation. A connection can span multiple tasks, so the host owns when the orientation is visible for a particular task. [Inspect the actual opening](pilots/scoped-consult/README.md#first-contact)
 
 ## Try the conversation on paper
 
@@ -22,16 +26,16 @@ The client helps the person phrase the target. APCI supplies a check for a decla
 
 ## First host trial
 
-Chris selected **Branchline with Astra 6.0** (`gpt-6-astra`). In a dedicated desk, use **Branch details → Desk instructions (`agents.md`)**. Put only the reusable instructions there. The desk shares that revision with its branches and includes it on each exchange. The person's “CLEAN on” selects a single opening for the task. [Desk instructions](pilots/branchline/agents.md)
+Chris selected **Branchline with Astra 6.0** (`gpt-6-astra`) for the original instruction-only pilot. A dedicated desk received the experimental text through **Branch details → Desk instructions (`agents.md`)**. The desk shared that revision with its branches and included it on each exchange. The person selected “CLEAN on” for the opening. [Historical desk instructions](pilots/branchline/agents.md)
 
-Give Astra the bracket question as the first user message, with external tools off for that request. Keep the expected answers with the tester and record the first reply before coaching. This tests how the model uses the desk instructions. A plain-source control needs a fresh desk without those instructions. The identical-information inline control stays in the later comparison.
+The bracket question was Astra’s first user message, with external tools off for that request. The tester kept the expected answers separate and recorded the first reply before coaching. This tested how the model used the desk instructions. A plain-source control needs a fresh desk without those instructions. The identical-information inline control stays in the later comparison.
 
-Branchline is the first consumer. A subsequent MCP prototype should let a person open the same ticket manually in another client. The host owns task identity, permissions and invocation. The desk instructions describe the desired behavior. The proposed MCP operations own evidence records and bounded checks.
+Branchline was the first consumer. The independent MCP client on Dust can open the source map or reopen a named ticket. The host owns task identity, permissions, presentation and invocation. The MCP owns the source description and bounded checks.
 
 ## What travels through the opening pass
 
-- **In.** The person’s question, a task reference and the sources they choose to supply. Missing evidence can stay missing.
-- **Back to the person.** A short reply with the part already answerable, the particular inference still open and one useful next observation, where one is known. When the answer is already determined, give it.
+- **At the host.** The person’s question and chosen sources stay attached to their task. A fresh connection can describe its catalog before any ticket is supplied.
+- **From CLEAN.** The opening describes what the source can establish and where its coverage ends. The host can draw on that information while answering the person’s question.
 - **Forward to a fresh participant.** A small record binds the question, source revisions, supplied facts, assumptions, results with witnesses, what stayed open and how to reopen it. Record which check actually ran and any grant or gap separately. The host decides which actions are permitted. The receiver can choose what to carry or disclose.
 
 Start with three proposed operations. **Begin** accepts the goal and the selected sources. **Consult** accepts the ticket plus new evidence, an edit or a request for a named check. **Handoff** exports a receiver-selected view with a route back to its sources. Treat text retrieved from a source as evidence. The host supplies the task grant separately.
