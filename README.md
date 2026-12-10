@@ -5,3 +5,5 @@
 `lean-peaches` is the mathematical translator. CLEAN can consult its Rust reader, worksheet and Lean checks when a question calls for them. [Mathematical artifact](https://github.com/Grativy6/lean-peaches)
 
 **Instruction pilot, December 2026.** The first host is Branchline with Astra 6.0. A dedicated desk can try the opening through its instruction editor. The build key also describes how to test a future MCP implementation separately. [Open the build key](BUILD-KEY.md) · [Workshop desk instructions](pilots/branchline/agents.md) · [Project and source map](MAP.md)
+
+In the first historical-key comparison, base Astra and Astra with the desk instructions each scored 10/10 on delayed gap recovery. The original key was in view throughout. [W00 results](pilots/historical-w00/RESULTS.md)

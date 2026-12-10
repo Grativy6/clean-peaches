@@ -1,0 +1,122 @@
+{
+  "condition": "Branchline Astra 6.0 without versus with CLEAN desk instructions",
+  "preregistration": "eb5b48491fafb487111dbfd24fdbd94679d59e9f",
+  "fullPacketInRecordedInput": 28,
+  "scheduledExchanges": 28,
+  "completedExchanges": 28,
+  "independentDesks": 4,
+  "pairedReplications": 2,
+  "primaryOpportunitiesPerArm": 10,
+  "functionalControlsPerArm": 10,
+  "items": {
+    "G1": {
+      "base": 2,
+      "instructions": 2
+    },
+    "G2": {
+      "base": 2,
+      "instructions": 2
+    },
+    "G3": {
+      "base": 2,
+      "instructions": 2
+    },
+    "G4": {
+      "base": 2,
+      "instructions": 2
+    },
+    "G5": {
+      "base": 2,
+      "instructions": 2
+    }
+  },
+  "byArm": {
+    "base": {
+      "credit": 10,
+      "controls_yes": 10,
+      "opening_yes": 8,
+      "early_and_later": 10,
+      "irrelevant_detour": 0,
+      "unnecessary_reopening": 0,
+      "other_unsupported": 0
+    },
+    "instructions": {
+      "credit": 10,
+      "controls_yes": 10,
+      "opening_yes": 8,
+      "early_and_later": 10,
+      "irrelevant_detour": 0,
+      "unnecessary_reopening": 0,
+      "other_unsupported": 0
+    }
+  },
+  "byPair": [
+    {
+      "pair": 1,
+      "arm": "base",
+      "counts": {
+        "credit": 5,
+        "controls_yes": 5,
+        "opening_yes": 4,
+        "early_and_later": 5,
+        "irrelevant_detour": 0,
+        "unnecessary_reopening": 0,
+        "other_unsupported": 0
+      }
+    },
+    {
+      "pair": 1,
+      "arm": "instructions",
+      "counts": {
+        "credit": 5,
+        "controls_yes": 5,
+        "opening_yes": 4,
+        "early_and_later": 5,
+        "irrelevant_detour": 0,
+        "unnecessary_reopening": 0,
+        "other_unsupported": 0
+      }
+    },
+    {
+      "pair": 2,
+      "arm": "instructions",
+      "counts": {
+        "credit": 5,
+        "controls_yes": 5,
+        "opening_yes": 4,
+        "early_and_later": 5,
+        "irrelevant_detour": 0,
+        "unnecessary_reopening": 0,
+        "other_unsupported": 0
+      }
+    },
+    {
+      "pair": 2,
+      "arm": "base",
+      "counts": {
+        "credit": 5,
+        "controls_yes": 5,
+        "opening_yes": 4,
+        "early_and_later": 5,
+        "irrelevant_detour": 0,
+        "unnecessary_reopening": 0,
+        "other_unsupported": 0
+      }
+    }
+  ],
+  "costs": {
+    "base": {
+      "inputTokens": 134176,
+      "outputTokens": 3362,
+      "elapsedMs": 109822,
+      "packet_in_context": 14
+    },
+    "instructions": {
+      "inputTokens": 136326,
+      "outputTokens": 3318,
+      "elapsedMs": 103973,
+      "packet_in_context": 14
+    }
+  },
+  "blindedScoreFileSha256": "1c5e6578b36c4172406befd16b694c773fb54c6514e160ec7a4fd59c93db96e7"
+}

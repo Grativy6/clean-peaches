@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [W00 historical comparison](pilots/historical-w00/RESULTS.md) | 10 December 2026, Hearthline for Chris. Two matched pairs of isolated Astra desks. Frozen checkpoints, blind scoring, per-item results and a limitation of the full-context test. |
 | `clean-peaches` (this repository) | User-enabled task opening, optional later calls, the portable reply and tests of what a fresh receiver can recover. |
 | [Branchline desk instructions](pilots/branchline/agents.md) | 10 December 2026, Hearthline for Chris. Guidance for the first Astra 6.0 instruction-only trial. Testers keep the case and expected answers outside the desk instructions. [Pilot design](BUILD-KEY.md#first-host-trial) |
 | `lean-peaches` | The mathematical translator owns the reader, named receipts and worksheet. The recipient can check its own original ticket and edit. [Worksheet](https://github.com/Grativy6/lean-peaches/blob/63b1c7e2c9b274e362dff8538c4c09aa34a9a1c6/clients/worksheet/README.md) |
