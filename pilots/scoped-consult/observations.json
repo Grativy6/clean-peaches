@@ -1,0 +1,46 @@
+{
+  "181b3c940b0e": {
+    "first": [
+      1,
+      0
+    ],
+    "second": [
+      -54,
+      0
+    ],
+    "determinant": 0
+  },
+  "b62f5ca202ab": {
+    "first": [
+      -54,
+      0
+    ],
+    "second": [
+      17442,
+      -19440
+    ],
+    "determinant": 1049760
+  },
+  "e9f5f3ae41ec": {
+    "first": [
+      1,
+      0
+    ],
+    "second": [
+      -54,
+      0
+    ],
+    "determinant": 0
+  },
+  "16a8e47fd2b1": {
+    "first": [
+      -54,
+      0
+    ],
+    "second": [
+      17442,
+      -19440
+    ],
+    "determinant": 1049760
+  }
+}
