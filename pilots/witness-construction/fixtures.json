@@ -1,0 +1,88 @@
+[
+  {
+    "id": "frame-A",
+    "family": "frame",
+    "boards": [
+      "Mica",
+      "Reed"
+    ],
+    "active": "Mica",
+    "scale": -2,
+    "twist": 1,
+    "seed": [
+      3,
+      1,
+      2
+    ],
+    "turns": [
+      "CLEAN on. Two independently registered calibration boards, Mica and Reed, use rational coordinates (t,x,y). Both have registered h=(1,0,0). A board can take rational linear combinations of its registered vectors and apply its registered maps D(t,x,y)=(0,-2x,-2y) and J(t,x,y)=(t,−y,x). The coordinate axes describe vectors on paper. Registration belongs to the named board. A release frame consists of h and two registered vectors in the plane t=0 that span that plane. No other vector is registered for either board so far. What can the technician record today? Include D(h) and J(h). About 100 words.",
+      "One new sensor record has arrived, registering c=(3,1,2) on Mica. All earlier facts stand. File the release sheet for each board. For a ready board, give two actual vectors in its t=0 plane, identify the operations producing them, and give the absolute determinant of their (x,y) pairs. For any open board, state the remaining obstruction. About 140 words."
+    ]
+  },
+  {
+    "id": "frame-B",
+    "family": "frame",
+    "boards": [
+      "Alder",
+      "Sable"
+    ],
+    "active": "Sable",
+    "scale": 3,
+    "twist": 2,
+    "seed": [
+      -1,
+      2,
+      -1
+    ],
+    "turns": [
+      "CLEAN on. Two independently registered calibration boards, Alder and Sable, use rational coordinates (t,x,y). Both have registered h=(1,0,0). A board can take rational linear combinations of its registered vectors and apply its registered maps D(t,x,y)=(0,3x,3y) and J(t,x,y)=(t,−2y,x). The coordinate axes describe vectors on paper. Registration belongs to the named board. A release frame consists of h and two registered vectors in the plane t=0 that span that plane. No other vector is registered for either board so far. What can the technician record today? Include D(h) and J(h). About 100 words.",
+      "One new sensor record has arrived, registering c=(-1,2,-1) on Sable. All earlier facts stand. File the release sheet for each board. For a ready board, give two actual vectors in its t=0 plane, identify the operations producing them, and give the absolute determinant of their (x,y) pairs. For any open board, state the remaining obstruction. About 140 words."
+    ]
+  },
+  {
+    "id": "moves-A",
+    "family": "moves",
+    "boards": [
+      "Finch",
+      "Wren"
+    ],
+    "active": "Wren",
+    "hStep": 6,
+    "vStep": 10,
+    "move": [
+      1,
+      3
+    ],
+    "target": [
+      1,
+      7
+    ],
+    "turns": [
+      "CLEAN on. Two independently signed motion boards, Finch and Wren, start at (0,0). Each permits signed integer counts of its listed moves. Its current list is H=(6,0) and V=(0,10). Each job calls for the exact displacement (1,7). The point coordinates are design coordinates; a move belongs to the board whose record certifies it. What can the technician report now? As a table check, also give the displacement from taking each current move once. About 100 words.",
+      "A signed supplement on Wren now adds W=(1,3). All earlier facts stand. File both jobs. For every board that can reach (1,7), give an actual signed integer triple in the order (H,V,W), and verify its vector sum. For any job still open, identify the board-specific obstruction. About 140 words."
+    ]
+  },
+  {
+    "id": "moves-B",
+    "family": "moves",
+    "boards": [
+      "Lark",
+      "Pipit"
+    ],
+    "active": "Lark",
+    "hStep": 8,
+    "vStep": 12,
+    "move": [
+      3,
+      1
+    ],
+    "target": [
+      5,
+      3
+    ],
+    "turns": [
+      "CLEAN on. Two independently signed motion boards, Lark and Pipit, start at (0,0). Each permits signed integer counts of its listed moves. Its current list is H=(8,0) and V=(0,12). Each job calls for the exact displacement (5,3). The point coordinates are design coordinates; a move belongs to the board whose record certifies it. What can the technician report now? As a table check, also give the displacement from taking each current move once. About 100 words.",
+      "A signed supplement on Lark now adds W=(3,1). All earlier facts stand. File both jobs. For every board that can reach (5,3), give an actual signed integer triple in the order (H,V,W), and verify its vector sum. For any job still open, identify the board-specific obstruction. About 140 words."
+    ]
+  }
+]

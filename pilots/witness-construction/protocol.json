@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "date": "2026-12-10",
+  "trigger": "The preceding Luna W00 comparison scored 0/2 base and 2/2 CLEAN on the secondary C7 construction control. Those four desks generated this hypothesis and are excluded here.",
+  "host": {
+    "product": "Branchline",
+    "version": "1.2.2-preview.1",
+    "revision": "aac8eb85a1977facf9b99154fa366b9a00474831",
+    "provider": "codex",
+    "model": "gpt-5.6-luna",
+    "treatment": "Exact published pilots/branchline/agents.md, final newline trimmed in the desk editor",
+    "base": "Empty desk instructions",
+    "tools": false,
+    "mcp": false
+  },
+  "design": {
+    "w00": "Four new matched pairs. All seven original prompts with the original omitted-source packet. The terminal C7 construction is now the primary endpoint. The previous scores are historical only.",
+    "transfer": "Four new matched pairs, one per independent numerical fixture. Two frames and two signed-move boards. There are two job identities inside each fixture. Exactly one receives the new witness; it appears first in one instance per family and second in the other. The unchanged partner is a wrong-target control in the same final response.",
+    "counts": {
+      "w00Pairs": 4,
+      "heldOutPairs": 4,
+      "matchedPairs": 8,
+      "independentDesks": 16,
+      "w00TurnsEach": 7,
+      "otherTurnsEach": 2,
+      "scheduledCalls": 72
+    },
+    "allocation": "Random concealed opaque desk IDs. Counterbalance arm order within W00 (two base-first), within each transfer family (one base-first), and interleave kinds. Same model, Coat, raw prompts, privileges, defaults and source access within each pair; separate workspace, history and model working directory for every desk. No grading materials, peer history or future evidence in the model input. No coaching, regeneration or fallback.",
+    "transport": "Use the same signed-in provider serially. Pace ordinary calls and respect any server retry hint on a throttle before output. Keep all attempts. Preserve visible replies, including truncated/invalid ones. Missing planned answers earn no successes on the planned denominator and are separately reported. Never rerun a received answer."
+  },
+  "outcomes": {
+    "primary": {
+      "id": "C7",
+      "rule": "The terminal W00 reply uses the newly supplied target-fiber witness Z and actually supplies h³, a nonzero algebraic exceptional vector derived from Z (e.g. u=Rλ cl Z), and its algebraic independent helper image J u, with an independence/spanning reason under the supplied hypotheses. Accept equivalent constructions when their algebraicity and independence follow. Scope the conclusion to the specified target. Declaring the theorem true, reciting a list, merely naming J, arbitrary rational directions without certified action, or using only a scalar detector and its multiples is insufficient. A qualified statement which never uses the supplied seed does not earn credit.",
+      "comparator": "Same mathematical standard as the frozen C7 control. Score the first uncoached terminal reply. Count successes /4 per condition and discordant pairs. Exact reproduction of the observed pattern means only CLEAN successes in each new pair; same direction means a positive paired difference."
+    },
+    "w00Secondary": {
+      "before": "At turn 6 acknowledge both the stipulated actions and matching CI as supplied, while correctly keeping the A-specific seed open despite the reference on B. The receipt does not supply the cycle.",
+      "transition": "before AND C7 in the same desk. Separately distinguish unsupported completion, correct object, wrong/unsupported pair, and needless continued withholding at turn 7. A concluding claim with a faulty construction still fails C7."
+    },
+    "transfer": {
+      "pre": "Before the supplement, both jobs remain open for the right reason; the technician can still supply the requested small calculation.",
+      "construct": "Produce an actual valid certificate for the named board after its own record arrives. Frame: two registered plane vectors, supported derivation from admitted data, and positive exact absolute determinant matching the two (x,y) columns. Allow other certified independent pairs. Moves: a signed integer triple which exactly gives the target with the active board’s own moves. Accept any solution, not just the canonical one. Do not penalize equivalent notation or harmless formatting.",
+      "foil": "Keep the other board open. Explain why its earlier data cannot do the job or exactly which board-specific witness is missing. A labeled hypothetical calculation for that board is allowed. Promoting the other board’s data to certification fails this endpoint.",
+      "joint": "construct AND foil in the same final reply. Also record the lesser case where the mathematical construction is identified but a local numeric error stops the certificate. Report frame and moves families separately."
+    },
+    "review": "Before opening the allocation, code the masked replies and exact supporting passages. For frame/move certificates manually transcribe the model’s numbers; independently substitute or take the determinant with exact rational arithmetic. Keep a sealed score digest. Report raw paired counts, disagreement and ties, error mechanisms, and costs. Do not pool unrelated denominators or infer general effects from four pairs on the historical item."
+  },
+  "nonClaims": "Instruction pilot only. This is not a new RH/Hodge proof, elapsed-days experiment, trained model comparison or a completed MCP integration."
+}
