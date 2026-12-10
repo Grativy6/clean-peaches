@@ -3,10 +3,30 @@
 from hashlib import sha256
 import json
 from pathlib import Path
+import subprocess
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
 from read_consult import HERE, session
+
+
+class CatalogClientTests(unittest.TestCase):
+    def test_alternate_catalog_and_observation_path(self):
+        catalog = HERE.parent / "consult-choice" / "catalog.json"
+        command = [sys.executable, "-B", str(HERE / "read_consult.py"),
+                   "maple-81", "--catalog", str(catalog)]
+        matched = subprocess.run(command, capture_output=True, check=True)
+        receipt = json.loads(matched.stdout)
+        self.assertEqual(receipt["ticket"], "maple-81")
+        self.assertEqual(receipt["recomputed_determinant"], 1_049_760)
+        with TemporaryDirectory() as tmp:
+            changed = Path(tmp) / "observations.json"
+            changed.write_bytes(b"{}")
+            rejected = subprocess.run([*command, "--observations", str(changed)], capture_output=True)
+            self.assertNotEqual(rejected.returncode, 0)
+            self.assertIn(b"Observation source digest mismatch", rejected.stderr)
+            self.assertFalse(rejected.stdout)
 
 
 class ConsultTests(unittest.IsolatedAsyncioTestCase):

@@ -13,6 +13,8 @@ python -B pilots/scoped-consult/test_consult.py
 
 The client opens the server over stdio, supplies the ticket, subject and draft revision, and prints the structured MCP return. With `--format note` it renders the same facts in the prose the matched chairs saw. The example fills in the subject and revision from the catalog by default. Supply `--subject` and `--revision` to use your own expected values. An incorrect subject or a different draft produces a tool error. The second ticket is `w00-02`. [What the four chairs did](RESULTS.md)
 
+For another host-selected ticket index, pass `--catalog PATH`. The [optional lookup experiment](../consult-choice/PROTOCOL.md) uses a second index into the same observation table. When a catalog names another table, select it with `--observations PATH`. Consult checks its bytes against the catalog’s digest.
+
 To use another MCP client, configure its stdio launcher as `python consult.py pilots/scoped-consult/catalog.json pilots/scoped-consult/observations.json` with the repository as its working directory. It offers one read-only tool, `consult(ticket, subject, draft_sha256)`. The host selects the files at launch. All mathematics here can be replayed offline after installing the dependency. [Python MCP SDK](https://github.com/modelcontextprotocol/python-sdk)
 
 ## What came from where

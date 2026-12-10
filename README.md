@@ -4,6 +4,8 @@
 
 **Try Consult.** The local stdio prototype returns the measured columns for one draft, recomputes their determinant, and keeps the actual witness’s unknown coordinates separate from the checker’s test input. One of two fresh Luna chairs finished the general proof from the structured return. Both chairs given the same facts in prose finished it. [Run the example](pilots/scoped-consult/README.md) · [Read the four outcomes](pilots/scoped-consult/RESULTS.md)
 
+When lookup was optional, two groups of fresh Luna desks each made two calls. The ordinary desks used both on decisions the archive could settle. Desks with an extra question about whether to check spent one call on unmeasured coordinates and left one answerable ticket undecided. [Optional lookup results and replay](pilots/consult-choice/RESULTS.md)
+
 `lean-peaches` is the mathematical translator. CLEAN can consult its Rust reader, worksheet and Lean checks when a question calls for them. [Mathematical artifact](https://github.com/Grativy6/lean-peaches)
 
 **Instruction pilot, December 2026.** The first host is Branchline with Astra 6.0. A dedicated desk can try the opening through its instruction editor. The build key also describes how to test a future MCP implementation separately. [Open the build key](BUILD-KEY.md) · [Workshop desk instructions](pilots/branchline/agents.md) · [Project and source map](MAP.md)

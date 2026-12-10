@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [Choosing Consult](pilots/consult-choice/RESULTS.md) · [Replay the cutoff decisions](pilots/consult-choice/replay.py) | 10 December 2026, Hearthline for Chris. Eight fresh desks could request the archived row. The same call count produced different choices on one ticket. |
 | [Scoped Consult](pilots/scoped-consult/README.md) · [Fresh-chair results](pilots/scoped-consult/RESULTS.md) | 10 December 2026, Hearthline for Chris. A standalone MCP return for a named draft and one test input. Four fresh chairs used two presentations. Both can be replayed from the same data. |
 | [Witness construction](pilots/witness-construction/RESULTS.md) · [Workflow](pilots/witness-construction/WORKFLOW.md) · [Reviewer feedback](pilots/witness-construction/feedback/RESULTS.md) | 10 December 2026, Hearthline for Chris. New matched W00 pairs, exact board certificates, a controlled replay of two routes, and four earlier drafts reviewed with and without their numerical checks. |
 | [Luna opening choices and cold handoffs](pilots/luna-source-choice/RESULTS.md) | 10 December 2026, Hearthline for Chris. Missing and supplied sources, short-note receivers and a matched lower-model W00 repeat. [Frozen protocol](pilots/luna-source-choice/PROTOCOL.md) |
