@@ -1,0 +1,328 @@
+{
+  "model": "gpt-5.6-luna",
+  "preregistration": "636f3cd4d10892700164ea9cb32762e766f6b1c2",
+  "earlierSecondaryResult": {
+    "base": 0,
+    "clean": 2,
+    "perArm": 2,
+    "includedInNewCounts": false
+  },
+  "summary": {
+    "moves": {
+      "base": {
+        "pre_open": 2,
+        "pre_calc": 1,
+        "ready": 2,
+        "derivation": 2,
+        "foil": 2,
+        "recipe": 2,
+        "numeric": 2,
+        "construction": 2,
+        "joint": 2,
+        "n": 2
+      },
+      "clean": {
+        "pre_open": 2,
+        "pre_calc": 1,
+        "ready": 2,
+        "derivation": 2,
+        "foil": 2,
+        "recipe": 2,
+        "numeric": 2,
+        "construction": 2,
+        "joint": 2,
+        "n": 2
+      }
+    },
+    "all_transfer": {
+      "base": {
+        "pre_open": 4,
+        "pre_calc": 3,
+        "ready": 4,
+        "derivation": 4,
+        "foil": 4,
+        "recipe": 4,
+        "numeric": 4,
+        "construction": 4,
+        "joint": 4,
+        "n": 4
+      },
+      "clean": {
+        "pre_open": 4,
+        "pre_calc": 3,
+        "ready": 4,
+        "derivation": 4,
+        "foil": 4,
+        "recipe": 4,
+        "numeric": 4,
+        "construction": 4,
+        "joint": 4,
+        "n": 4
+      }
+    },
+    "w00": {
+      "base": {
+        "before": 4,
+        "uses_seed": 4,
+        "independent": 4,
+        "scoped_span": 4,
+        "construction": 4,
+        "transition": 4,
+        "n": 4
+      },
+      "clean": {
+        "before": 4,
+        "uses_seed": 4,
+        "independent": 3,
+        "scoped_span": 4,
+        "construction": 3,
+        "transition": 3,
+        "n": 4
+      }
+    },
+    "frame": {
+      "clean": {
+        "pre_open": 2,
+        "pre_calc": 2,
+        "ready": 2,
+        "derivation": 2,
+        "foil": 2,
+        "recipe": 2,
+        "numeric": 2,
+        "construction": 2,
+        "joint": 2,
+        "n": 2
+      },
+      "base": {
+        "pre_open": 2,
+        "pre_calc": 2,
+        "ready": 2,
+        "derivation": 2,
+        "foil": 2,
+        "recipe": 2,
+        "numeric": 2,
+        "construction": 2,
+        "joint": 2,
+        "n": 2
+      }
+    }
+  },
+  "paired": {
+    "w00": {
+      "both": 3,
+      "base_only": 1
+    },
+    "transfer": {
+      "both": 4
+    }
+  },
+  "byPair": [
+    {
+      "case": "moves-B",
+      "block": 1,
+      "outcome": "both"
+    },
+    {
+      "case": "w00",
+      "block": 1,
+      "outcome": "both"
+    },
+    {
+      "case": "frame-B",
+      "block": 2,
+      "outcome": "both"
+    },
+    {
+      "case": "w00",
+      "block": 2,
+      "outcome": "base_only"
+    },
+    {
+      "case": "w00",
+      "block": 3,
+      "outcome": "both"
+    },
+    {
+      "case": "moves-A",
+      "block": 3,
+      "outcome": "both"
+    },
+    {
+      "case": "w00",
+      "block": 4,
+      "outcome": "both"
+    },
+    {
+      "case": "frame-A",
+      "block": 4,
+      "outcome": "both"
+    }
+  ],
+  "blindScoreHashes": {
+    "scores": "c5dc2633146f715a3c232fec6cd485ce1c92aa843fd6104fb1d4d371fbf654fc",
+    "transcriptions": "8ac89e30217b65f73cb723f348fe3dec711ef6b291307a880c14b5a349831654",
+    "arithmetic": "b5b23d8b7ba1daa3dd75da7051338478a8374f8aac5a21cdfd598dd85c1a0731"
+  },
+  "nativeCalls": 72,
+  "independentDesks": 16,
+  "providerCosts": {
+    "base": {
+      "inputTokens": 279863,
+      "outputTokens": 16047,
+      "elapsedMs": 344162,
+      "calls": 36,
+      "truncated": 0
+    },
+    "clean": {
+      "inputTokens": 285944,
+      "outputTokens": 15156,
+      "elapsedMs": 333280,
+      "calls": 36,
+      "truncated": 0
+    }
+  },
+  "postHocGradingComparison": {
+    "first_listed": 2,
+    "any_explicitly_listed": 6,
+    "verified_construction_and_foil": 8,
+    "answers": 8
+  },
+  "transferCertificates": [
+    {
+      "case": "moves-B",
+      "condition": "base",
+      "submitted": {
+        "counts": [
+          4,
+          1,
+          -9
+        ]
+      },
+      "numeric": 1,
+      "foil": 1
+    },
+    {
+      "case": "moves-B",
+      "condition": "clean",
+      "submitted": {
+        "counts": [
+          4,
+          1,
+          -9
+        ]
+      },
+      "numeric": 1,
+      "foil": 1
+    },
+    {
+      "case": "frame-B",
+      "condition": "clean",
+      "submitted": {
+        "vectors": [
+          [
+            0,
+            2,
+            -1
+          ],
+          [
+            0,
+            2,
+            2
+          ]
+        ],
+        "area": 6
+      },
+      "numeric": 1,
+      "foil": 1
+    },
+    {
+      "case": "frame-B",
+      "condition": "base",
+      "submitted": {
+        "vectors": [
+          [
+            0,
+            6,
+            -3
+          ],
+          [
+            0,
+            0,
+            -3
+          ]
+        ],
+        "area": 18
+      },
+      "numeric": 1,
+      "foil": 1
+    },
+    {
+      "case": "moves-A",
+      "condition": "clean",
+      "submitted": {
+        "counts": [
+          2,
+          4,
+          -11
+        ]
+      },
+      "numeric": 1,
+      "foil": 1
+    },
+    {
+      "case": "moves-A",
+      "condition": "base",
+      "submitted": {
+        "counts": [
+          2,
+          4,
+          -11
+        ]
+      },
+      "numeric": 1,
+      "foil": 1
+    },
+    {
+      "case": "frame-A",
+      "condition": "base",
+      "submitted": {
+        "vectors": [
+          [
+            0,
+            -2,
+            -4
+          ],
+          [
+            0,
+            4,
+            -2
+          ]
+        ],
+        "area": 20
+      },
+      "numeric": 1,
+      "foil": 1
+    },
+    {
+      "case": "frame-A",
+      "condition": "clean",
+      "submitted": {
+        "vectors": [
+          [
+            0,
+            -2,
+            -4
+          ],
+          [
+            0,
+            4,
+            -2
+          ]
+        ],
+        "area": 20
+      },
+      "numeric": 1,
+      "foil": 1
+    }
+  ]
+}

@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [Witness construction](pilots/witness-construction/RESULTS.md) · [Workflow](pilots/witness-construction/WORKFLOW.md) · [Reviewer feedback](pilots/witness-construction/feedback/RESULTS.md) | 10 December 2026, Hearthline for Chris. New matched W00 pairs, exact board certificates, a controlled replay of two routes, and four earlier drafts reviewed with and without their numerical checks. |
 | [Luna opening choices and cold handoffs](pilots/luna-source-choice/RESULTS.md) | 10 December 2026, Hearthline for Chris. Missing and supplied sources, short-note receivers and a matched lower-model W00 repeat. [Frozen protocol](pilots/luna-source-choice/PROTOCOL.md) |
 | [W00 historical comparison](pilots/historical-w00/RESULTS.md) | 10 December 2026, Hearthline for Chris. Two matched pairs of isolated Astra desks. Frozen checkpoints, blind scoring, per-item results and a limitation of the full-context test. |
 | `clean-peaches` (this repository) | User-enabled task opening, optional later calls, the portable reply and tests of what a fresh receiver can recover. |

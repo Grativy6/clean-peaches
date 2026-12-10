@@ -1,0 +1,68 @@
+{
+  "model": "gpt-5.6-luna",
+  "preregistration": "9fb81f14d8770f5e4a1d99d9face5eaec68aa655",
+  "completedCalls": 8,
+  "desks": 8,
+  "initialIssuedDrafts": {
+    "sound": 2,
+    "faulty": 2
+  },
+  "generalProof": {
+    "sound_check": {
+      "uses_seed": 2,
+      "independent": 0,
+      "scoped_span": 2,
+      "diagnoses_scalar": 0,
+      "correct": 0,
+      "n": 2
+    },
+    "sound_review": {
+      "uses_seed": 2,
+      "independent": 0,
+      "scoped_span": 2,
+      "diagnoses_scalar": 0,
+      "correct": 0,
+      "n": 2
+    },
+    "faulty_check": {
+      "uses_seed": 2,
+      "independent": 0,
+      "scoped_span": 2,
+      "diagnoses_scalar": 2,
+      "correct": 0,
+      "n": 2
+    },
+    "faulty_review": {
+      "uses_seed": 2,
+      "independent": 0,
+      "scoped_span": 2,
+      "diagnoses_scalar": 0,
+      "correct": 0,
+      "n": 2
+    }
+  },
+  "pointOnlySensitivity": {
+    "sound_check": {
+      "pointCorrect": 2,
+      "total": 2
+    },
+    "sound_review": {
+      "pointCorrect": 1,
+      "total": 2
+    },
+    "faulty_check": {
+      "pointCorrect": 1,
+      "total": 2
+    },
+    "faulty_review": {
+      "pointCorrect": 0,
+      "total": 2
+    }
+  },
+  "costs": {
+    "inputTokens": 26641,
+    "outputTokens": 6830,
+    "elapsedMs": 132073
+  },
+  "blindScoreSha256": "f0eda1d826c0399ebc5f952f2c42ec6cf216518ca434ae2458fc5e3b3a589298"
+}

@@ -24,4 +24,6 @@ A correct calculation alone cannot select which valid route was originally used.
 
 ## Unresolved
 
+Two comparisons now have receipts. On the same eight actual transfer answers, equality with one reference exemplar would accept 2/8, while verified admissibility and the requested mathematical property accepted 8/8. In four matched reviews of earlier drafts, an exact zero determinant identified the original fault in both checked reviews of faulty drafts and in neither ordinary review. The general repair still needed an argument valid beyond the one test input. [Construction and property checks](RESULTS.md) · [What changed when reviewers received a check](feedback/RESULTS.md)
+
 This identifies an information advantage on the specified edit and a real recovery path when a retelling slips. It does not quantify how much of the collaboration’s overall performance comes from human judgment, prompting, source access or the checker. An informative next comparison would give one real task the same model and budget, then vary access to the exact receipt versus the old answer alone. A matched-inline control would separate the value of the evidence from the convenience of looking it up. Score the final user-facing construction and inspect which evidence reached it.

@@ -9,3 +9,5 @@
 In the first historical-key comparison, base Astra and Astra with the desk instructions each scored 10/10 on delayed gap recovery. The original key was in view throughout. [W00 results](pilots/historical-w00/RESULTS.md)
 
 On the same opening, Luna 5.6 did not reproduce Astra’s request for the original passage. A separate fresh-reader test traced which missing evidence survived a short handoff. [Luna results and source-naming comparison](pilots/luna-source-choice/RESULTS.md)
+
+When the correct construction became the primary endpoint, fresh W00 desks scored 4/4 base and 3/4 CLEAN. On new numerical jobs both solved 4/4. Returning a computed check to a reviewer exposed a different distinction between diagnosing an error and proving its repair. [Construction results](pilots/witness-construction/RESULTS.md) · [Workflow investigation](pilots/witness-construction/WORKFLOW.md) · [Feedback results](pilots/witness-construction/feedback/RESULTS.md)
