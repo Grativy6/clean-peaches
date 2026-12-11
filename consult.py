@@ -18,6 +18,7 @@ ORIENTATION = (
     "This catalog describes two columns reported at one test input. "
     "The consult tool can reopen those columns and recompute their signed determinant. "
     "The actual witness’s coordinates lie outside that observation. "
+    "Ω-humility means a record can carry a checked result alongside a question its evidence leaves open. "
     f"The source map is at {SOURCE_MAP_URI}."
 )
 

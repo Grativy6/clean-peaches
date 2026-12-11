@@ -2,6 +2,8 @@
 
 `clean-peaches` is an experimental companion for AI clients using the Model Context Protocol (MCP). A person brings a task. When they choose CLEAN, the host can put a description of the available evidence beside that task. The person and their host keep the initiative.
 
+**Ω-humility** means a record can carry a checked result alongside a question its evidence leaves open.
+
 **Open the source map.** A fresh connection describes the kind of observation on this shelf, its limits and the route from a draft to its evidence. The read-only resource `peaches://source-map` adds the subject, basis and expected table digest declared by the selected catalog. The reference client opens this view when started without a ticket. [See the opening on your machine](pilots/scoped-consult/README.md#first-contact)
 
 **Keeping local work records.** An optional guide at `peaches://guides/work-records` describes how a host can show the user the workspace’s write grant, maintain a small `MAP.md`, and link to each receipt after it is written. The reference client displays it with `--work-records`. [Read the guide](WORK-RECORDS.md)
