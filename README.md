@@ -1,23 +1,55 @@
-# PEACHES MCP
+# CLEAN PEACHES
 
-`clean-peaches` is an experimental companion for AI clients using the Model Context Protocol (MCP). A person brings a task. When they choose CLEAN, the host can put a description of the available evidence beside that task. The person and their host keep the initiative.
+CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A result can travel with its source, a record of what was checked, and a way back to the question that still matters. The person and their host keep the initiative.
 
 **Ω-humility** means a record can carry a checked result alongside a question its evidence leaves open.
+
+## Start in one chat
+
+Give your model the [one-page starter](START-HERE.md) and tell it about one job you return to. You can share the link, attach the file, or paste the [plain Markdown](https://raw.githubusercontent.com/Grativy6/clean-peaches/main/START-HERE.md). This works as a learning resource without installing software.
+
+> Read this guide once. My recurring job is [describe the work]. We use [our usual places] for decisions and evidence. Write one paste-ready paragraph of local instructions using those names. Include how a useful finding can move forward with an open question and a route back to its source. Leave unknown permissions open. Return the paragraph in this chat.
+
+Keep the parts that fit. Paste the paragraph into the project instructions or desk setting your app reads. If you want an agent to save it for you, name the destination and ask it to add the agreed text and show you the change. You choose separately whether ongoing local records are enabled.
+
+If you try it, what could a second person pick up, or where did they still have to start over? A short description of the handoff is welcome. [Share feedback](https://github.com/Grativy6/clean-peaches/issues)
+
+<details>
+<summary>What one team’s finished paragraph could look like</summary>
+
+An exhibit team already has a caption index and a folder of source notes. Its working agreement fits in one paragraph.
+
+> For our exhibit captions, use the wording the dated source supports. The May 8 minutes place a meeting in the hall, so the caption can say “in use by May 8.” The opening date stays open. When a correction is worth keeping, link our caption index to the source note and the page in the minute book. The scan stays under the collection’s sharing terms.
+
+</details>
+
+## Optional MCP
+
+The read-only Model Context Protocol (MCP) server offers the same starter at `peaches://guides/local-workflow`. It also includes a small runnable example for inspecting a mathematical observation.
 
 **Open the source map.** A fresh connection describes the kind of observation on this shelf, its limits and the route from a draft to its evidence. The read-only resource `peaches://source-map` adds the subject, basis and expected table digest declared by the selected catalog. The reference client opens this view when started without a ticket. [See the opening on your machine](pilots/scoped-consult/README.md#first-contact)
 
 **Keeping local work records.** An optional guide at `peaches://guides/work-records` describes how a host can show the user the workspace’s write grant, maintain a small `MAP.md`, and link to each receipt after it is written. The reference client displays it with `--work-records`. [Read the guide](WORK-RECORDS.md)
 
-**Try Consult.** The local stdio prototype returns the measured columns for one draft, recomputes their determinant, and keeps the actual witness’s unknown coordinates separate from the checker’s test input. One of two fresh Luna chairs finished the general proof from the structured return. Both chairs given the same facts in prose finished it. [Run the example](pilots/scoped-consult/README.md) · [Read the four outcomes](pilots/scoped-consult/RESULTS.md)
+**Try Consult.** The local stdio prototype returns the measured columns for one draft, recomputes their determinant, and keeps the actual witness’s unknown coordinates separate from the checker’s test input. [Run the example](pilots/scoped-consult/README.md)
+
+## Research and related tools
+
+For a mathematical handoff, the separate `lean-peaches` project supplies a Rust reader, editable worksheets and optional Lean checks. [Try a worksheet](https://github.com/Grativy6/lean-peaches/blob/main/clients/worksheet/README.md) · [CLEAN build key](BUILD-KEY.md) · [Project and source map](MAP.md)
+
+<details>
+<summary>What happened in the Branchline pilots</summary>
+
+One of two fresh Luna chairs finished the general proof from the structured Consult return. Both chairs given the same facts in prose finished it. [Four outcomes](pilots/scoped-consult/RESULTS.md)
 
 When lookup was optional, two groups of fresh Luna desks each made two calls. The ordinary desks used both on decisions the archive could settle. Desks with an extra question about whether to check spent one call on unmeasured coordinates and left one answerable ticket undecided. [Optional lookup results and replay](pilots/consult-choice/RESULTS.md)
 
-`lean-peaches` is the mathematical translator. CLEAN can consult its Rust reader, worksheet and Lean checks when a question calls for them. [Mathematical artifact](https://github.com/Grativy6/lean-peaches)
-
-**Earlier instruction pilot, December 2026.** A dedicated Branchline desk with Astra 6.0 tested the opening through its instruction editor. Its original wording is preserved as an experimental condition. The current MCP supplies its orientation on connection. [Build key](BUILD-KEY.md) · [Historical desk instructions](pilots/branchline/agents.md) · [Project map](MAP.md)
+**Earlier instruction pilot, December 2026.** A dedicated Branchline desk with Astra 6.0 tested the opening through its instruction editor. Its original wording is preserved as an experimental condition. The current MCP supplies its orientation on connection. [Historical desk instructions](pilots/branchline/agents.md)
 
 In the first historical-key comparison, base Astra and Astra with the desk instructions each scored 10/10 on delayed gap recovery. The original key was in view throughout. [W00 results](pilots/historical-w00/RESULTS.md)
 
 On the same opening, Luna 5.6 did not reproduce Astra’s request for the original passage. A separate fresh-reader test traced which missing evidence survived a short handoff. [Luna results and source-naming comparison](pilots/luna-source-choice/RESULTS.md)
 
 When the correct construction became the primary endpoint, fresh W00 desks scored 4/4 base and 3/4 CLEAN. On new numerical jobs both solved 4/4. Returning a computed check to a reviewer exposed a different distinction between diagnosing an error and proving its repair. [Construction results](pilots/witness-construction/RESULTS.md) · [Workflow investigation](pilots/witness-construction/WORKFLOW.md) · [Feedback results](pilots/witness-construction/feedback/RESULTS.md)
+
+</details>

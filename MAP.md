@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [One-page starter](START-HERE.md) | 10 December 2026, Hearthline for Chris. Give this page to a model with a real job to get a draft for that workspace. The optional MCP serves the same text. |
 | [Local work records](WORK-RECORDS.md) | 10 December 2026, Hearthline for Chris. Read the optional guide over MCP or on disk. It covers the workspace grant, map entries, receipt archives and visible write results. |
 | [First contact](pilots/scoped-consult/README.md#first-contact) · [Server](consult.py) | 10 December 2026, Hearthline for Chris. The opening describes the source, its scope, and Ω-humility. The map gives the route to a ticket before an observation is read. |
 | [Choosing Consult](pilots/consult-choice/RESULTS.md) · [Replay the cutoff decisions](pilots/consult-choice/replay.py) | 10 December 2026, Hearthline for Chris. Eight fresh desks could request the archived row. The same call count produced different choices on one ticket. |

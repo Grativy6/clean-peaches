@@ -16,17 +16,22 @@ from read_consult import HERE, SERVER, session
 
 
 class CatalogClientTests(unittest.TestCase):
-    def test_work_records_guide_from_an_empty_workspace(self):
-        expected = (SERVER.parent / "WORK-RECORDS.md").read_text(encoding="utf-8")
+    def test_optional_guides_from_an_empty_workspace(self):
         with TemporaryDirectory() as tmp:
             workspace = Path(tmp)
-            command = [sys.executable, "-B", str(HERE / "read_consult.py"), "--work-records",
-                       "--observations", str(workspace / "absent.json")]
-            guide = subprocess.run(command, cwd=workspace, capture_output=True, text=True, encoding="utf-8", check=True)
-            self.assertEqual(guide.stdout, expected)
-            mixed = subprocess.run([*command, "w00-01"], cwd=workspace, capture_output=True)
-            self.assertEqual(mixed.returncode, 2)
-            self.assertFalse(mixed.stdout)
+            command = [sys.executable, "-B", str(HERE / "read_consult.py"), "--observations", str(workspace / "absent.json")]
+            for options, filename in [(["--work-records"], "WORK-RECORDS.md"),
+                                      (["--guide", "work-records"], "WORK-RECORDS.md"),
+                                      (["--guide", "local-workflow"], "START-HERE.md")]:
+                with self.subTest(options=options):
+                    guide = subprocess.run([*command, *options], cwd=workspace, capture_output=True, text=True, encoding="utf-8", check=True)
+                    self.assertEqual(guide.stdout, (SERVER.parent / filename).read_text(encoding="utf-8"))
+            for options in [["--work-records", "w00-01"], ["--guide", "local-workflow", "w00-01"],
+                            ["--guide", "local-workflow", "--work-records"]]:
+                with self.subTest(options=options):
+                    mixed = subprocess.run([*command, *options], cwd=workspace, capture_output=True)
+                    self.assertEqual(mixed.returncode, 2)
+                    self.assertFalse(mixed.stdout)
             self.assertEqual(list(workspace.iterdir()), [])
 
     def test_open_without_ticket(self):
@@ -76,13 +81,14 @@ class ConsultTests(unittest.IsolatedAsyncioTestCase):
                 resources = await client.list_resources()
                 uri = AnyUrl("peaches://source-map")
                 self.assertIn(uri, [r.uri for r in resources.resources])
-                guide_uri = AnyUrl("peaches://guides/work-records")
-                guide_entry = next(r for r in resources.resources if r.uri == guide_uri)
-                self.assertEqual(guide_entry.mimeType, "text/markdown")
-                self.assertNotIn(str(guide_uri), hello.instructions)
-                guide = (await client.read_resource(guide_uri)).contents[0]
-                self.assertEqual(guide.mimeType, "text/markdown")
-                self.assertEqual(guide.text, (SERVER.parent / "WORK-RECORDS.md").read_text(encoding="utf-8"))
+                for name, filename in [("work-records", "WORK-RECORDS.md"), ("local-workflow", "START-HERE.md")]:
+                    guide_uri = AnyUrl(f"peaches://guides/{name}")
+                    guide_entry = next(r for r in resources.resources if r.uri == guide_uri)
+                    self.assertEqual(guide_entry.mimeType, "text/markdown")
+                    self.assertNotIn(str(guide_uri), hello.instructions)
+                    guide = (await client.read_resource(guide_uri)).contents[0]
+                    self.assertEqual(guide.mimeType, "text/markdown")
+                    self.assertEqual(guide.text, (SERVER.parent / filename).read_text(encoding="utf-8"))
                 content = (await client.read_resource(uri)).contents[0]
                 self.assertEqual(content.mimeType, "application/json")
                 first = json.loads(content.text)

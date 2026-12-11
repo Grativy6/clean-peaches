@@ -13,6 +13,7 @@ Digest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Pair = tuple[StrictInt, StrictInt]
 SOURCE_MAP_URI = "peaches://source-map"
 WORK_RECORDS_URI = "peaches://guides/work-records"
+LOCAL_WORKFLOW_URI = "peaches://guides/local-workflow"
 ORIENTATION = (
     "CLEAN PEACHES links a draft revision to its evidence. "
     "This catalog describes two columns reported at one test input. "
@@ -101,6 +102,12 @@ def make_server(catalog: Catalog, source: Path) -> FastMCP:
                      mime_type="text/markdown")
     def work_records() -> str:
         return Path(__file__).resolve().with_name("WORK-RECORDS.md").read_text(encoding="utf-8")
+
+    @server.resource(LOCAL_WORKFLOW_URI, name="local_workflow", title="Make CLEAN PEACHES your own",
+                     description="One-page starting point for drafting a workflow in the person’s own workspace and terms.",
+                     mime_type="text/markdown")
+    def local_workflow() -> str:
+        return Path(__file__).resolve().with_name("START-HERE.md").read_text(encoding="utf-8")
 
     @server.tool()
     def consult(ticket: str, subject: str, draft_sha256: Digest) -> Receipt:
