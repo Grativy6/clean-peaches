@@ -1,6 +1,7 @@
 """Read selected Lean PEACHES lookup records locally, in a terminal or over MCP."""
 
 import argparse
+from copy import deepcopy
 from decimal import Decimal, InvalidOperation
 import hashlib
 import json
@@ -14,7 +15,7 @@ PROFILE = "clean-peaches.lookup/1"
 MAP_URI = "peaches://math"
 ORIENTATION = (
     "This local math shelf contains named questions, assumptions, answers, limits and source pointers. "
-    "find_math searches the shelf. read_math reopens one exact key. "
+    "find_math searches the shelf. read_math reopens one key or a list of keys from one edition. "
     "An index lookup does not replay a proof or grant permission. "
     f"The shelf identity and size are at {MAP_URI}."
 )
@@ -150,19 +151,25 @@ class Shelf:
         return {"shelf_sha256": self.digest, "total": len(keys), "hits": hits,
                 "next_offset": end if end < len(keys) else None}
 
-    def read(self, key: str, expected=None):
+    def read(self, key: str | list[str], expected=None):
+        """Resolve all requested keys against a single checked snapshot."""
         self._check(expected)
-        if key not in self._records:
+        single = isinstance(key, str)
+        keys = [key] if single else key
+        if not isinstance(keys, list) or not keys or not all(isinstance(k, str) for k in keys):
+            raise ShelfError("Expected a key or a nonempty list of question keys")
+        if len(set(keys)) != len(keys):
+            raise ShelfError("Supply each question key once")
+        if any(k not in self._records for k in keys):
             raise ShelfError("Unknown question key on this shelf")
+        # Callers can edit the returned data without changing the pinned copy.
+        rows = [deepcopy(self._records[k]) for k in keys]
+        payload = {"record": rows[0]} if single else {"records": rows}
         return {"shelf_sha256": self.digest, "basis": "index lookup",
-                "proof_replayed": False, "authorization": "not evaluated",
-                "record": self._records[key]}
+                "proof_replayed": False, "authorization": "not evaluated", **payload}
 
 
-def compare(result, other):
-    """Compare one lookup with a separately selected record or shelf, offline."""
-    row = result["record"]
-    reference = other.read(row["entry"]["key"])["record"]
+def _same(row, reference):
     # Field order and whitespace can differ. Retain JSON types, even for true vs 1.
     def encoded(obj):
         return json.dumps(obj, sort_keys=True, separators=(",", ":"))
@@ -177,6 +184,18 @@ def compare(result, other):
         if encoded(row["entry"]) != encoded(reference["entry"]):
             raise ShelfError("Lookup mismatch in additional entry fields")
         raise ShelfError("Lookup mismatch in index, checkpoint or other metadata")
+
+
+def compare(result, other):
+    """Compare the selected records against another local file in one read."""
+    rows = [result["record"]] if "record" in result else result["records"]
+    keys = [row["entry"]["key"] for row in rows]
+    references = other.read(keys)["records"]
+    for row, reference in zip(rows, references, strict=True):
+        try:
+            _same(row, reference)
+        except ShelfError as error:
+            raise ShelfError(f"{error} for {row['entry']['key']!r}") from None
     return {**result, "matching_record_in": other.digest}
 
 
@@ -199,8 +218,8 @@ def serve(shelf: Shelf):
         return shelf.find(query, offset)
 
     @server.tool(annotations=readonly)
-    def read_math(key: str, shelf_sha256: str | None = None) -> dict[str, object]:
-        """Looks up one exact question key. An optional shelf digest binds a return visit."""
+    def read_math(key: str | list[str], shelf_sha256: str | None = None) -> dict[str, object]:
+        """One key returns record. A nonempty list returns records in request order, all or none."""
         return shelf.read(key, shelf_sha256)
 
     return server
@@ -212,21 +231,25 @@ def human(result):
         if result["next_offset"] is not None:
             lines.append(f"More matches with --offset {result['next_offset']}")
         return "\n".join(lines) or "No matches on this shelf."
-    if "record" not in result:
+    if "record" not in result and "records" not in result:
         return f"{result['questions']} questions · {result['shelf_sha256']}\n{ORIENTATION}"
-    r = result["record"]
+    rows = [result["record"]] if "record" in result else result["records"]
+    note = "Index lookup only. No proof ran here."
+    if "matching_record_in" in result:
+        label = "Same record in " if len(rows) == 1 else "Same records in "
+        note += "\n" + label + result["matching_record_in"]
+    return "\n\n".join([*(_render(r) for r in rows), note])
+
+
+def _render(r):
     e = r["entry"]
     source = e["source"]
     if e.get("declaration"):
         source += " · " + e["declaration"]
     chapter = r["chapter"]
-    note = "Index lookup only. No proof ran here."
-    if "matching_record_in" in result:
-        note += "\nSame record in " + result["matching_record_in"]
     return "\n\n".join([e["question"], "Given\n" + e["given"], e["answer"],
                          "Limit\n" + e["limit"],
-                         f"Source\n{chapter['chapter']} · revision {chapter['revision']}\n{source}",
-                         note])
+                         f"Source\n{chapter['chapter']} · revision {chapter['revision']}\n{source}"])
 
 
 def main():
@@ -234,7 +257,7 @@ def main():
     parser.add_argument("shelf", type=Path, help="Rust --shelf or --record output")
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--find", metavar="WORDS")
-    action.add_argument("--read", metavar="KEY")
+    action.add_argument("--read", action="append", metavar="KEY", help="Repeat for a group of keys")
     action.add_argument("--mcp", action="store_true", help="Serve this file over MCP stdio")
     parser.add_argument("--offset", type=int, help="Skip matches in --find")
     parser.add_argument("--against", type=Path, help="Compare --read with another local record or shelf")
@@ -260,7 +283,7 @@ def main():
         if args.find is not None:
             answer = shelf.find(args.find, args.offset or 0)
         elif args.read is not None:
-            answer = shelf.read(args.read)
+            answer = shelf.read(args.read[0] if len(args.read) == 1 else args.read)
             if args.against is not None:
                 answer = compare(answer, Shelf(args.against))
         else:

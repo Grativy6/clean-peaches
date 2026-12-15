@@ -18,6 +18,18 @@ python math_shelf.py pilots/math-shelf/ring.json --read ring.cost
 
 This runs offline with the standard library. The first command finds the question. The others print what was given, the answer, its limit and where to check it. A missing key only means this copy lacks that question. Append `--json` to see the complete record, including the original index and checkpoint digests.
 
+## One visit, several questions
+
+When the keys are already known, an ordered selection can come back in one call. This example returns the cost before the time.
+
+```sh
+python math_shelf.py pilots/math-shelf/ring.json --read ring.cost --read ring.turn --json
+```
+
+The MCP equivalent is `read_math` with `{"key":["ring.cost","ring.turn"]}`. A list returns `records`, even for a one-element list. A single string keeps the original `record` response. The server checks the shelf once per call and returns all the selected records in request order. An empty list, repeated key, unknown key or changed file gives an error without a partial answer.
+
+Grouping saves round trips. When the first answer determines which question matters next, separate reads can send less information.
+
 ## What if the question changes?
 
 Two senders have the same total of 137. One adds 19 to twice 59. The other adds 17 to twice 60. Their original answers agreed at cap 317. The receiver now asks about cap 318.
@@ -65,7 +77,7 @@ cd ../clean-peaches
 python math_shelf.py pilots/math-shelf/ring.json --read ring.turn --against ../lean-peaches/turn.json
 ```
 
-An exact question can survive repacking. `--against` compares one record, including its premises, limits, source metadata and extra fields. Field order and whitespace can change. A difference gives an error instead of printing an answer. Matching two copies leaves the mathematical proof and the origin of the copies to check separately.
+An exact question can survive repacking. `--against` compares the selected records, including their premises, limits, source metadata and extra fields. Field order and whitespace can change. A difference gives an error instead of printing an answer. Matching two copies leaves the mathematical proof and the origin of the copies to check separately.
 
 To pin the **whole file**, run without a lookup to see its SHA-256. A later invocation can add `--expect sha256:…` using the digest you kept. Even a newline change produces a different edition.
 
@@ -77,7 +89,7 @@ With the [pinned dependency](../../requirements.txt) installed, configure your l
 python /path/to/clean-peaches/math_shelf.py /path/to/ring.json --mcp
 ```
 
-Use paths for your machine. The host selects one local file. The opening describes the material. The resource `peaches://math` gives its identity and size. `find_math` matches all the search words and returns at most eight titles and keys, with an offset for more. `read_math` returns a record by exact key with an optional `shelf_sha256` for a return visit. Each access checks the selected file against its opening bytes.
+Use paths for your machine. The host selects one local file. The opening describes the material. The resource `peaches://math` gives its identity and size. `find_math` matches all the search words and returns at most eight titles and keys, with an offset for more. `read_math` accepts an exact key or a list of keys and an optional `shelf_sha256` for a return visit. Each access checks the selected file against its opening bytes.
 
 The server has no tool for selecting a file, running a proof, following a source pointer or writing a record. The optional cross-file comparison runs only in the terminal. A host can pass tool results to its model. Pick a file whose entire contents may be shared there.
 

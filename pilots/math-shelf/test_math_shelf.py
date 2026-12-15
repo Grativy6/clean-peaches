@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -68,6 +69,50 @@ class TestShelf(unittest.TestCase):
             s.find("???")
         with self.assertRaises(ShelfError):
             s.find("meter", -1)
+
+    def test_grouped_lookup_one_check_preserves_order_and_current_snapshot(self):
+        rows = [example("first"), example("second")]
+        shelf = self.save(rows)
+        with patch("math_shelf._read", return_value=self.path.read_bytes()) as read:
+            result = shelf.read(["second", "first"], shelf.digest)
+            read.assert_called_once_with(self.path)
+        self.assertEqual(result["records"], rows[::-1])
+        self.assertNotIn("record", result)
+        self.assertEqual(shelf.read(["first"])["records"], rows[:1])
+        self.assertEqual(result["proof_replayed"], False)
+        self.assertEqual(result["authorization"], "not evaluated")
+        result["records"][0]["entry"]["details"]["threshold"] = 123
+        self.assertEqual(shelf.read("second")["record"], rows[1])
+        altered = shelf.read("first")
+        altered["record"]["entry"]["given"] = "Different"
+        self.assertEqual(shelf.read("first")["record"], rows[0])
+        for keys in ([], ["first", "unknown"], ["first", "first"], [1], None, ["first", []]):
+            with self.assertRaises(ShelfError):
+                shelf.read(keys)
+        with self.assertRaisesRegex(ShelfError,"digest mismatch"):
+            shelf.read(["first","second"], "sha256:"+"0"*64)
+        self.path.write_bytes(self.path.read_bytes()+b" ")
+        with self.assertRaisesRegex(ShelfError,"changed"):
+            shelf.read(["second","first"])
+
+    def test_grouped_command_compares_only_selected_rows_without_partial_output(self):
+        path = Path(__file__).with_name("ring.json")
+        rows = json.loads(path.read_bytes())
+        self.save(rows[::-1]+[example()])
+        cmd = [sys.executable, "-S", "-B", str(ROOT/"math_shelf.py"), str(path),
+               "--read", "ring.cost", "--read", "ring.turn", "--against", str(self.path)]
+        result = json.loads(subprocess.check_output(cmd+["--json"]))
+        self.assertEqual(result["records"], rows[::-1])
+        self.assertIn("matching_record_in",result)
+        output = subprocess.check_output(cmd).decode("utf-8")
+        self.assertLess(output.index(rows[1]["entry"]["question"]),
+                        output.index(rows[0]["entry"]["question"]))
+        rows[0]["entry"]["limit"] = "Changed after packing"
+        self.save(rows)
+        fail = subprocess.run(cmd,capture_output=True)
+        self.assertNotEqual(fail.returncode,0)
+        self.assertEqual(fail.stdout,b"")
+        self.assertIn(b"ring.turn",fail.stderr)
 
     def test_edition_change_and_restore(self):
         s = self.save(example())
@@ -203,8 +248,17 @@ class TestTransport(unittest.IsolatedAsyncioTestCase):
                 got = await session.call_tool("read_math", args)
                 self.assertEqual(got.structuredContent["record"], example())
                 self.assertFalse(got.structuredContent["proof_replayed"])
+                many = {"key":["other","test.ring"],"shelf_sha256":digest}
+                response = await session.call_tool("read_math", many)
+                self.assertFalse(response.isError)
+                self.assertEqual(response.structuredContent["records"], [example("other"), example()])
+                self.assertNotIn("record",response.structuredContent)
+                for keys in (["other","absent"], [], ["other","other"]):
+                    rejected = await session.call_tool("read_math", {"key":keys})
+                    self.assertTrue(rejected.isError)
+                    self.assertIsNone(rejected.structuredContent)
                 path.write_bytes(original+b" ")
-                for tool, params in [("find_math",{"query":"meter"}),("read_math",args)]:
+                for tool, params in [("find_math",{"query":"meter"}),("read_math",args),("read_math",many)]:
                     bad = await session.call_tool(tool,params)
                     self.assertTrue(bad.isError)
                     self.assertIn("changed",bad.content[0].text)
