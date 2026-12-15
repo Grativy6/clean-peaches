@@ -245,6 +245,36 @@ class TestShelf(unittest.TestCase):
         self.assertEqual(view["record"], row)
         self.assertNotIn("Evidence described by the source", human(view))
 
+    def test_where_a_condition_came_from(self):
+        from math_shelf import compare
+        row = example()
+        row["entry"]["route"] = {"guard": "Scale is nonzero", "guard_origin": "derived",
+                                 "reopen": "Change the unit assumption."}
+        a = self.save(row)
+        result = a.read("test.ring")
+        self.assertFalse(result["proof_replayed"])
+        self.assertIn("(derived)", human(result))
+        self.assertIn("Scale is nonzero", human(result))
+        self.assertIn("Change the unit", human(result))
+        self.assertEqual(a.find("derived nonzero")["total"], 1)
+        row["entry"]["route"]["guard_origin"] = "supplied"
+        b = self.save(row)
+        self.assertIn("(supplied)", human(b.read("test.ring")))
+        with self.assertRaisesRegex(ShelfError, "entry.route.guard_origin"):
+            compare(result, b)
+        del row["entry"]["route"]["guard_origin"]
+        c = self.save(row)
+        self.assertIn("origin unreported", human(c.read("test.ring")))
+        with self.assertRaisesRegex(ShelfError, "entry.route.guard_origin"):
+            compare(result, c)
+
+    def test_nontext_route_metadata_is_carried_as_data(self):
+        row = example()
+        row["entry"]["route"] = {"guard": ["A", "B"], "guard_origin": False}
+        answer = self.save(row).read("test.ring")
+        self.assertEqual(answer["record"], row)
+        self.assertNotIn("Condition described", human(answer))
+
     def test_worked_example(self):
         tested = Shelf(Path(__file__).with_name("ring.json"))
         self.assertEqual(tested.describe()["questions"], 2)
