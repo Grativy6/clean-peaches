@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[Who asked twice?](pilots/disclosure/RETURN.md)** A print desk hears two ordinary questions. Together they identify the caller’s shift. [Open the offline page](pilots/disclosure/return.html) and try both wordings.
+
 [What could this source change?](pilots/gaps/README.md) Save the [single HTML file](pilots/gaps/index.html) and open it locally. A photo envelope that can only help later becomes enough to settle a museum caption after another desk identifies the photograph. Try the two handoffs, preview the missing facts that would travel or open a map of your own. The example needs no install, account or model.
 
 **[What disappeared from the edit?](pilots/paired/README.md)** Two versions of a caption have the same final fields. See which one once had a photo credit. The local reader keeps that distinction through a handoff.

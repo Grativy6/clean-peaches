@@ -22,6 +22,8 @@ python3 -B reveal.py pilots/disclosure/print-desk.json open --sensitive voluntee
 
 The first answer identifies the volunteer in all four cases. The second leaves both volunteers possible. “Is pickup available?” is a different question. The visitor and host decide which one they need and what they have permission to share.
 
+[Switch seats](RETURN.md) to see what asking the question can tell the person who answers. With an earlier observation, the forward reader also [compares linked and unlinked visits](RETURN.md#do-the-visits-belong-together).
+
 ## Use your own board
 
 [reveal.py](../../reveal.py) accepts a finite Lean PEACHES board. The locally known possibilities go in `states`. Each state has a unique text `id`, one retained `reading`, and an `answers` object. List the question names once in `questions`. Use exact text for selected answers. A missing or null answer stops the check. Several possibilities for an unknown answer can be represented as separate states. The result is conditional on your list.
