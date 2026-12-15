@@ -11,6 +11,8 @@ python3 -B residues.py --values 54 62 --mod 2 4 8 --show
 python3 -B residues.py --values 54 62 68 --mod 2 4 8 --show
 ~~~
 
+For actual rows that witness a disagreement or a source that can leave, see [When a copy counts](ORIGINALS.md).
+
 ## What travels
 
 The reader calculates a period from the greatest common divisor of differences between the values, and a base from any value modulo that period. If the modulus divides the period, all the inputs agree. The unique answer is the base reduced at that modulus.

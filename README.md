@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[When a copy counts](pilots/disclosure/originals.html)** Take four readings to a second desk. What happens when two of them come from one source and leave together? [Try your own numbers](pilots/disclosure/ORIGINALS.md).
+
 **[How far past the bell?](pilots/disclosure/REMAINDERS.md)** A third reading changes the answer at four minutes and leaves it alone at two. [Open the offline clock](pilots/disclosure/remainders.html) or save a local record you can question later.
 
 **[Who asked twice?](pilots/disclosure/RETURN.md)** A print desk hears two ordinary questions. Together they identify the caller’s shift. [Open the offline page](pilots/disclosure/return.html) and try both wordings.

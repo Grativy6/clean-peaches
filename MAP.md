@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [When a copy counts](pilots/disclosure/ORIGINALS.md) · [Two desks](pilots/disclosure/originals.html) · [Reader](witnesses.py) · [Tests](pilots/disclosure/test_witnesses.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Keep original rows for remainder decisions under explicit loss, source and travel assumptions. The optional shelf entry omits the source rows. |
 | [How far past the bell?](pilots/disclosure/REMAINDERS.md) · [Clock](pilots/disclosure/remainders.html) · [Reader](residues.py) · [Tests](pilots/disclosure/test_residues.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. A separate calculated record for choosing a modulus after travel. The fixed-answer packet keeps its original scope. |
 | [Unfinished trips](pilots/disclosure/CARRY.md) · [Local packet](carry.py) · [Tests](pilots/disclosure/test_carry.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Keep one fixed question while adding shared visits on an integer line. The packet preserves the paid cost and the distinction between open, unique and no matching history. |
 | [Did the answer change?](pilots/disclosure/CHANGES.md) · [Reader](changes.py) · [Tests](pilots/disclosure/test_changes.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Group whole histories by observation, compare versions and find the first affordable different answer. |
