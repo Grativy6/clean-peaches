@@ -66,7 +66,7 @@ def step(entries, stops):
     return trim(x for z in sorted(set(stops)) for x in local(z))
 
 
-def start(board, source, target, end, spent, by=(), case=None):
+def selection(board, source, target, end, spent, by=(), case=None):
     if not target or not end or not spent:
         raise ValueError("An initial board needs a question, --end and --spent")
     if len(by) != len(set(by)):
@@ -84,17 +84,22 @@ def start(board, source, target, end, spent, by=(), case=None):
         raise ValueError("Use --case to select one observed pattern on this board")
     scope = {"target": target, "end": end, "spent": spent, "by": list(by),
              "board_sha256": source, "pattern_sha256": digest(chosen)}
-    return pack(scope, 0, digest(scope), trim(views[chosen]))
+    return scope, views[chosen]
 
 
-def pack(scope, visits, trace, entries):
-    core = {"profile": PROFILE, "scope": scope, "visits": visits,
+def start(board, source, target, end, spent, by=(), case=None):
+    scope, entries = selection(board, source, target, end, spent, by, case)
+    return pack(scope, 0, digest(scope), trim(entries))
+
+
+def pack(scope, visits, trace, entries, *, profile=PROFILE):
+    core = {"profile": profile, "scope": scope, "visits": visits,
             "trace": trace, "rows": [list(r) for r in entries]}
     return {**core, "digest": digest(core)}
 
 
-def verify(packet):
-    if (not isinstance(packet, dict) or packet.get("profile") != PROFILE or
+def checked_header(packet, profile):
+    if (not isinstance(packet, dict) or packet.get("profile") != profile or
             set(packet) != {"profile", "scope", "visits", "trace", "rows", "digest"}):
         raise ValueError("Expected a complete continuation packet")
     scope = packet["scope"]
@@ -117,13 +122,18 @@ def verify(packet):
     entries = packet["rows"]
     if not isinstance(entries, list) or not entries:
         raise ValueError("Missing histories")
+    if packet["digest"] != digest({k:v for k,v in packet.items() if k!="digest"}):
+        raise ValueError("Packet digest mismatch")
+    return entries
+
+
+def verify(packet):
+    entries = checked_header(packet, PROFILE)
     for x in entries:
         if (not isinstance(x, list) or len(x) != 3 or type(x[0]) is not int
                 or x[0] < 0 or type(x[1]) is not int):
             raise ValueError("Expected paid cost, endpoint and answer in every row")
         name(x[2])
-    if packet["digest"] != digest({k:v for k,v in packet.items() if k!="digest"}):
-        raise ValueError("Packet digest mismatch")
     if entries != [list(r) for r in trim(map(tuple,entries))]:
         raise ValueError("Rows are redundant or out of order")
     return packet
