@@ -1,0 +1,50 @@
+{
+  "questions": [
+    "room",
+    "volunteer",
+    "open"
+  ],
+  "subjects": {
+    "room": "Where is the print pickup?",
+    "volunteer": "Who is staffing it?",
+    "open": "Is pickup available?"
+  },
+  "states": [
+    {
+      "id": "slot-1",
+      "reading": "morning",
+      "answers": {
+        "room": "hall",
+        "volunteer": "Robin",
+        "open": "yes"
+      }
+    },
+    {
+      "id": "slot-2",
+      "reading": "morning",
+      "answers": {
+        "room": "garden",
+        "volunteer": "Ash",
+        "open": "yes"
+      }
+    },
+    {
+      "id": "slot-3",
+      "reading": "evening",
+      "answers": {
+        "room": "hall",
+        "volunteer": "Ash",
+        "open": "yes"
+      }
+    },
+    {
+      "id": "slot-4",
+      "reading": "evening",
+      "answers": {
+        "room": "garden",
+        "volunteer": "Robin",
+        "open": "yes"
+      }
+    }
+  ]
+}
