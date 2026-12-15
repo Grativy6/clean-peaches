@@ -18,6 +18,25 @@ python math_shelf.py pilots/math-shelf/ring.json --read ring.cost
 
 This runs offline with the standard library. The first command finds the question. The others print what was given, the answer, its limit and where to check it. A missing key only means this copy lacks that question. Append `--json` to see the complete record, including the original index and checkpoint digests.
 
+## What if the question changes?
+
+Two senders have the same total of 137. One adds 19 to twice 59. The other adds 17 to twice 60. Their original answers agreed at cap 317. The receiver now asks about cap 318.
+
+```sh
+python math_shelf.py pilots/math-shelf/allowance.json --read split.allowance
+```
+
+The [record](allowance.json) keeps both possibilities visible. One bit would resolve this decision. Was the second allowance at least 60? Recovering both original numbers would take a wider label.
+
+To regenerate the record, use a [Lean PEACHES](https://github.com/Grativy6/lean-peaches) checkout that contains `examples/receipts/Seventeen.lean`. In a UTF-8 shell from that root, choose fresh output files.
+
+```sh
+lean --run examples/receipts/Seventeen.lean --chapter 318 137 > allowance.json
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index allowance.json --record split.allowance > answer.json
+```
+
+The file name `allowance.json` is part of the exchange. In CLEAN, compare your copy by adding `--against /path/to/answer.json` to the lookup. The source digest identifies the generated index. This example has no release checkpoint on that index. The source field points to the program in Lean PEACHES.
+
 ## Take one result home
 
 The two records come from the [Lean PEACHES index](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/reader/keystones/point-and-ring.json) by Christopher Daniel Pang with Hearthline. The [proof source](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/examples/point-and-ring/Paint.lean) and [replay](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/examples/point-and-ring/README.md#replay) live there. You can independently export the first record from that revision, then compare it here. In a shell with UTF-8 output, from a Lean PEACHES checkout beside this one, write to a fresh file.

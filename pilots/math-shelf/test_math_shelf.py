@@ -149,6 +149,21 @@ class TestShelf(unittest.TestCase):
             self.save(bad)
             self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
 
+    def test_generated_partial_reading(self):
+        shelf = Shelf(Path(__file__).with_name("allowance.json"))
+        result = shelf.read("split.allowance")
+        row = result["record"]
+        self.assertFalse(result["proof_replayed"])
+        self.assertNotIn("checkpoint", row)
+        e = row["entry"]
+        self.assertEqual(e["input"], {"cap": 318, "total": 137})
+        self.assertEqual(e["verdict"], "split")
+        self.assertEqual(e["turn_cut_if_split"], 60)
+        self.assertIn("Both answers", human(result))
+        for d in range(69):
+            self.assertEqual(21747000 * 319 * 137 <= (995499 - 150*137 - d)**2,
+                             d < e["turn_cut_if_split"])
+
     def test_worked_example(self):
         tested = Shelf(Path(__file__).with_name("ring.json"))
         self.assertEqual(tested.describe()["questions"], 2)
