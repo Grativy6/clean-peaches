@@ -27,6 +27,8 @@ Change the first limit to 3, 4 and 21. These give three different outcomes.
 
 The first changing route matters more than the second cheapest route. [Lean PEACHES proves](https://github.com/Grativy6/lean-peaches/blob/054310e6caac6353593d7df292e6ddeb198dd12f/CleanPeaches/Translation/FirstDifferent.lean) that two witnesses per group of remaining costs suffice for those three outcomes at all limits on the first cost. The reader still uses the full board to count alternatives and compare exact answer sets.
 
+[Keep a route open](CARRY.md) if another visit may still arrive. The two witnesses here summarize a finished question. They can lose a useful endpoint.
+
 ## Compare two boards
 
 The [two-visit experiment](https://github.com/Grativy6/lean-peaches/blob/054310e6caac6353593d7df292e6ddeb198dd12f/examples/two-primes/CHANGE.md) supplies a real comparison. Each state is a whole possible history. The reading gives three signs. The answering party also observes the first and second requests, including visible silence. Ask for the current source. Set `LEAN_PEACHES` to the companion checkout and use a fresh filename for the stationary board.

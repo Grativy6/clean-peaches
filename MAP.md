@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [Unfinished trips](pilots/disclosure/CARRY.md) · [Local packet](carry.py) · [Tests](pilots/disclosure/test_carry.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Keep one fixed question while adding shared visits on an integer line. The packet preserves the paid cost and the distinction between open, unique and no matching history. |
 | [Did the answer change?](pilots/disclosure/CHANGES.md) · [Reader](changes.py) · [Tests](pilots/disclosure/test_changes.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Group whole histories by observation, compare versions and find the first affordable different answer. |
 | [Who asked twice?](pilots/disclosure/RETURN.md) · [Interactive page](pilots/disclosure/return.html) · [Local reader](return_path.py) · [Tests](pilots/disclosure/test_return_path.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang with a two-visit example from Hearthline_Work. Compare arrival, the request and repeated choices. The forward reader shows which determinations depend on treating two visits as one source. |
 | [One bit for whom?](pilots/disclosure/README.md#one-bit-for-whom) · [Sender check](reveal.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Compare a sender with the reading and an answer-only sender. Includes a three-prime example and exhaustive five-answer graph tests. |

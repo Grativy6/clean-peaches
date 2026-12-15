@@ -33,6 +33,8 @@ An exhibit team already has a caption index and a folder of source notes. Its wo
 
 ## Before a handoff
 
+**[What if another stop comes in?](pilots/disclosure/CARRY.md)** A courier started at the Hall or the Garden. Save the smallest list of routes that still answers the original question when another stop appears. Try a local packet you can reopen in another process.
+
 **[Did the answer change?](pilots/disclosure/CHANGES.md)** Two routes fit the same evidence. Both reach the hall. Find the first route that could reach the garden, or compare earlier and newly possible answers across two versions of a record.
 
 **[What else would the answer give away?](pilots/disclosure/README.md)** A visitor knows the shift and asks for the pickup room. Could the answer identify the volunteer? A small local check shows what the recipient already knows and what the two facts would reveal together.

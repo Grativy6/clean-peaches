@@ -1,0 +1,86 @@
+{
+  "questions": [
+    "origin",
+    "marker",
+    "paid"
+  ],
+  "subjects": {
+    "origin": "Where did the courier start?",
+    "marker": "Last position on the path",
+    "paid": "Distance already traveled"
+  },
+  "states": [
+    {
+      "id": "30-30",
+      "reading": "print delivery",
+      "answers": {
+        "origin": "Hall",
+        "marker": "30",
+        "paid": "0"
+      }
+    },
+    {
+      "id": "30-74",
+      "reading": "print delivery",
+      "answers": {
+        "origin": "Hall",
+        "marker": "74",
+        "paid": "44"
+      }
+    },
+    {
+      "id": "30-85",
+      "reading": "print delivery",
+      "answers": {
+        "origin": "Hall",
+        "marker": "85",
+        "paid": "55"
+      }
+    },
+    {
+      "id": "30-106",
+      "reading": "print delivery",
+      "answers": {
+        "origin": "Hall",
+        "marker": "106",
+        "paid": "76"
+      }
+    },
+    {
+      "id": "39-30",
+      "reading": "print delivery",
+      "answers": {
+        "origin": "Garden",
+        "marker": "30",
+        "paid": "9"
+      }
+    },
+    {
+      "id": "39-74",
+      "reading": "print delivery",
+      "answers": {
+        "origin": "Garden",
+        "marker": "74",
+        "paid": "35"
+      }
+    },
+    {
+      "id": "39-85",
+      "reading": "print delivery",
+      "answers": {
+        "origin": "Garden",
+        "marker": "85",
+        "paid": "46"
+      }
+    },
+    {
+      "id": "39-106",
+      "reading": "print delivery",
+      "answers": {
+        "origin": "Garden",
+        "marker": "106",
+        "paid": "67"
+      }
+    }
+  ]
+}
