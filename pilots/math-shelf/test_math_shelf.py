@@ -194,6 +194,15 @@ class TestShelf(unittest.TestCase):
             self.save(bad)
             self.assertNotEqual(subprocess.run(cmd, capture_output=True).returncode, 0)
 
+    def test_interval_client_keeps_the_ignored_source_with_the_result(self):
+        view = Shelf(Path(__file__).with_name("route.json")).read("interval.survives")
+        row = view["record"]["entry"]
+        self.assertEqual(row["input"]["scope"], "test-line")
+        self.assertEqual(row["input"]["ignored"], [1, 1])
+        self.assertEqual(row["result"], {"survives": True, "witness": [1, 2]})
+        self.assertIn("More than one", human(view))
+        self.assertFalse(view["proof_replayed"])
+
     def test_generated_partial_reading(self):
         shelf = Shelf(Path(__file__).with_name("allowance.json"))
         result = shelf.read("split.allowance")

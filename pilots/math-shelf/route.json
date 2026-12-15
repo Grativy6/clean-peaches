@@ -1,0 +1,49 @@
+{
+  "chapter": {
+    "chapter": "When a record is withdrawn",
+    "origin": "Lean PEACHES interval client",
+    "revision": 1
+  },
+  "entry": {
+    "also": [
+      "CleanPeaches.Withdrawals.exact_list",
+      "CleanPeaches.Withdrawals.bit_price"
+    ],
+    "answer": "Interval [1, 2] survives. All of its links remain.",
+    "basis": "integer label decoded locally",
+    "declaration": "CleanPeaches.Withdrawals.enough",
+    "given": "A nonempty log on links 1 through 4, with at most one record per interval. All links are available. The record for [1, 1] is ignored.",
+    "input": {
+      "ignored": [
+        1,
+        1
+      ],
+      "links": 4,
+      "packet_digest": "sha256:9fe72484d3139de36677537919c361b94579b1449c5892713755654dd2913f90",
+      "profile": "lean-peaches.intervals/1",
+      "scope": "test-line",
+      "unavailable": []
+    },
+    "key": "interval.survives",
+    "limit": "This compares a selected packet with one withdrawal scenario. Each lookup starts from the original log. More than one ignored interval may require source records the label cannot recover.",
+    "question": "Does any recorded interval still cover only available links?",
+    "result": {
+      "survives": true,
+      "witness": [
+        1,
+        2
+      ]
+    },
+    "source": "CleanPeaches/Translation/Withdrawals.lean",
+    "tags": [
+      "withdrawal",
+      "interval",
+      "survival",
+      "one",
+      "retained"
+    ]
+  },
+  "index": "route.json",
+  "index_sha256": "sha256:575dcf05b375fd7653c240204958d45d6b2bc4d1de38ecaa07c928a2edda15fe",
+  "profile": "clean-peaches.lookup/1"
+}

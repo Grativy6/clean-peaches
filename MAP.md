@@ -6,6 +6,7 @@
 | --- | --- |
 | [One-page starter](START-HERE.md) | 10 December 2026, Hearthline for Chris. Give this page to a model with a real job to get a draft for that workspace. The optional MCP serves the same text. |
 | [Local work records](WORK-RECORDS.md) | 10 December 2026, Hearthline for Chris. Read the optional guide over MCP or on disk. It covers the workspace grant, map entries, receipt archives and visible write results. |
+| [A source is withdrawn](pilots/math-shelf/README.md#what-if-a-source-disappears) · [Result](pilots/math-shelf/route.json) | 15 December 2026, Hearthline for Chris. Read a single surviving route and its scope from the separate interval client. |
 | [One visit, several questions](pilots/math-shelf/README.md#one-visit-several-questions) | 15 December 2026, Hearthline for Chris. Reopen selected records in one call from one checked edition. The existing single-key response stays available. |
 | [A board comparison](pilots/math-shelf/README.md#can-the-next-person-keep-an-earlier-result) | 15 December 2026, Hearthline for Chris. Open the Rust reader’s report about which earlier positives a receiver can keep at a given reading. |
 | [A changed cap](pilots/math-shelf/README.md#what-if-the-question-changes) · [Generated record](pilots/math-shelf/allowance.json) | 15 December 2026, Hearthline for Chris. A partial reading produced by a standalone Lean calculation. The answer includes the exact point where the input split matters. |

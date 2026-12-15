@@ -30,6 +30,18 @@ The MCP equivalent is `read_math` with `{"key":["ring.cost","ring.turn"]}`. A li
 
 Grouping saves round trips. When the first answer determines which question matters next, separate reads can send less information.
 
+## What if a source disappears?
+
+A route log on four links was reduced to a one-byte label. It answers a specific question after any links are lost and at most one named interval is ignored. The [worked record](route.json) carries one answer from that label.
+
+```sh
+python math_shelf.py pilots/math-shelf/route.json --read interval.survives
+```
+
+Here the record for [1, 1] was withdrawn. The remaining evidence identifies [1, 2] as a working route. If the source later withdraws [1, 2] as well, two original logs with the very same byte give opposite answers. The full log can settle whether [1, 3] was recorded.
+
+The interval client in [Lean PEACHES](https://github.com/Grativy6/lean-peaches) produces the chapter and handles the withdrawal. The shelf opens the selected result. With a checkout containing `clients/intervals`, use its README to reproduce the example with scope `test-line`. Adding `--json` here shows the selected packet digest, scope and ignored interval.
+
 ## What if the question changes?
 
 Two senders have the same total of 137. One adds 19 to twice 59. The other adds 17 to twice 60. Their original answers agreed at cap 317. The receiver now asks about cap 318.
