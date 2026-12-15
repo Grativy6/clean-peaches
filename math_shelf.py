@@ -81,6 +81,10 @@ def _index(record):
                        ("key", "question", "given", "answer", "limit", "source")]
     if entry.get("declaration") is not None:
         terms.append(_text(entry, "declaration"))
+    route = entry.get("route")
+    if isinstance(route, dict):
+        terms.extend(route[k] for k in ("guard", "guard_origin", "reopen")
+                     if isinstance(route.get(k), str))
     tags = entry.get("tags", [])
     if not isinstance(tags, list) or not all(isinstance(t, str) for t in tags):
         raise ShelfError("Invalid entry tags")
@@ -181,6 +185,11 @@ def _same(row, reference):
                 a, b = row[section], reference[section]
                 if (field in a) != (field in b) or encoded(a.get(field)) != encoded(b.get(field)):
                     raise ShelfError(f"Lookup mismatch in {section}.{field}")
+        left, right = row["entry"].get("route"), reference["entry"].get("route")
+        if isinstance(left, dict) and isinstance(right, dict):
+            for field in ("guard_origin", "guard", "reopen"):
+                if (field in left) != (field in right) or encoded(left.get(field)) != encoded(right.get(field)):
+                    raise ShelfError(f"Lookup mismatch in entry.route.{field}")
         if encoded(row["entry"]) != encoded(reference["entry"]):
             raise ShelfError("Lookup mismatch in additional entry fields")
         raise ShelfError("Lookup mismatch in index, checkpoint or other metadata")
@@ -246,6 +255,16 @@ def _render(r):
     source = e["source"]
     if e.get("declaration"):
         source += " · " + e["declaration"]
+    route = e.get("route")
+    if isinstance(route, dict):
+        condition = route.get("guard")
+        origin = route.get("guard_origin")
+        if isinstance(condition, str) and condition.strip():
+            label = origin.strip() if isinstance(origin, str) and origin.strip() else "origin unreported"
+            source += f"\n\nCondition described by the source ({label})\n{condition}"
+        reopen = route.get("reopen")
+        if isinstance(reopen, str) and reopen.strip():
+            source += "\n\nWhat could change this reasoning\n" + reopen
     chapter = r["chapter"]
     # This is a note by the source author, distinct from this session's status.
     evidence = e.get("evidence")

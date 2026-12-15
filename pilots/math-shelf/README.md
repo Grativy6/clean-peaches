@@ -133,6 +133,12 @@ Use paths for your machine. The host selects one local file. The opening describ
 
 The server has no tool for selecting a file, running a proof, following a source pointer or writing a record. The optional cross-file comparison runs only in the terminal. A host can pass tool results to its model. Pick a file whose entire contents may be shared there.
 
+## Where did a condition come from?
+
+When a source entry includes a `route` object, the optional text fields `guard`, `guard_origin` and `reopen` are searchable. A condition can be supplied by the caller or derived by the argument. The terminal displays the condition with the source's description of its origin. If the condition is present and its origin is absent, the reader says “origin unreported.” It does not infer an origin from the theorem name. A missing condition leaves no basis for displaying one.
+
+The original object travels in the structured result, including unfamiliar fields. A trusted comparison can detect a changed or missing origin at `entry.route.guard_origin`. A match establishes record agreement only. The reader does not validate the underlying premise.
+
 ## Bring another question
 
 A shelf is one Lean PEACHES `--record` result or a nonempty JSON array of those results. Readers with `--shelf` can export several exact keys in one pass. The records use `clean-peaches.lookup/1`. Each entry has a distinct key, question, givens, answer, limit and source. A declaration and a checkpoint can be absent. Extra fields stay with the result. Exact measurements and large integers can travel as strings when clients have limited numeric precision. This Python reader rejects duplicate fields and decimal values that would change under its float-to-text conversion.
