@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How far past the bell? · CLEAN PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#13343a;--blue:#235c9d;--green:#08604e;--soft:#46615f;--line:#bdcfc6;--red:#993622}
+body{margin:0;background:#f7f4e9;font:16px/1.48 system-ui,sans-serif;color:var(--ink)}
+main{max-width:966px;margin:auto;padding:22px clamp(14px,4vw,44px) 36px}
+header,footer,.line,nav,.choices{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header{padding-bottom:15px;border-bottom:1px solid #a4b6ad}header b{font-size:17px}a{color:var(--green)}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;line-height:1.08}
+h1{font-size:clamp(36px,5vw,53px);margin:23px 0 12px}h2{font-size:28px;margin:12px 0}
+p{max-width:76ch;color:var(--soft);margin:8px 0}
+nav,.choices{justify-content:start;gap:7px;margin:13px 0}
+button,input{color:inherit;font:600 15px system-ui;min-height:40px;padding:8px 12px;border-radius:9px;border:1px solid #8ca7a2;background:#fffefa}
+button{cursor:pointer}button:hover{border-color:var(--green)}
+button[aria-pressed=true]{background:#163a3e;color:white}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #d67542;outline-offset:3px}
+input{min-width:0}label{font-weight:650;font-size:15px}
+#values{display:block;width:100%;margin-top:5px}
+#n{width:78px;margin-left:7px}
+.box{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:16px;margin:16px 0}
+section{padding:clamp(14px,2.7vw,25px);background:#fffefa;border:1px solid var(--line);border-radius:18px}
+.label{font:750 11px system-ui;text-transform:uppercase;letter-spacing:.13em;color:var(--green)}
+.ink{background:#15373e;color:white;display:flex;align-items:center;flex-direction:column;justify-content:center;text-align:center}
+.ink p{color:#d8e7e1}.ink h2{color:#ffcfab;margin:3px 0;overflow-wrap:anywhere}
+.ink .label{color:#a8e4cb}
+svg{width:min(250px,100%);display:block}
+.evidence{border-top:1px dashed var(--line);padding-top:14px;margin-top:20px}
+#numbers{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+#numbers div{background:#e3f2e9;border-radius:10px;padding:12px 17px;min-width:110px}
+#numbers b{display:block;font-size:25px;color:var(--green);font-family:ui-monospace,monospace}
+#numbers small{color:var(--ink)}
+#status,#math{overflow-wrap:anywhere}
+#error{color:var(--red);font-weight:650}
+#detail{padding-bottom:18px}#detail p{font-size:15px}
+summary{font-weight:700;cursor:pointer}details{border-top:1px solid var(--line);padding:15px 0;margin-top:18px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:655px){.box{grid-template-columns:1fr}.ink{padding:20px 14px}button{padding:7px 10px;font-size:14px}main{padding-top:12px}h2{font-size:25px}svg{width:204px}#numbers b{font-size:21px}}
+</style>
+<main>
+<header><b>🍑 CLEAN PEACHES</b><a href="REMAINDERS.md">Read the argument</a></header>
+<h1>How far past the bell?</h1>
+<p>The print desk rings a bell every four minutes, starting at minute zero. Two logs put a delivery at minute 54 or 62. Both give the same time since the last bell. A third log says 68. Which answers still hold?</p>
+<nav aria-label="Example logs"><button id="original">Two logs</button><button id="more">Add 68</button><button id="exact">One time</button><button id="empty">No readings</button></nav>
+<div class="box">
+<section>
+<label for="values">Possible minutes</label>
+<input id="values" type="text" autocomplete="off" spellcheck="false" value="54, 62" aria-describedby="error">
+<p id="error" role="alert"></p>
+<div class="line"><label for="n">Bell interval <input id="n" type="number" min="1" max="120" value="4"></label></div>
+<div class="choices" aria-label="Example intervals"><button data-n="2">2</button><button data-n="3">3</button><button data-n="4">4</button><button data-n="8">8</button><button data-n="12">12</button></div>
+<div class="evidence"><div class="label">What the desk can save</div>
+<div id="numbers"><div><small>Base</small><b id="base"></b></div><div><small>Period</small><b id="period"></b></div></div>
+<p id="math"></p></div>
+</section>
+<section class="ink" role="status" aria-atomic="true">
+<div class="label" id="clock"></div>
+<svg viewBox="-105 -105 210 210" id="face" role="img" aria-label="Minutes after the bell"></svg>
+<h2 id="status"></h2><p id="why"></p>
+</section>
+</div>
+<section id="detail">
+<div class="label">Try changing the question</div>
+<h2>Would another bell agree?</h2>
+<p id="possible"></p>
+<p>The period is the greatest common divisor of the differences. Every positive interval that divides it gives one answer. The base tells you which answer. A period of zero records a single exact value. With no readings both fields stay empty.</p>
+</section>
+<details><summary>Where does this record stop working?</summary>
+<p>The base is a calculated representative. A base of 6 from 54 and 62 does not mean a delivery happened at minute 6.</p>
+<p>Try <code>1, 2</code> and <code>1, 2, 3</code> separately. Both yield base 0 and period 1. Every modulus above 1 leaves the answer open. Square the original numbers first, however, and modulo 3 the first list forces 1 while the second allows 0 too. That changed question needs the source.</p>
+<p>The clock shows the positions reached by the original list. A two-integer record by itself only tells whether the answer is absent, determined or open. It does not preserve every possible position. This page accepts up to 100 nonnegative numbers of at most nine digits each and intervals 1 through 120.</p></details>
+<footer><span>Local calculation · No history stored or sent</span><a href="REMAINDERS.md">Python and proof links ↗</a></footer>
+<noscript>See REMAINDERS.md for a pencil example.</noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id),put=(id,text)=>$(id).textContent=text;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function draw(mod,counts){
+ const coords=(j,r)=>[Math.sin(2*Math.PI*j/mod)*r,-Math.cos(2*Math.PI*j/mod)*r];
+ let s='<circle r="74" fill="none" stroke="#6b9296" stroke-width="1.6"/><circle r="58" fill="none" stroke="#44646d" stroke-dasharray="2 6"/>';
+ for(let j=0;j<mod;j++){
+  const [x,y]=coords(j,69),[a,b]=coords(j,77),[u,v]=coords(j,92);
+  s+='<path d="M'+x+' '+y+'L'+a+' '+b+'" stroke="#bbd8d1" stroke-width="1.6"/>';
+  if(mod<=16||j===0)s+='<text x="'+u+'" y="'+(v+4)+'" text-anchor="middle" fill="#ebf6ee" font-size="11">'+j+'</text>';
+ }
+ for(const [j,n] of counts){
+   const [x,y]=coords(j,73);
+   s+='<line x2="'+x+'" y2="'+y+'" stroke="#f8ba92" stroke-width="1.6" opacity=".76"/><circle cx="'+x+'" cy="'+y+'" r="'+Math.min(8,190/mod)+'" fill="#ffb58c" stroke="#13343a"><title>'+n+' reading(s) at '+j+'</title></circle>';
+ }
+ s+='<circle r="36" fill="#15373e"/><text text-anchor="middle" y="4" fill="#fff5d7" font-size="26" font-family="Georgia">'+counts.size+'</text><text text-anchor="middle" y="19" fill="#bee4d9" font-size="9">'+(counts.size===1?'position':'positions')+'</text>';
+ $('face').innerHTML=s;
+ $('face').setAttribute('aria-label','Possible remainders '+[...counts.keys()].join(', '));
+}
+function update(){
+ const text=$('values').value.trim(), list=text?text.split(/[\s,]+/):[],n=Number($('n').value);
+ const ok=list.length<=100&&list.every(a=>/^\d{1,9}$/.test(a))&&Number.isInteger(n)&&n>=1&&n<=120;
+ put('error',ok?'':'Use up to 100 whole minutes with 1–9 digits each and a bell interval from 1 to 120.');
+ const values=ok?list.map(Number):[],counts=new Map();
+ for(const a of values)counts.set(a%n,(counts.get(a%n)||0)+1);
+ for(const b of document.querySelectorAll('[data-n]'))b.setAttribute('aria-pressed',+b.dataset.n===n);
+ const g=values.reduce((d,v)=>gcd(d,Math.abs(v-values[0])),0),r=g?values[0]%g:values[0];
+ put('period',values.length?g:'—');put('base',values.length?r:'—');
+ put('clock',ok?'One turn every '+n+' min':'Check the input');
+ draw(ok?n:1,counts);
+ if(!values.length){
+  put('math','No arithmetic summary available.'); put('status',ok?'No readings':'Input incomplete');
+  put('why','There is no supported time to report.');put('possible','No intervals have been assessed.');return;
+ }
+ put('math',g?'All times have remainder '+r+' modulo '+g+'.':'Every reading gives minute '+r+'.');
+ const single=g%n===0;
+ put('status',single?(r%n===0?'On the bell':(r%n)+' min past the bell'):'Still open');
+ put('why',single?'Every listed time gives the same position.':'The original readings give '+counts.size+' different positions.');
+ const choices=Array.from({length:120},(_,i)=>i+1).filter(k=>g%k===0);
+ put('possible',g?'Intervals that agree from 1 to 120 minutes — '+choices.join(', ')+'.':'All positive intervals agree.');
+}
+for(const [id,values] of Object.entries({original:'54, 62',more:'54, 62, 68',exact:'54',empty:''}))$(id).onclick=()=>{$('values').value=values;update()};
+for(const b of document.querySelectorAll('[data-n]'))b.onclick=()=>{$('n').value=b.dataset.n;update()};
+$('values').oninput=$('n').oninput=update;update();
+</script></html>

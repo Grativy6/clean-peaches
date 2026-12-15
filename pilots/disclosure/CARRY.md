@@ -43,6 +43,8 @@ A route is removable when the others can reach its endpoint at or below its paid
 
 If only certain future tests are allowed, a smaller list may suffice. If moves depend on private history, permission, order or a different cost law, the comparison needs the relevant information. To change the target, withdraw a route or ask for all possible answers, reopen the original board. A packet does not confer authority to reveal, link or act on a source.
 
+To choose a remainder modulus later, [prepare a remainder packet](REMAINDERS.md) from the original numeric board. Each type keeps a different set of decisions.
+
 ## The stop we nearly dropped
 
 Set `LEAN_PEACHES` to the [companion checkout](https://github.com/Grativy6/lean-peaches/blob/969407f9731aa00fe60cee819039c28ee4b9c34f/examples/two-primes/CARRY.md). Visit two is the question. Visit three can be 50 or 72. Both 32 and 46 remain possible at total cost 21.
