@@ -247,6 +247,10 @@ def _render(r):
     if e.get("declaration"):
         source += " · " + e["declaration"]
     chapter = r["chapter"]
+    # This is a note by the source author, distinct from this session's status.
+    evidence = e.get("evidence")
+    if isinstance(evidence, str) and evidence.strip():
+        source += "\n\nEvidence described by the source\n" + evidence
     return "\n\n".join([e["question"], "Given\n" + e["given"], e["answer"],
                          "Limit\n" + e["limit"],
                          f"Source\n{chapter['chapter']} · revision {chapter['revision']}\n{source}"])

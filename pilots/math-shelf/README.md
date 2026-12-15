@@ -6,6 +6,34 @@ A ring moves outward. At radius 2, the energy outside the circle peaks at **2√
 
 The [reference swirl](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/examples/point-and-ring/CALCULATION.md) already has a tail beyond the circle at the start. The time tells you when the exterior energy was greatest. A second question asks how much energy would be needed to deliver a specified amount of work.
 
+## Same report, better proof
+
+At cap **318**, two observers send **137**. The original band test needs one more bit to recover its verdict. The stronger test certifies every one of the 69 splits using the same total. A counterexample to the original decision being recoverable is compatible with a proof that the ring lies inside the band.
+
+From the repository root, use Python 3.10 or newer.
+
+~~~sh
+python math_shelf.py pilots/math-shelf/overlap-shelf.json --read split.first137 --read split.total137
+python math_shelf.py pilots/math-shelf/overlap-shelf.json --read spectral.sign --read spectral.overlap
+python math_shelf.py pilots/math-shelf/overlap-shelf.json --read detour.cost
+~~~
+
+The terminal displays the source author's evidence note when available. The same entry travels in full over MCP. A local lookup always reports `proof_replayed: false`. A note describing a Lean proof says what a reader can go back and check.
+
+| Read again | Follow the source |
+|---|---|
+| Which test needed the extra bit? | [Room B’s sharper estimate and the physical assumptions](https://github.com/Grativy6/lean-peaches/blob/7ab78e87566a9c92ff27ee9289e90c1d9820b765/examples/point-and-ring/total/README.md) |
+| Can every pair of measurements agree and the full set differ? | [The last sign, with the prime 2 as a control](https://github.com/Grativy6/lean-peaches/blob/7ab78e87566a9c92ff27ee9289e90c1d9820b765/examples/spectral/README.md) |
+| What can change when the person sitting out changes once? | [Three detours and a bound for 137 links](https://github.com/Grativy6/lean-peaches/blob/7ab78e87566a9c92ff27ee9289e90c1d9820b765/examples/detours/README.md) |
+
+The [five-question source](https://github.com/Grativy6/lean-peaches/blob/7ab78e87566a9c92ff27ee9289e90c1d9820b765/examples/overlap.json) carries an index digest. To compare independent copies, run this in the linked Lean PEACHES checkout with the Rust reader, keeping the index filename unchanged.
+
+~~~sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index examples/overlap.json --shelf split.first137 split.total137 detour.cost spectral.sign spectral.overlap > overlap-shelf.json
+~~~
+
+Then add `--against /path/to/overlap-shelf.json` to a lookup in CLEAN. Other questions can differ in a different file. Each selected record must match in full. The source notes distinguish the checked algebra, the written steps and the open optimum.
+
 ## Try these two questions
 
 From the CLEAN PEACHES root with Python 3.10 or newer, run

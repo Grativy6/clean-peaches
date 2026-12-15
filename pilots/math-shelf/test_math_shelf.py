@@ -218,6 +218,33 @@ class TestShelf(unittest.TestCase):
             self.assertEqual(21747000 * 319 * 137 <= (995499 - 150*137 - d)**2,
                              d < e["turn_cut_if_split"])
 
+    def test_read_two_tests_on_the_same_observations(self):
+        shelf = Shelf(Path(__file__).with_name("overlap-shelf.json"))
+        keys = ["split.first137", "split.total137", "detour.cost", "spectral.sign",
+                "spectral.overlap"]
+        result = shelf.read(keys)
+        self.assertFalse(result["proof_replayed"])
+        entries = [row["entry"] for row in result["records"]]
+        self.assertEqual(entries[0]["given"], entries[1]["given"])
+        self.assertIn("60 of 69", entries[0]["answer"])
+        self.assertIn("All 69", entries[1]["answer"])
+        self.assertIn("12,122", entries[2]["answer"])
+        self.assertIn("19 and 18", entries[3]["answer"])
+        self.assertIn("every odd prime", entries[4]["answer"])
+        rendered = human(result)
+        self.assertEqual(rendered.count("Evidence described by the source"), len(keys))
+        for e in entries:
+            self.assertIn(e["evidence"], rendered)
+        self.assertIn("No proof ran here.", rendered)
+        self.assertTrue(all("checkpoint" not in r for r in result["records"]))
+
+    def test_unstructured_evidence_is_still_carried(self):
+        row = example()
+        row["entry"]["evidence"] = {"status": "proposed"}
+        view = self.save(row).read("test.ring")
+        self.assertEqual(view["record"], row)
+        self.assertNotIn("Evidence described by the source", human(view))
+
     def test_worked_example(self):
         tested = Shelf(Path(__file__).with_name("ring.json"))
         self.assertEqual(tested.describe()["questions"], 2)

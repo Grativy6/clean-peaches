@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [Five linked answers](pilots/math-shelf/README.md#same-report-better-proof) · [Offline shelf](pilots/math-shelf/overlap-shelf.json) · [Reader](math_shelf.py) · [Tests](pilots/math-shelf/test_math_shelf.py) | 15 December 2026, Hearthline for Chris Pang. Compare two tests at 137, three detours and an ambiguity at the prime 17. Source evidence stays separate from this session’s lookup. |
 | [Local question map](pilots/gaps/README.md) · [Offline page](pilots/gaps/index.html) · [Python](gaps.py) · [Tests](pilots/gaps/test_gaps.py) | 15 December 2026, Hearthline for Chris Pang. Compare what a source could supply now or after another desk contributes. Exchange a missing-facts packet or an MCP-readable result. |
 | [One-page starter](START-HERE.md) | 10 December 2026, Hearthline for Chris. Give this page to a model with a real job to get a draft for that workspace. The optional MCP serves the same text. |
 | [Local work records](WORK-RECORDS.md) | 10 December 2026, Hearthline for Chris. Read the optional guide over MCP or on disk. It covers the workspace grant, map entries, receipt archives and visible write results. |
