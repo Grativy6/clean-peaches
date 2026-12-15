@@ -1,6 +1,6 @@
 """An independent search over every binary reading, answer and code on four states."""
 from copy import deepcopy
-from itertools import product
+from itertools import combinations, product
 import json
 from pathlib import Path
 import subprocess
@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 from math_shelf import Shelf, fingerprint
-from reveal import analyze, chapter, record
+from reveal import analyze, answer_only_bit, chapter, record
 
 DESK = (HERE / "print-desk.json").read_bytes()
 
@@ -48,6 +48,24 @@ class Disclosure(unittest.TestCase):
                 for i in range(4):
                     c = analyze(b, "g", "h", case=str(i))["case"]
                     self.assertEqual(c["together"] == 1, i in forced)
+
+    def test_every_graph_on_five_answers(self):
+        edges = list(combinations(range(5), 2))
+        for take in product([False, True], repeat=len(edges)):
+            pairs = [e for e, use in zip(edges, take) if use]
+            brute = any(all(bits[i] != bits[j] for i, j in pairs)
+                        for bits in product([0, 1], repeat=5))
+            self.assertEqual(answer_only_bit([set(e) for e in pairs]), brute)
+        self.assertFalse(answer_only_bit([{0, 1, 2}]))
+        self.assertTrue(answer_only_bit([{0}, {1}, {0, 1}]))
+
+    def test_three_ties(self):
+        b = sample([0, 0, 1, 1, 2, 2], [0, 1, 1, 2, 2, 0], list(range(6)))
+        r = analyze(b, "g", "h")
+        self.assertEqual(r["fixed_width_bits"], 1)
+        self.assertFalse(r["answer_only_one_bit_suffices"])
+        b["states"].pop()
+        self.assertTrue(analyze(b, "g", "h")["answer_only_one_bit_suffices"])
 
     def test_combination(self):
         data = json.loads(DESK)

@@ -38,6 +38,35 @@ def rows(data, target, sensitive, keep):
         yield key, f, label(target), label(sensitive)
 
 
+def answer_only_bit(groups):
+    """Can one fixed bit per answer serve all readings on this board?"""
+    neighbors = defaultdict(set)
+    for group in groups:
+        if len(group) > 2:
+            return False
+        if len(group) == 2:
+            left, right = group
+            neighbors[left].add(right)
+            neighbors[right].add(left)
+    # At each tie the bits must be opposite. Propagate along every component.
+    colors = {}
+    for root in neighbors:
+        if root in colors:
+            continue
+        colors[root] = False
+        todo = [root]
+        while todo:
+            here = todo.pop()
+            for other in neighbors[here]:
+                if other in colors:
+                    if colors[other] == colors[here]:
+                        return False
+                else:
+                    colors[other] = not colors[here]
+                    todo.append(other)
+    return True
+
+
 def analyze(data, target, sensitive, keep=(), case=None):
     """Classify exact determination. Do not emit any source labels or state IDs."""
     keep = sorted(set(keep))
@@ -73,6 +102,7 @@ def analyze(data, target, sensitive, keep=(), case=None):
     width = max(map(len, targets.values()))
     result = {"target": target, "sensitive": sensitive, "kept_with_reading": keep,
               "states": len(entries), "fixed_width_bits": (width-1).bit_length(),
+              "answer_only_one_bit_suffices": answer_only_bit(targets.values()),
               "already_known": counts["already_known"], "newly_determined": counts["newly_determined"],
               "only_together": counts["only_together"], "still_open": counts["still_open"],
               "narrowed_open": counts["narrowed_open"], "scope": "declared states only",
@@ -83,11 +113,17 @@ def analyze(data, target, sensitive, keep=(), case=None):
 
 
 def describe(r):
+    width = r["fixed_width_bits"]
+    sender = ""
+    if width == 1:
+        sender = (" The sender can choose this bit from the answer alone."
+                  if r["answer_only_one_bit_suffices"] else
+                  " One bit fails if the sender sees only the answer.")
     return (f"Of {r['states']} states, {r['already_known']} already determine the other answer. "
             f"Sharing the requested answer settles it in {r['newly_determined']} more. "
             f"In {r['only_together']} of those it takes both the earlier reading and the answer. "
             f"It stays open in {r['still_open']} states, including {r['narrowed_open']} narrowed cases. "
-            f"Minimum extra bits at fixed width = {r['fixed_width_bits']}.")
+            f"Minimum extra bits when the sender knows the reading = {width}.{sender}")
 
 
 def chapter(report, board_hash):
@@ -99,7 +135,8 @@ def chapter(report, board_hash):
         "given": "The receiver has the reading and these answers " + wire(report["kept_with_reading"]),
         "answer": describe(report), "report": report, "board_sha256": board_hash,
         "source": "reveal.py",
-        "evidence": "Compare distinct values per reading before and after the correct answer.",
+        "evidence": "Compare distinct values before and after the answer. Test a common one-bit "
+                    "code by assigning opposite bits at every tie.",
         "limit": "Exact inference within the supplied states. Other knowledge or an extra field "
                  "can disclose more. No permission check or probability estimate.",
         "tags": ["disclosure", "reading", "finite"]

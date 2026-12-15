@@ -52,6 +52,22 @@ python3 -B "$LEAN_PEACHES/examples/two-primes/check.py" --board 39 | python3 -B 
 
 At 38 the original view fits two sources, the proposed answer fits six, and their intersection is 17. In the second example the receiver also kept an earlier sign comparison. Under the corrected limit 29 sources are already identifiable. Only 38 and 39 need more evidence. Repeating that command for `d17` shows why the earlier result survives there.
 
+## One bit for whom?
+
+Each desk can have two possibilities and still need a different yes or no. Imagine three desks whose possible answers are A or B, A or C, and B or C. Giving A a blue mark makes B and C green on the first two desks. On the third desk, both alternatives are now green.
+
+This can happen when a sender sees only the answer and has to use the same code at every desk. The preview tests this restriction explicitly. A reading with at least three answers rules out one bit immediately. Otherwise it draws a link between each pair that must be distinguished and tries to give linked answers opposite bits. The JSON field `answer_only_one_bit_suffices` records whether that succeeds. This test also returns true if the desk needs no extra message. A negative result alone gives no exact price above one bit.
+
+[Try the actual triangle](https://github.com/Grativy6/lean-peaches/blob/42dfe28e0252bcfa98c401664ecbf1efbe45c7e3/examples/two-primes/THIRD.md). With the same checkout convention as above, try 107, 108, then 115.
+
+~~~sh
+python3 -B "$LEAN_PEACHES/examples/two-primes/third.py" --board 108 | python3 -B reveal.py - aligned --sensitive source
+~~~
+
+At 107 the answer alone lets the sender choose a bit. At 108 a single original column shared by both participants suffices to choose which bit to send. At 115 even a fully informed sender needs two bits. Making that extra column available to the sender is its own access decision.
+
+The [tests](test_reveal.py) compare the two-color check with exhaustive bit assignments on all 1,024 simple graphs of five answers, including disconnected graphs and odd cycles.
+
 ## Optional shelf
 
 Choose a fresh output name for the aggregate file. The existing read-only MCP server can serve that file with `--mcp`. Only the selected report is on the shelf.
