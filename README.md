@@ -4,6 +4,10 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 **Ω-humility** means a record can carry a checked result alongside a question its evidence leaves open.
 
+## Try it in a browser
+
+[What could this source change?](pilots/gaps/README.md) Save the [single HTML file](pilots/gaps/index.html) and open it locally. A photo envelope that can only help later becomes enough to settle a museum caption after another desk identifies the photograph. Try the two handoffs, preview the missing facts that would travel or open a map of your own. The example needs no install, account or model.
+
 ## Start in one chat
 
 Give your model the [one-page starter](START-HERE.md) and tell it about one job you return to. You can share the link, attach the file, or paste the [plain Markdown](https://raw.githubusercontent.com/Grativy6/clean-peaches/main/START-HERE.md). This works as a learning resource without installing software.
@@ -30,6 +34,10 @@ The read-only Model Context Protocol (MCP) server offers the same starter at `pe
 **Open the source map.** A fresh connection describes the kind of observation on this shelf, its limits and the route from a draft to its evidence. The read-only resource `peaches://source-map` adds the subject, basis and expected table digest declared by the selected catalog. The reference client opens this view when started without a ticket. [See the opening on your machine](pilots/scoped-consult/README.md#first-contact)
 
 **Keeping local work records.** An optional guide at `peaches://guides/work-records` describes how a host can show the user the workspace’s write grant, maintain a small `MAP.md`, and link to each receipt after it is written. The reference client displays it with `--work-records`. [Read the guide](WORK-RECORDS.md)
+
+**Compare two proofs.** [Same report, better proof](pilots/math-shelf/README.md#same-report-better-proof) opens the original test and the stronger estimate together. One needs an extra bit. The other works with the total alone.
+
+**Bring a math question.** [When did the energy get there?](pilots/math-shelf/README.md) Open two real results from Lean PEACHES in a terminal with Python alone, or give an MCP host access to that one file. You can compare a single answer against another copy even if the rest of the file differs. [One bit at 137](pilots/math-shelf/README.md#what-if-the-question-changes) shows why a changed input can make another observation useful.
 
 **Try Consult.** The local stdio prototype returns the measured columns for one draft, recomputes their determinant, and keeps the actual witness’s unknown coordinates separate from the checker’s test input. [Run the example](pilots/scoped-consult/README.md)
 

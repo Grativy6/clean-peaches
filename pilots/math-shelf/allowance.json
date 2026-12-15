@@ -1,0 +1,38 @@
+{
+  "chapter": {
+    "chapter": "When is one bit worth keeping?",
+    "origin": "Lean PEACHES arithmetic example",
+    "revision": 1
+  },
+  "entry": {
+    "also": [
+      "Peaches.Seventeen.said",
+      "Peaches.Seventeen.turn_cut",
+      "Peaches.Seventeen.retarget"
+    ],
+    "answer": "Both answers fit. Below 60 on the turn allowance the test passes. At 60 or above it stays open.",
+    "declaration": "Peaches.Seventeen.open_iff",
+    "given": "Nonnegative whole allowances for pressure p and turn d. The total b = p + 2d. Pass when b ≤ 400 and 21747000 × (N+1) × b ≤ (995499 − 150b − d)². The receiver has N = 318 and b = 137. The split is unavailable.",
+    "input": {
+      "cap": 318,
+      "total": 137
+    },
+    "key": "split.allowance",
+    "limit": "The verdict describes an integer test. An open verdict gives no counterexample to the motivating physical claim. A changed cap may need another bit.",
+    "question": "Does the test pass at cap 318 and total 137?",
+    "source": "examples/receipts/Seventeen.lean",
+    "tags": [
+      "receipt",
+      "split",
+      "allowance",
+      "cap",
+      "pressure",
+      "turn"
+    ],
+    "turn_cut_if_split": 60,
+    "verdict": "split"
+  },
+  "index": "allowance.json",
+  "index_sha256": "sha256:4da9bb2e102d6173767461740f80de9445dff9ab6c318d63c606da00be03a7e3",
+  "profile": "clean-peaches.lookup/1"
+}
