@@ -1,0 +1,51 @@
+# When did the energy get there?
+
+[Home](../../README.md) · [Two records](ring.json) · [Reader](../../math_shelf.py) · [Tests](test_math_shelf.py)
+
+A ring moves outward. At radius 2, the energy outside the circle peaks at **2√3 − 3**, about 0.464 time units. Was that the moment energy first arrived there?
+
+The [reference swirl](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/examples/point-and-ring/CALCULATION.md) already has a tail beyond the circle at the start. The time tells you when the exterior energy was greatest. A second question asks how much energy would be needed to deliver a specified amount of work.
+
+## Try these two questions
+
+From the CLEAN PEACHES root with Python 3.10 or newer, run
+
+```sh
+python math_shelf.py pilots/math-shelf/ring.json --find "exterior energy"
+python math_shelf.py pilots/math-shelf/ring.json --read ring.turn
+python math_shelf.py pilots/math-shelf/ring.json --read ring.cost
+```
+
+This runs offline with the standard library. The first command finds the question. The others print what was given, the answer, its limit and where to check it. A missing key only means this copy lacks that question. Append `--json` to see the complete record, including the original index and checkpoint digests.
+
+## Take one result home
+
+The two records come from the [Lean PEACHES index](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/reader/keystones/point-and-ring.json) by Christopher Daniel Pang with Hearthline. The [proof source](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/examples/point-and-ring/Paint.lean) and [replay](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/examples/point-and-ring/README.md#replay) live there. You can independently export the first record from that revision, then compare it here. In a shell with UTF-8 output, from a Lean PEACHES checkout beside this one, write to a fresh file.
+
+```sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --record ring.turn > turn.json
+cd ../clean-peaches
+python math_shelf.py pilots/math-shelf/ring.json --read ring.turn --against ../lean-peaches/turn.json
+```
+
+An exact question can survive repacking. `--against` compares one record, including its premises, limits, source metadata and extra fields. Field order and whitespace can change. A difference gives an error instead of printing an answer. Matching two copies leaves the mathematical proof and the origin of the copies to check separately.
+
+To pin the **whole file**, run without a lookup to see its SHA-256. A later invocation can add `--expect sha256:…` using the digest you kept. Even a newline change produces a different edition.
+
+## Open as an optional MCP
+
+With the [pinned dependency](../../requirements.txt) installed, configure your local stdio host to launch
+
+```sh
+python /path/to/clean-peaches/math_shelf.py /path/to/ring.json --mcp
+```
+
+Use paths for your machine. The host selects one local file. The opening describes the material. The resource `peaches://math` gives its identity and size. `find_math` matches all the search words and returns at most eight titles and keys, with an offset for more. `read_math` returns a record by exact key with an optional `shelf_sha256` for a return visit. Each access checks the selected file against its opening bytes.
+
+The server has no tool for selecting a file, running a proof, following a source pointer or writing a record. The optional cross-file comparison runs only in the terminal. A host can pass tool results to its model. Pick a file whose entire contents may be shared there.
+
+## Bring another question
+
+A shelf is one Lean PEACHES `--record` result or a nonempty JSON array of those results. Readers with `--shelf` can export several exact keys in one pass. The records use `clean-peaches.lookup/1`. Each entry has a distinct key, question, givens, answer, limit and source. A declaration and a checkpoint can be absent. Extra fields stay with the result. Exact measurements and large integers can travel as strings when clients have limited numeric precision. This Python reader rejects duplicate fields and decimal values that would change under its float-to-text conversion.
+
+The shipped sample can be regenerated with `--shelf ring.turn ring.cost`. For the tests, from the CLEAN root with the MCP dependency installed, run `python -B pilots/math-shelf/test_math_shelf.py`. The tests include real stdio connections, a changed file, and a second reader trying to use the wrong edition.

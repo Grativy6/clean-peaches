@@ -31,6 +31,8 @@ The read-only Model Context Protocol (MCP) server offers the same starter at `pe
 
 **Keeping local work records.** An optional guide at `peaches://guides/work-records` describes how a host can show the user the workspace’s write grant, maintain a small `MAP.md`, and link to each receipt after it is written. The reference client displays it with `--work-records`. [Read the guide](WORK-RECORDS.md)
 
+**Bring a math question.** [When did the energy get there?](pilots/math-shelf/README.md) Open two real results from Lean PEACHES in a terminal with Python alone, or give an MCP host access to that one file. You can compare a single answer against another copy even if the rest of the file differs.
+
 **Try Consult.** The local stdio prototype returns the measured columns for one draft, recomputes their determinant, and keeps the actual witness’s unknown coordinates separate from the checker’s test input. [Run the example](pilots/scoped-consult/README.md)
 
 ## Research and related tools
