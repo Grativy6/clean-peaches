@@ -1,0 +1,50 @@
+{
+  "questions": [
+    "stop",
+    "minutes",
+    "transfers"
+  ],
+  "subjects": {
+    "stop": "Where could the crate of prints have arrived?",
+    "minutes": "Minimum minutes needed on this route",
+    "transfers": "Number of changes between shuttles"
+  },
+  "states": [
+    {
+      "id": "direct",
+      "reading": "blue dispatch tag",
+      "answers": {
+        "stop": "Hall",
+        "minutes": "4",
+        "transfers": "0"
+      }
+    },
+    {
+      "id": "local",
+      "reading": "blue dispatch tag",
+      "answers": {
+        "stop": "Hall",
+        "minutes": "5",
+        "transfers": "0"
+      }
+    },
+    {
+      "id": "express",
+      "reading": "blue dispatch tag",
+      "answers": {
+        "stop": "Garden",
+        "minutes": "6",
+        "transfers": "3"
+      }
+    },
+    {
+      "id": "scenic",
+      "reading": "blue dispatch tag",
+      "answers": {
+        "stop": "Garden",
+        "minutes": "21",
+        "transfers": "2"
+      }
+    }
+  ]
+}
