@@ -37,6 +37,8 @@ An exhibit team already has a caption index and a folder of source notes. Its wo
 
 ## Before a handoff
 
+**[Two reports. How many checks?](pilots/disclosure/CORROBORATION.md)** Two desks agree that 17 is prime. Follow the second answer to a fresh calculation, a ledger quoting the first desk or a gap. Keep both reports when the evidence for a second check changes.
+
 **[What if another stop comes in?](pilots/disclosure/CARRY.md)** A courier started at the Hall or the Garden. Save the smallest list of routes that still answers the original question when another stop appears. Try a local packet you can reopen in another process.
 
 **[Did the answer change?](pilots/disclosure/CHANGES.md)** Two routes fit the same evidence. Both reach the hall. Find the first route that could reach the garden, or compare earlier and newly possible answers across two versions of a record.
