@@ -86,6 +86,37 @@ class Disclosure(unittest.TestCase):
         self.assertEqual((r["case"]["before"], r["case"]["together"]), (3, 2))
         self.assertEqual(r["only_together"], 0)
 
+    def test_common_state_is_an_assumption(self):
+        # Four states form one base reading. Either field alone leaves two
+        # sources, their intersection names one. A fifth state is separate.
+        data = sample(["a"]*4 + ["b"], [0, 1, 0, 1, 2], list(range(5)))
+        data["questions"].append("prior")
+        for row, v in zip(data["states"], [0, 0, 1, 1, 0], strict=True):
+            row["answers"]["prior"] = str(v)
+        r = analyze(data, "g", "h", ["prior"], case="2")
+        link = r["link_comparison"]
+        self.assertEqual(link["possible_pairs"], 17)
+        self.assertEqual(link["new_determinations_requiring_link"], 4)
+        self.assertFalse(link["link_verified"])
+        self.assertEqual((r["case"]["together"], r["case"]["separate_sources"]), (1, 2))
+        s = analyze(data, "g", "h", ["h"])["link_comparison"]
+        self.assertEqual((s["determinations_requiring_link"], s["new_determinations_requiring_link"]), (4, 0))
+
+    def test_separate_source_products(self):
+        # Explicitly build all pairs with equal base reading and project onto
+        # the current state. Compare each diagonal observation to the shortcut.
+        for f, g, k in product(list(product("01", repeat=3)), repeat=3):
+            data = sample(f, g, ["a","b","c"])
+            data["questions"].append("prior")
+            for row, label in zip(data["states"], k, strict=True):
+                row["answers"]["prior"] = label
+            pairs = [(i,j) for i,j in product(range(3), repeat=2) if f[i] == f[j]]
+            for x in range(3):
+                out = analyze(data, "g", "h", ["prior"], case=str(x))
+                options = {j for i,j in pairs if f[j]==f[x] and g[j]==g[x] and k[i]==k[x]}
+                self.assertEqual(out["case"]["separate_sources"], len(options))
+                self.assertEqual(out["link_comparison"]["possible_pairs"], len(pairs))
+
     def test_missing(self):
         b = json.loads(DESK)
         for broken in [{}, {**b, "states": []}, {**b, "states": b["states"]*2},

@@ -1,0 +1,76 @@
+{
+  "questions": [
+    "room",
+    "shift",
+    "heads",
+    "tails"
+  ],
+  "subjects": {
+    "room": "Where is the print pickup?",
+    "shift": "Which shift is asking?",
+    "heads": "Which request on heads?",
+    "tails": "Which request on tails?"
+  },
+  "states": [
+    {
+      "id": "slot-1",
+      "reading": "morning",
+      "answers": {
+        "room": "hall",
+        "shift": "morning",
+        "heads": "Is pickup in the hall?",
+        "tails": "Is pickup in the hall?"
+      }
+    },
+    {
+      "id": "slot-2",
+      "reading": "morning",
+      "answers": {
+        "room": "garden",
+        "shift": "morning",
+        "heads": "Is pickup in the hall?",
+        "tails": "Is pickup in the hall?"
+      }
+    },
+    {
+      "id": "slot-3",
+      "reading": "midday",
+      "answers": {
+        "room": "hall",
+        "shift": "midday",
+        "heads": "Is pickup in the hall?",
+        "tails": "Is pickup in the garden?"
+      }
+    },
+    {
+      "id": "slot-4",
+      "reading": "midday",
+      "answers": {
+        "room": "garden",
+        "shift": "midday",
+        "heads": "Is pickup in the hall?",
+        "tails": "Is pickup in the garden?"
+      }
+    },
+    {
+      "id": "slot-5",
+      "reading": "evening",
+      "answers": {
+        "room": "hall",
+        "shift": "evening",
+        "heads": "Is pickup in the garden?",
+        "tails": "Is pickup in the garden?"
+      }
+    },
+    {
+      "id": "slot-6",
+      "reading": "evening",
+      "answers": {
+        "room": "garden",
+        "shift": "evening",
+        "heads": "Is pickup in the garden?",
+        "tails": "Is pickup in the garden?"
+      }
+    }
+  ]
+}

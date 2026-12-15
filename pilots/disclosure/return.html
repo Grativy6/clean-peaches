@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who asked twice? · CLEAN PEACHES</title>
+<style>
+:root{--paper:#f8f5eb;--ink:#19373b;--blue:#2057a0;--green:#00644f;--red:#a33824;--line:#c7d0c3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:975px;margin:auto;padding:22px clamp(13px,4vw,44px) 34px}
+header,.row,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:15px;border-bottom:1px solid #a0b2a9}
+header strong{font-weight:750;letter-spacing:-.02em}a{color:var(--green)}
+nav{gap:4px}
+button{font:600 14px/1.35 system-ui;cursor:pointer;border-radius:9px;background:#fffef8;padding:11px 15px;color:inherit;border:1px solid #91a798}
+nav button{background:transparent;border-color:transparent}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:disabled{opacity:.56;cursor:default}button:hover:enabled{box-shadow:0 2px 0 currentColor}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #dd7736;outline-offset:3px}
+h1,h2{font:normal 30px/1.12 Georgia,serif;letter-spacing:-.035em;margin:0}
+h1{font-size:clamp(38px,5.6vw,55px);margin:25px 0 12px}
+p{margin:0;max-width:73ch;color:#415a5a}.intro{font-size:17px}
+.paper{margin-top:22px;display:grid;grid-template-columns:1fr 1.14fr;border:1px solid var(--line);border-radius:18px;background:#fffefa}
+.col{padding:clamp(15px,2.7vw,24px);min-width:0}.col+.col{border-left:1px dashed #a3b9b1}
+.label{color:var(--green);text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:750}
+#steps{margin:17px 0 16px;padding:0;display:flex;gap:6px;flex-wrap:wrap;list-style:none}
+#steps li,.dot{color:white;background:var(--blue);padding:4px 8px;border-radius:20px;font-weight:700;font-size:13px}
+#steps li.g,.green{color:#fff;background:var(--green)}
+.blue{color:#fff;background:var(--blue)}
+#steps li.blank{font-weight:400;color:#4c6362;background:#eff3ed}
+#undo,#reset{border:none;padding:6px 10px;background:transparent;text-decoration:underline;text-underline-offset:3px}
+#add{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+#add button{font-size:16px;border:none}
+#add button:hover:enabled{box-shadow:0 2px 0 #122f38}
+#actions{margin-top:11px;justify-content:flex-start}
+#cards{display:flex;gap:9px;flex-direction:column;margin-top:10px}
+.card{background:#eff5ec;border:1px solid #bfd1c4;display:flex;align-items:center;gap:14px;padding:8px 12px;border-radius:11px}
+.card svg{width:57px;height:46px;flex-shrink:0}
+.card b{display:block}.card small{display:block;color:#345352}
+.card.out{background:#fff7f0;border-color:#ecd5c8;color:var(--red)}.out b{text-decoration:line-through}.out svg{opacity:.45}
+#status{border-top:1px solid var(--line);grid-column:1/-1;padding:16px clamp(15px,2.7vw,24px);background:#173841;border-radius:0 0 17px 17px}
+#status h2{font-size:26px;color:#fff8eb}#status p{color:#d0e4df;margin-top:6px}
+.calc{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;margin:26px 0}
+.calc h2{font-size:26px;margin-bottom:8px}
+input{width:100%;accent-color:var(--green);margin:10px 0}
+.prices{display:grid;gap:14px}
+meter{width:100%;height:15px}meter::-webkit-meter-bar{border:none;background:#dce3dd}
+meter::-webkit-meter-optimum-value{background:#b04a2e}
+#reuse::-webkit-meter-optimum-value{background:var(--green)}
+small{color:#445d56}details{border-top:1px solid var(--line);padding:14px 0}summary{cursor:pointer;font-weight:650}
+details p{margin-top:9px}footer{font-size:14px;color:#495f57}
+@media(max-width:670px){.paper,.calc{grid-template-columns:1fr}.col+.col{border-left:none;border-top:1px dashed #a3b9b1}.card svg{width:46px;height:39px}main{padding-top:14px}.intro{font-size:16px}nav button{padding:10px}#add button{padding:10px 12px}.calc h2{font-size:24px}}
+</style>
+<main>
+<header><strong>🍑 CLEAN PEACHES</strong>
+<nav aria-label="Examples"><button id="desk">Print desk</button><button id="prime">Three primes</button></nav></header>
+<h1>Who asked twice?</h1>
+<p class="intro" id="intro"></p>
+<div class="paper">
+<section class="col">
+<span class="label">What you heard</span>
+<ol id="steps" aria-label="Questions heard so far"></ol>
+<p id="hint"></p>
+<div id="add"><button id="blue" class="blue"></button><button id="green" class="green"></button></div>
+<div class="row" id="actions"><button id="undo">Undo</button><button id="reset">Clear</button></div>
+</section>
+<section class="col"><span class="label">Who could have asked?</span><div id="cards"></div></section>
+<section id="status" role="status" aria-atomic="true"><h2 id="title"></h2><p id="why"></p></section>
+</div>
+<section class="calc">
+<div><h2 id="chance"></h2>
+<p id="subject"></p>
+<input aria-label="Number of visits" id="n" type="range" min="1" max="8" value="4">
+<small>One caller, one fixed situation, up to eight visits.</small></div>
+<div class="prices">
+<div><div class="row"><label for="fresh">New toss each time</label><strong id="freshValue"></strong></div><meter min="0" max="1" id="fresh"></meter></div>
+<div><div class="row"><label for="reuse">Keep the first toss</label><strong id="reuseValue"></strong></div><meter min="0" max="1" id="reuse"></meter></div>
+</div>
+</section>
+<details><summary>Why the visits matter</summary>
+<p>Each question can be answered with one yes or no. The person answering already knows the answer to the underlying problem. A second question can reveal something about the caller even if the underlying information stays exactly the same.</p>
+<p id="math"></p>
+<p>The bars give the chance of identifying the named caller exactly from scratch, conditional on that caller being the source. The slider is a separate calculation from the history you chose. Reuse repeats one choice. Fresh tosses are independent and fair. These examples assume the desk can link the visits and sees only the questions.</p>
+</details>
+<footer><span>Offline · Fictional shifts and finite arithmetic</span><a href="RETURN.md">Source and checks ↗</a></footer>
+<noscript>Open RETURN.md to read the example without JavaScript.</noscript>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let prime=false, historyLog=['blue'];
+function emblem(i){
+  const y=[22,11,22][i], x=[12,28,44][i];
+  const pts=[3,3,3];
+  return '<svg viewBox="0 0 56 44" aria-hidden="true"><path d="M4 31H52M10 37H46" stroke="#597970" stroke-linecap="round" stroke-width="2"/>'+
+  (prime?Array.from({length:pts[i]},(_,k)=>'<circle cx="'+(28+(k-(pts[i]-1)/2)*13)+'" cy="19" r="4" stroke="#286556" fill="'+(k===0?'#286556':'none')+'"/>').join(''):
+  '<circle cx="'+x+'" cy="'+y+'" r="7.5" fill="#efb064" stroke="#9a5027"/><path d="M2 31L18 20L27 27L39 16L54 31Z" fill="#9dc5b7" stroke="#436e66"/><path d="M25 31L25 23L31 19L37 23V31" stroke="#85442d" fill="#fff2db"/>')+'</svg>';
+}
+function fraction(a,b){if(!a)return '0';while(a%2===0&&b%2===0){a/=2;b/=2}return a+'/'+b}
+function risk(){
+  const n=+$('n').value,p=2**n,a=p-(prime?1:2);
+  $('chance').textContent='After '+n+(n===1?' visit':' visits');
+  $('subject').textContent='Chance of identifying '+(prime?'29':'the midday shift')+' if that is who called.';
+  $('freshValue').textContent=fraction(a,p); $('fresh').value=a/p;
+  $('reuseValue').textContent=prime?'1/2':'0'; $('reuse').value=prime?0.5:0;
+}
+function show(){
+ const labels=prime?['29','50','72']:['Morning','Midday','Evening'];
+ const rules=prime?['both','blue','blue']:['blue','both','green'];
+ const words=prime?{blue:'Blue',green:'Green'}:{blue:'Hall?',green:'Garden?'};
+ $('desk').setAttribute('aria-pressed',!prime);$('prime').setAttribute('aria-pressed',prime);
+ $('intro').textContent=prime?'You know the aligned answer (+, −, −) at 7, 11 and 19. At limit 114 only 29, 50 and 72 need help with that answer. Which source asked for the bit?':'You know which room handles print pickup. Someone asks “Is it in the hall?” A yes or no tells them everything they need. What does their choice of words tell you about their shift?';
+ $('math').textContent=prime?'The 29 desk can ask either question. The other two always ask Blue. Only the all-blue history keeps 29 hidden among these three. The same calculation applies to 48 with the colors exchanged at another answer.':'Morning always asks about the hall, evening always asks about the garden. Midday flips a coin. Hearing both questions identifies midday. Only two fresh histories avoid that at every length — all hall and all garden.';
+ $('blue').textContent=words.blue;$('green').textContent=words.green;
+ $('hint').textContent=historyLog.length===8?'Eight visits recorded. Undo or clear to try another path.':'Add another question from the same caller.';
+ $('undo').disabled=$('reset').disabled=!historyLog.length;
+ $('blue').disabled=$('green').disabled=historyLog.length>=8;
+ $('steps').innerHTML=historyLog.map(t=>'<li class="'+(t==='blue'?'b':'g')+'">'+words[t]+'</li>').join('')||'<li class="blank">No question yet</li>';
+ const fits=rules.map(r=>r==='both'||historyLog.every(t=>t===r)), n=fits.filter(Boolean).length;
+ $('cards').innerHTML=labels.map((x,i)=>'<div class="card'+(fits[i]?'':' out')+'">'+emblem(i)+'<div><b>'+x+'</b><small>'+(rules[i]==='both'?'Either · fair coin':'Only '+words[rules[i]])+(fits[i]?'':' · ruled out')+'</small></div></div>').join('');
+ $('title').textContent=n===1?(prime?'Only 29 fits.':'Only midday fits.'):(n+' possible '+(prime?'sources':'shifts')+'.');
+ $('why').textContent=n===1?(prime?'Only 29 can ask Green.':'You heard both questions. Morning and evening each use just one.'):(historyLog.length?'Repeating that wording leaves the same possibilities.':'All three can still be the caller.');
+ risk();
+}
+for(const v of ['blue','green'])$(v).onclick=()=>{if(historyLog.length<8)historyLog.push(v);show()};
+$('undo').onclick=()=>{historyLog.pop();show()};$('reset').onclick=()=>{historyLog=[];show()};
+for(const v of ['desk','prime'])$(v).onclick=()=>{prime=v==='prime';historyLog=['blue'];show()};
+$('n').oninput=risk;show();
+</script></html>
