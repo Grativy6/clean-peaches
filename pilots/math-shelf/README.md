@@ -37,6 +37,24 @@ cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --index allowanc
 
 The file name `allowance.json` is part of the exchange. In CLEAN, compare your copy by adding `--against /path/to/answer.json` to the lookup. The source digest identifies the generated index. This example has no release checkpoint on that index. The source field points to the program in Lean PEACHES.
 
+## Can the next person keep an earlier result?
+
+A reader with less context might be able to keep every supported “yes” even if the old reasoning used a detail that is now missing. The Lean PEACHES reader can compare these two questions on a finite board. With a checkout containing `--retain-on-board`, run this there using a fresh filename.
+
+```sh
+cargo run --quiet --locked --manifest-path reader/Cargo.toml -- --retain-on-board examples/receipts/three-clocks.json by-0 yes by-3 yes --record > retention-answer.json
+```
+
+From CLEAN, open the resulting file.
+
+```sh
+python math_shelf.py /path/to/retention-answer.json --read board.retention
+```
+
+It names a pair of rows where a single answer fails. Change the target from `by-3` to `by-42` and save to another file. With the later deadline the earlier positive results can all be kept. The board and reading stay the same. The target and the digest of the result change.
+
+`--json` includes the board digest, the two labels, and a row per reading showing where a positive report is required or supported. On your own board these details can be sensitive. A check of supplied labels leaves the underlying facts and permission to use them with their sources.
+
 ## Take one result home
 
 The two records come from the [Lean PEACHES index](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/reader/keystones/point-and-ring.json) by Christopher Daniel Pang with Hearthline. The [proof source](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/examples/point-and-ring/Paint.lean) and [replay](https://github.com/Grativy6/lean-peaches/blob/07253f838279835f36f6490cb547271c175d493c/examples/point-and-ring/README.md#replay) live there. You can independently export the first record from that revision, then compare it here. In a shell with UTF-8 output, from a Lean PEACHES checkout beside this one, write to a fresh file.
