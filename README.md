@@ -29,6 +29,10 @@ An exhibit team already has a caption index and a folder of source notes. Its wo
 
 </details>
 
+## Before a handoff
+
+**[What else would the answer give away?](pilots/disclosure/README.md)** A visitor knows the shift and asks for the pickup room. Could the answer identify the volunteer? A small local check shows what the recipient already knows and what the two facts would reveal together.
+
 ## Optional MCP
 
 The read-only Model Context Protocol (MCP) server offers the same starter at `peaches://guides/local-workflow`. It also includes a small runnable example for inspecting a mathematical observation.

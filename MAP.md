@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [Before a handoff](pilots/disclosure/README.md) · [Local preview](reveal.py) · [Four-state tests](pilots/disclosure/test_reveal.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Compare what a correct reply reveals with what the recipient already knows. Optional aggregate output works on the read-only shelf. |
 | [What disappeared?](pilots/paired/README.md) · [Local marks](marks.py) · [Tests](pilots/paired/test_marks.py) · [Seven questions](pilots/paired/paired.json) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Join signed counts while preserving canceled names. Shelf output identifies a reported condition's origin when available. |
 | [Five linked answers](pilots/math-shelf/README.md#same-report-better-proof) · [Offline shelf](pilots/math-shelf/overlap-shelf.json) · [Reader](math_shelf.py) · [Tests](pilots/math-shelf/test_math_shelf.py) | 15 December 2026, Hearthline for Chris Pang. Compare two tests at 137, three detours and an ambiguity at the prime 17. Source evidence stays separate from this session’s lookup. |
 | [Local question map](pilots/gaps/README.md) · [Offline page](pilots/gaps/index.html) · [Python](gaps.py) · [Tests](pilots/gaps/test_gaps.py) | 15 December 2026, Hearthline for Chris Pang. Compare what a source could supply now or after another desk contributes. Exchange a missing-facts packet or an MCP-readable result. |
