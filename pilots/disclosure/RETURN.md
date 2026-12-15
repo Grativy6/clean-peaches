@@ -31,6 +31,8 @@ The preview models exact identifiability within the board. A request can narrow 
 
 ## Do the visits belong together?
 
+When a whole pair is already one state on a board, [compare the earlier and current lists](CHANGES.md) directly. Here we ask what warrants treating two observations as belonging to that same state in the first place.
+
 The [Lean PEACHES chapter](https://github.com/Grativy6/lean-peaches/blob/f5c41f3a5d737221b04779ad8861858ec7e6d8f1/examples/two-primes/RETURN.md) has two schedules. Set `LEAN_PEACHES` to that checkout. The examples use different initial readings.
 
 **The caller holds the original rows.** In the first example the *answering party* knows the aligned signs and hears the request. At the fixed source 29 the two probabilities after four calls are 15/16 and 1/2. One other source, 39, is already identified by arrival.

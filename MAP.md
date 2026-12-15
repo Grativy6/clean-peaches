@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [Did the answer change?](pilots/disclosure/CHANGES.md) · [Reader](changes.py) · [Tests](pilots/disclosure/test_changes.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Group whole histories by observation, compare versions and find the first affordable different answer. |
 | [Who asked twice?](pilots/disclosure/RETURN.md) · [Interactive page](pilots/disclosure/return.html) · [Local reader](return_path.py) · [Tests](pilots/disclosure/test_return_path.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang with a two-visit example from Hearthline_Work. Compare arrival, the request and repeated choices. The forward reader shows which determinations depend on treating two visits as one source. |
 | [One bit for whom?](pilots/disclosure/README.md#one-bit-for-whom) · [Sender check](reveal.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Compare a sender with the reading and an answer-only sender. Includes a three-prime example and exhaustive five-answer graph tests. |
 | [Before a handoff](pilots/disclosure/README.md) · [Local preview](reveal.py) · [Four-state tests](pilots/disclosure/test_reveal.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Compare what a correct reply reveals with what the recipient already knows. Optional aggregate output works on the read-only shelf. |
