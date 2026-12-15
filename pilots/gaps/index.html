@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>What’s missing? · CLEAN PEACHES</title>
+<style>
+:root{color-scheme:light;--ink:#18382e;--soft:#51665b;--muted:#66766e;--line:#d5d9d0;--cream:#f8f6ee;--paper:#fffef9;--leaf:#175c4c;--peach:#ffbe8e;--orange:#a04322;--mint:#a0efd1}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);font:16px/1.5 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1112px;margin:auto;padding:19px clamp(14px,4.8vw,52px) 32px}
+header,footer,.bar,.tools,.option,.legend,.identity{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px}
+header{padding-bottom:17px;border-bottom:1px solid #bfcabf}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.095em;font-size:15px;line-height:1.3}
+.brand span{display:block;font-size:12px;letter-spacing:.02em;font-weight:480;color:var(--soft)}
+button{font:inherit;color:inherit;font-weight:620;cursor:pointer;border:1px solid #bbc7bd;border-radius:9px;background:var(--paper);padding:9px 14px;font-size:14px;min-height:42px}
+button:hover:not(:disabled){border-color:var(--leaf);box-shadow:0 2px 4px #21453d12}
+button.primary,button[aria-pressed=true]{background:var(--leaf);color:#fff;border-color:var(--leaf)}
+button:disabled{opacity:.5;cursor:default}
+button.under{background:none;text-decoration:underline;text-underline-offset:4px;border:0;font-weight:560}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #db6c27;outline-offset:4px}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500;letter-spacing:-.034em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5.2vw,59px);max-width:26ch;text-wrap:balance;margin:11px 0}
+h2{font-size:clamp(27px,3.2vw,34px)}
+h3{font-size:24px}
+p{margin:8px 0;max-width:74ch}
+small,.sub{font-size:14px;color:var(--soft)}
+strong{font-weight:670}
+.topic{margin:26px 0 22px}
+.topic p{font-size:17px;color:var(--soft)}
+.tag{letter-spacing:.1em;text-transform:uppercase;font-size:11px;font-weight:725}
+#scope{font-size:14px;color:var(--leaf);font-weight:630}
+#status{background:#f9e3cf;color:#8e3719;border-radius:40px;font-size:14px;font-weight:640;padding:6px 14px}
+#status.done{background:#cdebdc;color:#135540}
+#scope,h1,.src,.route,pre,.file{overflow-wrap:anywhere;min-width:0}
+.choice{background:#ebece3;padding:14px 17px;border-radius:14px;margin-bottom:16px}
+.option{gap:6px;justify-content:flex-start}
+#examples{justify-content:space-between}
+#examples .option button{border-radius:25px}
+#description{margin:0;color:#365648;font-size:15px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;align-items:stretch;gap:14px}
+.box,details{padding:clamp(17px,2.3vw,26px);border:1px solid var(--line);border-radius:18px;background:var(--paper);min-width:0}
+.note{background:#103d35;color:#fffef6;border-color:#103d35}
+.note .sub{color:#c3ded1}
+.route{display:grid;grid-template-columns:24px 1fr;gap:8px;align-items:start;font-weight:580}
+.n{font-size:13px;font-weight:700;color:#1e6754;line-height:24px;background:#d9eee3;text-align:center;border-radius:7px}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.11em;margin:16px 0;font-weight:650}
+.or:before,.or:after{content:"";height:1px;flex:auto;background:#d9dfd5}
+.plus{color:var(--soft);margin:3px 0 3px 3px;font-weight:460;font-size:13px}
+#routes,#kinds{margin-top:18px}
+.route:first-child:last-child{margin:28px 0}
+#kinds{display:grid;gap:18px}
+.kind .tag{display:block;margin-bottom:5px;color:var(--mint)}
+.kind.maybe .tag{color:var(--peach)}
+.kind.idle .tag{color:#c7d6d2}
+.src{display:flex;gap:10px;align-items:baseline;margin-top:4px;font-size:17px;font-weight:580}
+.src:before{content:"";flex:none;background:var(--mint);width:9px;height:9px;border-radius:50%;margin-left:1px}
+.maybe .src:before{background:var(--peach);border-radius:2px;transform:rotate(45deg)}
+.idle .src:before{background:none;border:1px solid #c7d6d2;height:7px;width:7px}
+.complete{border-radius:12px;background:#ddefe2;padding:17px;margin:18px 0 0}
+.none{background:#f4e9d8}
+.bottom{margin-top:15px}
+summary{font-weight:650;cursor:pointer}
+details[open] summary{margin-bottom:13px}
+#summary{font-weight:400;color:var(--soft);margin-left:8px;font-size:14px}
+#preview{width:100%;max-height:19rem;overflow:auto;white-space:pre-wrap;line-height:1.47;color:var(--ink);background:#f2f2e9;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13px}
+#message{font-size:15px;border-left:4px solid var(--leaf);padding:10px 14px;background:#e1f1e8;margin:14px 0;overflow-wrap:anywhere}
+#message.error{border-color:#b34b26;background:#ffeadc;color:#7b351e}
+footer{font-size:13px;color:var(--soft);margin-top:18px}
+#add{background:#fffef9}
+.controls{gap:8px}
+#use{margin-top:10px;border-top:1px solid var(--line);padding-top:12px}
+#evidence{margin-top:16px}.identity{justify-content:flex-start}
+ul{padding-left:19px;margin:8px 0}li{overflow-wrap:anywhere}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.topic{margin:20px 0}#examples{gap:10px}.controls{gap:6px}header{flex-wrap:wrap}.brand span{display:none}}
+@media(max-width:570px){main{padding-top:14px}button{padding:8px 10px;font-size:13px;min-height:39px}header .tools{justify-content:flex-start;width:100%}header{padding-bottom:12px}#examples .option{display:grid;width:100%;grid-template-columns:1fr 1fr}#examples .option button:first-child{grid-column:1 / -1}#summary{display:block;margin:5px 0 0 20px}.topic p{font-size:15px}.topic .bar{gap:5px}#status{font-size:12px;padding:5px 11px}.choice{padding:12px}.src{font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand"><svg width="41" height="41" viewBox="0 0 42 42" fill="none" aria-hidden="true"><path d="M21 13C11 6 3 14 4 23C5 34 18 40 23 39C32 37 41 25 37 17C34 10 27 10 21 13Z" fill="#ffb182" stroke="#923e25" stroke-width="1.4"/><path d="M21 12Q20 1 35 3Q31 11 21 12" fill="#31856a" stroke="#13543f"/><path d="M15 21L24 17L29 27L18 31Z M24 17L18 31" stroke="#964a2b" stroke-width="1.2"/><circle cx="15" cy="21" r="2.3" fill="#934724"/><circle cx="24" cy="17" r="2.3" fill="#934724"/><circle cx="18" cy="31" r="2.3" fill="#934724"/><circle cx="29" cy="27" r="2.3" fill="#934724"/></svg><div>CLEAN PEACHES<span>Local question map</span></div></div>
+<div class="tools controls"><button id="reset" class="under">Use example</button><button id="open">Open map</button><button id="add">Add packet</button></div>
+<input hidden id="file" type="file" accept=".json,application/json">
+</header>
+<noscript>This local viewer uses JavaScript. The Python client can read the same JSON files.</noscript>
+<div id="message" role="alert" hidden></div>
+<div class="topic">
+<div class="bar"><span id="scope"></span><span id="status" role="status"></span></div>
+<h1 id="question"></h1>
+<p id="description"></p>
+</div>
+<section id="examples" class="choice bar">
+<div><strong>Compare another desk’s evidence</strong><div class="sub">Each option starts from the same example.</div></div>
+<div class="option" aria-label="Illustrative handoff"><button id="alone">Starting view</button><button id="photo">Photo identified</button><button id="date">Minutes dated</button></div>
+</section>
+<div class="grid" id="results" aria-live="polite">
+<section class="box"><h2 id="routeTitle">What’s missing?</h2><p class="sub" id="routeHelp"></p><div id="routes"></div></section>
+<section class="box note"><h2>What could a source change?</h2><p class="sub">Based on the coverage listed in this map.</p><div id="kinds"></div></section>
+</div>
+<details class="bottom" id="sharing"><summary>What would travel?<span id="summary"></span></summary>
+<div class="option"><button id="packet">Gap packet</button><button id="record">Full result</button></div>
+<p id="guide" class="sub"></p>
+<pre id="preview" tabindex="0"></pre>
+<div class="bar"><button id="save" class="primary">Save packet</button><small>No file is saved until you choose.</small></div>
+</details>
+<details id="evidence" class="bottom"><summary>What does this map assume?</summary>
+<p>Each route names facts that would suffice together. A source can supply some of them in principle. The map uses the facts marked as known, plus compatible packets you add here. No source is queried.</p>
+<p>Packets work for additions to the same question under the same assumptions. A correction or withdrawal requires the original evidence. Sharing a packet can reveal what is missing and what the sender might have.</p>
+<div id="use"></div>
+<button id="template">Save example map</button>
+</details>
+<footer><span>Runs in this tab · No network requests</span><span>Local records · Version 1</span></footer>
+</main>
+<script>
+"use strict";
+const sample={"question":"Can the caption say the hall was in use by May 8?","scope":"Pine Hall exhibit · draft 3","routes":[["Minutes identify Pine Hall","Minutes dated May 8"],["Photograph shows Pine Hall in use","Photograph dated by May 8"]],"known":["Minutes identify Pine Hall"],"sources":{"Clerk’s register":["Minutes dated May 8"],"Photo envelope":["Photograph dated by May 8"],"Renovation estimate":["Paint color"]}};
+const id=name=>document.getElementById(name);
+const packetType="clean-peaches.gaps/1";
+const setText=(el,txt)=>{id(el).textContent=txt};
+const element=(tag,text,cls)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=text;return e};
+const fail=msg=>{throw new Error(msg)};
+function compare(a,b){
+  const x=Array.from(a),y=Array.from(b);
+  for(let j=0;j<Math.min(x.length,y.length);j++){
+    const r=x[j].codePointAt(0)-y[j].codePointAt(0);
+    if(r)return r;
+  }
+  return x.length-y.length;
+}
+const sorted=s=>[...s].sort(compare);
+function canonical(v){
+  if(Array.isArray(v))return "["+v.map(canonical).join(",")+"]";
+  if(v!==null&&typeof v==="object")return "{"+sorted(Object.keys(v)).map(k=>JSON.stringify(k)+":"+canonical(v[k])).join(",")+"}";
+  return JSON.stringify(v);
+}
+async function hash(text){
+  if(!globalThis.crypto?.subtle)fail("This browser cannot compute a local digest. The Python reader can open this map.");
+  const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));
+  return "sha256:"+Array.from(new Uint8Array(bytes),v=>v.toString(16).padStart(2,"0")).join("");
+}
+function parse(text){
+  let obj;
+  try{obj=JSON.parse(text)}catch{fail("The file is not valid JSON.")}
+  const stack=[];
+  const tokens=text.match(/"(?:\\.|[^"\\])*"|[{}\[\]:]/g)||[];
+  tokens.forEach((tok,i)=>{
+    if(tok==="{"||tok==="[")stack.push(new Set());
+    else if(tok==="}"||tok==="]")stack.pop();
+    else if(tok.startsWith('"')&&tokens[i+1]===":"){
+      const key=JSON.parse(tok),set=stack[stack.length-1];
+      if(set.has(key))fail("A JSON field appears twice.");
+      set.add(key);
+    }
+  });
+  return obj;
+}
+function nameText(s){
+  if(typeof s!=="string"||!s.trim()||/[\p{C}\p{Z}]/u.test(s.replaceAll(" ","")))fail("Use nonempty names on one line.");
+  return s;
+}
+function facts(a){
+  if(!Array.isArray(a))fail("Expected a list of fact names.");
+  return new Set(a.map(nameText));
+}
+const subset=(a,b)=>[...a].every(x=>b.has(x));
+const minus=(a,b)=>new Set([...a].filter(x=>!b.has(x)));
+const intersect=(a,b)=>new Set([...a].filter(x=>b.has(x)));
+const union=list=>new Set(list.flatMap(x=>[...x]));
+const object=v=>v!==null&&typeof v==="object"&&!Array.isArray(v);
+function ordered(rows){
+  const lists=Array.from(new Map(rows.map(r=>[canonical(sorted(r)),sorted(r)])).values());
+  lists.sort((a,b)=>{
+    if(a.length!==b.length)return a.length-b.length;
+    for(let j=0;j<a.length;j++){const c=compare(a[j],b[j]);if(c)return c}
+    return 0;
+  });
+  return lists;
+}
+function reduce(routes,known){
+  const small=[];
+  for(const row of ordered(routes.map(r=>minus(r,known)))){
+    const set=new Set(row);
+    if(!small.some(s=>subset(s,set)))small.push(set);
+  }
+  return small;
+}
+async function build(data){
+  if(!object(data)||Object.keys(data).some(k=>!["question","scope","routes","known","sources"].includes(k)))fail("Expected a map with question, scope, routes, known and optional sources.");
+  if(!Array.isArray(data.routes))fail("Expected a list of sufficient routes.");
+  const routes=ordered(data.routes.map(facts)).map(x=>new Set(x));
+  const question=nameText(data.question),scope=nameText(data.scope);
+  const sources=data.sources===undefined?{}:data.sources;
+  if(!object(sources))fail("Expected source names and their possible coverage.");
+  const items=sorted(Object.keys(sources)).map(k=>[nameText(k),facts(sources[k])]);
+  const subject=await hash(canonical({question,scope,routes:routes.map(sorted)}));
+  return {question,scope,routes,subject,items,gaps:reduce(routes,facts(data.known))};
+}
+async function packetFor(m){
+  const fields={profile:packetType,subject_sha256:m.subject,needed:sorted(union(m.gaps))};
+  return {...fields,digest:await hash(canonical(fields))};
+}
+async function addPacket(m,p){
+  if(!object(p)||sorted(Object.keys(p)).join("|")!=="digest|needed|profile|subject_sha256")fail("Expected a gap packet.");
+  if(p.profile!==packetType||p.subject_sha256!==m.subject)fail("The packet’s question, scope or routes differ.");
+  const {digest,...body}=p;
+  if(digest!==await hash(canonical(body)))fail("The packet digest does not match its contents.");
+  const other=facts(p.needed),all=union(m.routes);
+  if(canonical(sorted(other))!==canonical(p.needed)||canonical(sorted(union(reduce(m.routes,minus(all,other)))))!==canonical(p.needed))fail("The named gaps are impossible under this map.");
+  const common=intersect(other,union(m.gaps));
+  return {...m,gaps:reduce(m.routes,minus(all,common))};
+}
+function describe(m){
+  const state=!m.gaps.length?"no_routes":m.gaps[0].size?"open":"covered";
+  const now=[],later=[],outside=[],live=union(m.gaps);
+  for(const [name,set] of m.items){
+    if(state==="open"&&m.gaps.some(s=>subset(s,set)))now.push(name);
+    else if(intersect(set,live).size)later.push(name);
+    else outside.push(name);
+  }
+  return {question:m.question,scope:m.scope,subject_sha256:m.subject,state,
+    missing_alternatives:m.gaps.map(sorted),could_complete:now,could_contribute:later,no_effect_here:outside,
+    basis:"declared positive facts and routes",sources_consulted:false,proof_replayed:false,authorization:"not evaluated"};
+}
+const sections=[["could_complete","Could complete a route","now"],["could_contribute","Could help with other evidence","maybe"],["no_effect_here","Would leave this result unchanged","idle"]];
+async function recordFor(m){
+  const r=describe(m);
+  const parts=[r.state==="covered"?"A declared route is complete.":r.state==="no_routes"?"No sufficient route was supplied. The question stays open.":"Missing alternatives\n"+r.missing_alternatives.map(g=>"  • "+g.join(" + ")).join("\n")];
+  for(const [key,head] of sections)if(r[key].length)parts.push(head+"\n  "+r[key].join(", "));
+  const entry={key:"gaps.current",question:r.question,given:r.scope+". Fixed positive alternatives. Later facts can only add support.",
+    answer:parts.join("\n\n"),limit:"The source descriptions are possible contributions. No source was read. Changing the alternatives or withdrawing evidence requires reopening the inputs.",
+    source:"CleanPeaches/Translation/GapMerge.lean",declaration:"CleanPeaches.Gaps.possible_change",
+    also:["CleanPeaches.Gaps.respond","CleanPeaches.Gaps.exact_needed","CleanPeaches.Gaps.combined","CleanPeaches.Gaps.can_finish"],
+    tags:["missing","route","evidence"],orientation:r};
+  const chapter={chapter:"What could this source change?",revision:1};
+  return {profile:"clean-peaches.lookup/1",index:"gaps.json",
+    index_sha256:await hash(canonical({...chapter,entries:[entry]})+"\n"),chapter,entry};
+}
+let current=null, selection="alone", outputs={}, preview="packet", pending=0, mode="";
+function mark(e,on){id(e).setAttribute("aria-pressed",String(on))}
+function message(msg,error=false){
+  id("message").hidden=!msg;id("message").classList.toggle("error",error);setText("message",msg);
+}
+function showPreview(){
+  if(!outputs[preview])return;
+  const gap=preview==="packet";
+  mark("packet",gap);mark("record",!gap);
+  setText("guide",gap?"The packet shares needed fact names and two digests. Both desks need the same question, scope and routes. Matching digests do not prove a sender’s identity or the truth of a claim.":"This result includes the question, scope, missing alternatives, source names and theorem references. It can be read by math_shelf.py.");
+  setText("preview",JSON.stringify(outputs[preview],null,2));
+  setText("save",gap?"Save packet":"Save result");
+}
+function render(){
+  const r=describe(current),open=r.state==="open",done=r.state==="covered";
+  setText("scope",r.scope);setText("question",r.question);
+  setText("status",done?"Route covered":"Still open");id('status').classList.toggle("done",done);
+  setText("description",selection==="alone"?"The minutes name the hall. The date is missing.":selection==="photo"?"Another desk identified the photo. Its date could now settle the question.":selection==="date"?"Together the two desks have the hall’s name and the date in the minutes.":"This view uses your selected map and any packets added here.");
+  id("examples").hidden=!selection;
+  for(const e of ["alone","photo","date"])mark(e,e===selection);
+  setText("routeTitle",done?"A route is complete":"What’s missing?");
+  setText("routeHelp",done?"The selected evidence covers a declared route.":open?"Any one group below would be enough.":"This map lists no sufficient alternatives.");
+  const box=id("routes");box.replaceChildren();
+  if(open)r.missing_alternatives.forEach((row,i)=>{
+    if(i)box.append(element("div","or","or"));
+    const item=element("div","","route"),names=element("div","");
+    item.append(element("span",String(i+1),"n"),names);
+    row.forEach((v,j)=>{if(j)names.append(element("div","+","plus"));names.append(element("div",v))});
+    box.append(item);
+  });
+  else box.append(element("div",done?"No further fact is needed for this question under the declared routes. The evidence behind the report can still be checked separately.":"An empty route list leaves the question open. The packet will have no fact names.",done?"complete":"complete none"));
+  id("kinds").replaceChildren();
+  for(const [key,head,cls] of sections){
+    if(!r[key].length)continue;
+    const group=element("div","","kind "+cls);group.append(element("div",head,"tag"));
+    for(const source of r[key])group.append(element("div",source,"src"));
+    id("kinds").append(group);
+  }
+  if(!current.items.length)id("kinds").append(element("p","No sources were named."));
+  const rows=element("ul","");
+  for(const row of current.routes)rows.append(element("li",sorted(row).join(" + ")||"Empty route · sufficient without further facts"));
+  id("use").replaceChildren(element("strong","Declared alternatives"),rows,element("p","Scope · "+r.scope,"sub"));
+  const count=outputs.packet.needed.length;
+  setText("summary",count+" needed fact name"+(count===1?"":"s")+" in the packet");
+  showPreview();
+}
+async function change(work,chosen,ok=""){
+  const token=++pending;
+  id("save").disabled=true;
+  id("add").disabled=true;
+  message("");
+  try{
+    const updated=await work();
+    const packet=await packetFor(updated),record=await recordFor(updated);
+    if(token!==pending)return;
+    current=updated;selection=chosen;outputs={packet,record};
+    id("save").disabled=false;id("add").disabled=false;
+    render();message(ok);
+  }catch(e){
+    if(token!==pending)return;
+    id("add").disabled=!current;
+    message(e.message+(current?" The previous view is unchanged. Choose a valid file or reset the example.":""),true);
+  }
+}
+function choose(which){
+  return change(async()=>{
+    const m=await build(sample);
+    if(which==="alone")return m;
+    const other=await build({...sample,known:[which==="photo"?"Photograph shows Pine Hall in use":"Minutes dated May 8"],sources:{}});
+    return addPacket(m,await packetFor(other));
+  },which);
+}
+function save(data,filename){
+  const url=URL.createObjectURL(new Blob([canonical(data)+"\n"],{type:"application/json"}));
+  const link=document.createElement("a");link.href=url;link.download=filename;link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+for(const choice of ["alone","date","photo"])id(choice).onclick=()=>choose(choice);
+id('reset').onclick=()=>choose("alone");
+id('save').onclick=()=>save(outputs[preview],preview==="packet"?"gap-packet.json":"gap-result.json");
+id("template").onclick=()=>save(sample,"hall.json");
+for(const which of ["packet","record"])id(which).onclick=()=>{preview=which;showPreview()};
+for(const action of ["open","add"])id(action).onclick=()=>{mode=action;id("file").value="";id("file").click()};
+id("file").onchange=()=>{
+  const f=id("file").files[0],active=mode,base=current;
+  if(!f)return;
+  change(async()=>{
+    const input=parse(new TextDecoder("utf-8",{fatal:true}).decode(await f.arrayBuffer()));
+    return active==="open"?build(input):addPacket(base,input);
+  },"",active==="open"?"Map opened in this tab.":"Compatible packet combined with this view.");
+};
+choose("alone");
+</script>
+</body>
+</html>

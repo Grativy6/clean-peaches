@@ -1,0 +1,28 @@
+{
+  "question": "Can the caption say the hall was in use by May 8?",
+  "scope": "Pine Hall exhibit · draft 3",
+  "routes": [
+    [
+      "Minutes identify Pine Hall",
+      "Minutes dated May 8"
+    ],
+    [
+      "Photograph shows Pine Hall in use",
+      "Photograph dated by May 8"
+    ]
+  ],
+  "known": [
+    "Minutes identify Pine Hall"
+  ],
+  "sources": {
+    "Clerk’s register": [
+      "Minutes dated May 8"
+    ],
+    "Photo envelope": [
+      "Photograph dated by May 8"
+    ],
+    "Renovation estimate": [
+      "Paint color"
+    ]
+  }
+}
