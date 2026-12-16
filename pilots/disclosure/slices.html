@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Where did 17 come from? · CLEAN PEACHES</title>
+<style>
+:root{--paper:#fffef8;--ink:#173c38;--blue:#275486;--muted:#4e665f;--green:#00634e;--line:#c8d4ca;--orange:#aa401e;--warm:#f8e7d5}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e7;color:var(--ink);font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1080px,100%);margin:auto;padding:20px clamp(14px,4vw,44px) 32px}
+header,footer,.bar,.pick,.names,.score{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,footer,.bar,.score{justify-content:space-between}
+header,footer{border-bottom:1px solid var(--line);font-size:13px;padding:6px 0 14px}
+header b{letter-spacing:.1em}
+h1{font:normal clamp(38px,6vw,62px)/1 Georgia,serif;letter-spacing:-.047em;margin:24px 0 14px}
+p{color:var(--muted);max-width:79ch;margin:6px 0}b,strong{color:var(--ink)}
+button{cursor:pointer;font:600 15px/1 system-ui;color:var(--ink);background:var(--paper);min-width:39px;min-height:39px;padding:8px 10px;border:1px solid #95aaa1;border-radius:9px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+button:hover{border-color:var(--ink);box-shadow:0 2px #1539292a}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.controls{margin:18px 0 13px;padding:15px 18px;background:var(--paper);border-radius:14px;border:1px solid var(--line)}
+.pick{gap:5px}.pick strong{font-size:15px;margin-right:5px}
+#choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);max-height:156px;overflow-y:auto;padding-bottom:3px}
+#choices button{min-width:42px}
+#choices button[aria-pressed=true]{background:var(--orange);border-color:var(--orange)}
+.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:16px 12px 15px;display:flex;align-items:center;flex-direction:column}
+article h2{margin:0;font-size:15px;font-weight:620}
+.ring{display:block;width:min(100%,206px);margin:4px auto}
+.names{justify-content:center;gap:4px}
+.names span{display:inline-flex;align-items:center;justify-content:center;background:#e6e9e1;color:#4c635e;min-width:28px;height:29px;padding:0 6px;border-radius:6px;font-weight:640;font-size:14px}
+.names .chosen{color:white;background:var(--color)}
+.sum{font:normal clamp(19px,2.5vw,25px)/1.25 Georgia,serif;min-height:34px;margin:14px 0 7px;letter-spacing:-.03em;text-align:center;overflow-wrap:anywhere}
+.sum.miss{color:var(--orange)}
+.holes{font-size:13px;color:var(--muted);margin-top:auto}
+.score{background:#e0ebe2;padding:13px 18px;border-radius:14px;margin-top:13px}
+.score div{flex:1 1 430px}.score p{margin:3px 0;font-size:15px}
+.price{color:var(--green);font:bold 22px Georgia,serif;white-space:nowrap}
+details{margin:16px 0 10px}summary{cursor:pointer;color:var(--green);font-weight:650}
+a{color:var(--green);text-underline-offset:4px}
+footer{border-top:1px solid var(--line);border-bottom:0;margin-top:16px}
+@media(max-width:740px){.track{grid-template-columns:1fr;gap:8px}
+article{display:grid;grid-template-columns:clamp(88px,26vw,145px) minmax(0,1fr);gap:3px 12px;align-content:center;text-align:left;justify-items:start;padding:10px}
+article h2{font-size:14px}.ring{grid-row:1/5;grid-column:1;margin:auto}.names{gap:3px;justify-content:flex-start}
+.sum{margin:3px 0;min-height:0;text-align:left}.holes{margin:auto 0 0}
+.names span{height:24px;min-width:22px;padding:0 5px;font-size:13px}
+.controls{padding:12px}.pick{gap:4px}button{padding:7px;min-width:33px;min-height:36px}
+#choices button{min-width:35px}.score{padding:12px}header{font-size:12px}}
+</style>
+<main>
+<header><b>CLEAN PEACHES</b><span>Subset sums　/　A prime reading</span></header>
+<h1>Where did 17 come from?</h1>
+<p>Start with 1, 2, 4, 8, 16. Give two extra units to the first two slices, the last two, or just the last slice. Try <strong>17</strong> on all three circles. Then switch to <strong>six slices</strong>.</p>
+<div class="controls">
+<div class="bar">
+<div class="pick" id="sizes"><strong>Slices</strong></div>
+<div class="pick" id="views"><button id="primes">Prime readings</button><button id="all">All readings</button></div>
+<button id="reset">Reset</button>
+</div>
+<div id="choices" aria-label="Choose a number"></div>
+</div>
+<div id="rings" class="track"></div>
+<section class="score" aria-live="polite"><div><strong id="title"></strong><p id="explain"></p></div><span class="price" id="bits"></span></section>
+<details>
+<summary>What can the reader recover?</summary>
+<p>Select any number to see how to make it. Each slice can be used once. A gray slice stays out of the sum. The three designs distribute the same two extra units on top of successive powers of two.</p>
+<p>The reader gets the slice count, the common total, and the <b>set</b> of attainable readings in the chosen view. Each highlighted sum shows how it was made on that circle. Those highlighted slices are hidden from the reader.</p>
+<p>The bit count is the smallest fixed-width receipt that identifies the design in every case. The sender knows the design. The reader knows the three possibilities. Order and names of slices are outside the question.</p>
+<p>In this integer model every subset gives a different total on its own circle. With <i>n</i> slices the total weight is 2<sup>n</sup> + 1. Counting zero, each design fills all but two positions on this scale. The positions are mirror images around its midpoint.</p>
+</details>
+<footer><a href="SLICES.md">The proof and the nine-unit puzzle</a><span>Local arithmetic · No account or network</span></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const colors=['#225476','#6b477b','#007062','#aa431b','#38509b','#6d601d','#8c3558'];
+const prime=v=>{for(let j=2;j*j<=v;j++)if(v%j===0)return false;return v>1};
+let n=5, goal=17, primeOnly=true;
+function boards(k){
+ const weights=Array.from({length:k},(_,j)=>2**j);
+ return [['A · First two',weights.map((x,j)=>x+(j<2?1:0))],
+         ['B · Last two',weights.map((x,j)=>x+(j>=k-2?1:0))],
+         ['C · Last one',weights.map((x,j)=>x+(j===k-1?2:0))]].map(([title,w])=>{
+   const sums=new Map();
+   for(let mask=0;mask<2**k;mask++){
+     let v=0;w.forEach((x,i)=>{if((mask>>i)&1)v+=x});
+     if(sums.has(v))throw new Error('Repeated sum');
+     sums.set(v,mask);
+   }
+   return {title,w,sums};
+ });
+}
+function circle(row){
+ const {title,w,sums}=row, hit=sums.has(goal), mask=sums.get(goal)||0;
+ const total=w.reduce((a,b)=>a+b), holes=Array.from({length:total+1},(_,i)=>i).filter(i=>!sums.has(i));
+ const lit=w.filter((_,j)=>(mask>>j)&1);
+ const expr=!hit?'No sum makes '+goal:goal===0?'Empty set = 0':lit.length===1?'One slice = '+goal:lit.join(' + ')+' = '+goal;
+ const panel=document.createElement('article');
+ let at=0;
+ const svg=w.map((x,j)=>{
+   const length=x/total*100, on=(mask>>j)&1;
+   const gap=Math.min(.6,length*.22);
+   const arc='<circle cx="100" cy="100" r="78" fill="none" stroke="'+(on?colors[j]:'#dee4dc')+'" stroke-width="'+(on?26:20)+'" pathLength="100" stroke-dasharray="'+(length-gap)+' '+(100-length+gap)+'" stroke-dashoffset="'+(-at-gap/2)+'" transform="rotate(-90 100 100)"/>';
+   at+=length;return arc;
+ }).join('');
+ panel.innerHTML='<h2>'+title+'</h2><svg class="ring" viewBox="0 0 200 200" aria-hidden="true">'+svg+
+  '<text x="100" y="102" font-size="46" fill="'+(hit?'#173c38':'#aa401e')+'" text-anchor="middle" font-family="Georgia,serif">'+goal+'</text>'+
+  '<text x="100" y="126" font-size="13" fill="#486159" text-anchor="middle">'+(!hit?'missing':lit.length===1?'one piece':lit.length+' pieces')+'</text></svg>'+
+  '<div class="names">'+w.map((x,j)=>'<span style="--color:'+colors[j]+'" class="'+(((mask>>j)&1)?'chosen':'')+'">'+x+'</span>').join('')+'</div>'+
+  '<div class="sum'+(hit?'':' miss')+'">'+expr+'</div><div class="holes">Missing '+holes.join(' and ')+'</div>';
+ return panel;
+}
+function update(){
+ const rows=boards(n), total=2**n+1;
+ $('rings').replaceChildren(...rows.map(circle));
+ const groups=new Map();
+ for(const {title,sums} of rows){
+   const key=Array.from(sums.keys()).filter(i=>!primeOnly||prime(i)).sort((a,b)=>a-b).join(',');
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(title[0]);
+ }
+ const biggest=Array.from(groups.values()).sort((a,b)=>b.length-a.length)[0];
+ const bits=Math.ceil(Math.log2(biggest.length));
+ $('bits').textContent=bits+(bits===1?' extra bit':' extra bits');
+ $('title').textContent='Total '+total+' · '+(primeOnly?'Prime readings':'All readings');
+ $('explain').textContent=bits===0?'The three sets of readings are different. No extra information is needed to tell the designs apart.':
+    bits===2?'All three designs give the same set of prime readings. Even a complete prime report leaves three possibilities.':
+    biggest.join(' and ')+' give exactly the same set of prime readings. One more bit can distinguish them.';
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',Number(b.textContent)===goal);
+}
+function draw(){
+ const allowed=Array.from({length:2**n+2},(_,i)=>i).filter(i=>!primeOnly||prime(i));
+ if(!allowed.includes(goal))goal=allowed[allowed.length-1];
+ for(const b of $('sizes').querySelectorAll('button'))b.setAttribute('aria-pressed',Number(b.textContent)===n);
+ $('primes').setAttribute('aria-pressed',primeOnly);$('all').setAttribute('aria-pressed',!primeOnly);
+ $('choices').replaceChildren(...allowed.map(i=>{
+    const b=document.createElement('button'); b.textContent=i;
+    b.onclick=()=>{goal=i;update()};return b;
+ }));
+ update();$('choices').scrollTop=0;
+ const selected=$('choices').querySelector('[aria-pressed=true]');
+ if(selected.getBoundingClientRect().bottom>$('choices').getBoundingClientRect().bottom)
+    $('choices').scrollTop=selected.getBoundingClientRect().bottom-$('choices').getBoundingClientRect().bottom+5;
+}
+for(let j=3;j<=7;j++){
+ const b=document.createElement('button');b.textContent=j;
+ b.onclick=()=>{n=j;goal=[0,0,0,5,13,17,17,97][j];draw()};$('sizes').append(b);
+}
+$('all').onclick=()=>{primeOnly=false;draw()};
+$('primes').onclick=()=>{primeOnly=true;draw()};
+$('reset').onclick=()=>{n=5;goal=17;primeOnly=true;draw()};
+draw();
+</script>
+</html>

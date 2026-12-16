@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[Where did 17 come from?](pilots/disclosure/slices.html)** Four pieces or one? Two different circles give the same list of primes. [Try a missing pair of readings](pilots/disclosure/SLICES.md).
+
 **[Six addresses, one swap](pilots/disclosure/addresses.html)** Both plans need six addresses. Change just one and the next reader can save a bit. [Try two cases that return the same 7](pilots/disclosure/ADDRESSES.md).
 
 **[Still six](pilots/disclosure/six.html)** Move a single column in Pascal’s row 118. Seven choices for the last prime become one. [Check the arithmetic](pilots/disclosure/SIX.md) or [try the two-reading puzzle](pilots/disclosure/HANDLE.md).
