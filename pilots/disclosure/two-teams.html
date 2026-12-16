@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Who was paired with two? · CLEAN PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163b37;--muted:#436260;--blue:#215b99;--green:#00664e;--red:#a73729;--paper:#fffefa;--line:#b6c9be;--cream:#f8f4e8}
+body{background:var(--cream);margin:0;font:16px/1.5 system-ui,sans-serif;color:var(--ink)}
+main{width:min(980px,100%);padding:16px clamp(14px,4vw,40px) 31px;margin:auto}
+header,footer,.bar,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+header,footer{font-size:14px;padding:8px 0 12px;border-bottom:1px solid var(--line)}
+header b{letter-spacing:.03em}
+a{color:var(--green);text-underline-offset:4px}
+h1,h2{font:400 clamp(35px,6vw,55px)/1.07 Georgia,serif;letter-spacing:-.038em;margin:21px 0 10px}
+h2{font-size:24px;margin:0}
+p{margin:6px 0;max-width:76ch;color:var(--muted)}
+.intro{font-size:17px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:21px 0 18px}
+button,select{min-height:42px;min-width:42px;cursor:pointer;font:600 15px system-ui;color:var(--ink);background:#fffefa;padding:8px 12px;border-radius:9px;border:1px solid #92a99c}
+button:hover,select:hover{border-color:var(--blue);box-shadow:0 2px #1c64592a}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c55c1d;outline-offset:3px}
+button:disabled{opacity:.6;cursor:default}
+nav{gap:6px;justify-content:flex-start}
+#cut{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0}
+#cut button{position:relative;border-radius:50%;font:bold 23px Georgia;width:51px;height:51px;color:var(--blue);padding:0;background:#f4f8fa;border:1.5px solid var(--blue)}
+#cut button[aria-pressed=true]{color:var(--red);border-color:var(--red);background:#fff0e8}
+#cut button[aria-pressed=true]:after{content:"";position:absolute;left:-1px;top:50%;width:100%;height:2.7px;background:var(--red);transform:rotate(-41deg)}
+#probe{background:var(--green);border-color:var(--green);color:white}
+#status{padding-top:11px;margin-top:11px;border-top:1px dashed var(--line);font-weight:600;min-height:35px}
+#log{margin:9px 0 0;padding-left:27px;color:var(--muted);max-height:150px;overflow:auto}
+#log:empty{display:none}
+#log b{color:var(--ink)}
+.small{font-size:14px;color:var(--muted)}
+#possible{font-size:16px;font-weight:690}
+#choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
+.card{border-radius:13px;background:var(--paper);border:1.5px solid #85ab99;padding:13px 8px;text-align:center;overflow:hidden}
+.card.out{border-style:dashed;border-color:#a49985;background:#eeeade}
+.card svg{width:100%;max-width:253px;display:block;margin:0 auto}
+.card.out svg{opacity:.49}
+.card strong{font-family:Georgia,serif;font-weight:400;font-size:22px;letter-spacing:-.02em;line-height:1.25}
+.card p{font-size:14px;font-weight:650;color:var(--green);margin:7px 0}
+.card.out p{color:#765241}
+#answer{border-radius:9px;background:#ede7d5;margin:14px 0;padding:12px 15px;max-width:none}
+details{margin-top:15px}summary{font-weight:650;cursor:pointer}
+details p{margin:9px 0}
+footer{border-top:1px solid var(--line);border-bottom:none;margin-top:19px;padding:14px 0}
+@media(max-width:680px){main{padding-top:9px}.panel{padding:12px}#choices{gap:6px}.card{border-radius:9px;padding:8px 4px}.card strong{font-size:17px}.card p{font-size:12px}.bar{gap:6px}button,select{font-size:14px;padding:7px 10px}.intro{font-size:16px}#cut button{width:46px;height:46px}}
+@media(max-width:500px){#choices{grid-template-columns:1fr}.card{display:grid;grid-template-columns:minmax(130px,48%) auto;grid-template-rows:auto auto;align-items:center;padding:2px 8px}.card svg{grid-row:1/3;grid-column:1}.card strong{font-size:20px;align-self:end}.card p{align-self:start;font-size:13px;margin-top:4px}}
+</style>
+<main>
+<header><b>CLEAN PEACHES</b><a href="which-four.html">Which four? ↗</a></header>
+<h1>Who was paired with two?</h1>
+<p class="intro">A report can come from either of two teams. Each team needs both its members. Their badges multiply to 210. You can ask one thing at a time. <b>Does the report still get through?</b></p>
+<div class="panel">
+<div class="bar"><span id="line" class="small">Tap a badge to make a supplier unavailable.</span>
+<label class="small">Hidden arrangement <select id="case" aria-label="Choose an example"><option>Oak</option><option>Ash</option><option>Elm</option></select></label></div>
+<div class="bar">
+<div id="cut" role="group" aria-labelledby="line"></div>
+<nav><button id="probe">Test this loss</button><button id="clear">Clear badges</button><button id="restart">Restart</button></nav>
+</div>
+<div id="status" aria-live="polite"></div>
+<ol id="log"></ol>
+</div>
+<div class="bar"><h2>Possible pairings</h2><div id="possible"></div></div>
+<div id="choices"></div>
+<p id="answer" aria-live="polite"></p>
+<details><summary>Why these particular numbers?</summary>
+<p>A prime badge stands for a distinct name. Multiply the badges on each team. All three arrangements have the same overall product, 210, and their two team products have greatest common divisor 1. Keeping either total loses the pairing.</p>
+<p>A team survives exactly when its product and the product of the missing badges have greatest common divisor 1. For example, if 2 and 3 are missing, the team labeled 35 can still work. Both the 10 team and the 21 team are missing somebody.</p>
+</details>
+<details><summary>How to read a swap</summary>
+<p>Any one absence leaves a complete team. If two absences stop the report, you’ve found one missing member from each team. Keep one of them out. Return the other and try a replacement. If the report is still blocked, the replacement belongs to the same team as the returning member.</p>
+<p>The swap rule assumes disjoint teams and a smallest blocking set. The local reader can also handle overlapping teams, where that inference may fail. The choices here are synthetic. This experiment only changes the evidence available to a reader.</p>
+</details>
+<footer><span>Three fixed examples · All calculations stay local</span><a href="ROUTES.md">Try your own reports ↗</a></footer>
+</main>
+<script>
+"use strict";
+const labels=[2,3,5,7],pairs=[[[0,1],[2,3]],[[0,2],[1,3]],[[0,3],[1,2]]];
+const $=id=>document.getElementById(id);
+const nums=mask=>labels.filter((x,i)=>mask & (1<<i));
+const routes=plan=>plan.map(([i,j])=>labels[i]*labels[j]);
+const survives=(plan,mask)=>plan.some(([i,j])=>!(mask&(1<<i))&&!(mask&(1<<j)));
+let gone=0,trials=[],message="";
+function diagram(plan){
+ const x=i=>28+56*i;
+ const paths=plan.map(([u,v],j)=>{
+  const mid=(x(u)+x(v))/2, c=j?"#00664e":"#215b99",cy=j?106:-2;
+  const path="M"+x(u)+" 52 Q"+mid+" "+cy+" "+x(v)+" 52";
+  return '<path d="'+path+'" fill="none" stroke="#fffefa" stroke-width="8"/><path d="'+path+'" fill="none" stroke="'+c+'" stroke-linecap="round" stroke-width="3.4"/>';
+ }).join('');
+ const dots=labels.map((p,i)=>'<circle cx="'+x(i)+'" cy="52" r="19" stroke="#789b91" stroke-width="1.7" fill="#fffefa"/><text x="'+x(i)+'" y="59" text-anchor="middle" font-family="Georgia" font-size="24" fill="#153938">'+p+'</text>').join('');
+ return '<svg viewBox="0 0 224 104" role="img" aria-label="'+plan.map(([i,j])=>labels[i]+' with '+labels[j]).join(', ')+'">'+paths+dots+'</svg>';
+}
+function pairFits(plan){return trials.every(([mask,ans])=>survives(plan,mask)===ans)}
+function render(){
+ [...$('cut').children].forEach((b,i)=>b.setAttribute("aria-pressed",!!(gone&(1<<i))));
+ $('status').textContent=message||'No answer recorded. Try removing a single supplier first.';
+ $('clear').disabled=gone===0;
+ $('log').innerHTML=trials.map(([mask,r])=>'<li>Missing '+(nums(mask).join(', ')||'nobody')+' · <b>'+(r?'Gets through':'Blocked')+'</b></li>').join('');
+ const valid=pairs.filter(pairFits);
+ $('possible').textContent=valid.length+' of 3 still fit';
+ $('choices').innerHTML=pairs.map(plan=>{
+  const ok=pairFits(plan);
+  return '<div class="card'+(ok?'':' out')+'">'+diagram(plan)+'<strong>'+routes(plan).join(' × ')+' = 210</strong><p>'+(ok?'Possible':'Ruled out')+'</p></div>';
+ }).join('');
+ $('answer').textContent=valid.length===1?'Badge 2 belongs with '+labels[valid[0][0][1]]+'. Both teams are now determined within these three possibilities.':
+   valid.length===2?'Two possibilities remain. Find one loss where the remaining pairings predict different answers.':
+   'The same product fits all three. How many badges must go missing at once before the answer can change?';
+}
+labels.forEach((p,i)=>{
+ const b=document.createElement('button');b.textContent=p;b.setAttribute("aria-label","Withdraw "+p);
+ b.onclick=()=>{gone^=1<<i;render()};$('cut').append(b);
+});
+function test(){
+ const ok=survives(pairs[[1,0,2][$("case").selectedIndex]],gone);
+ const duplicate=trials.some(t=>t[0]===gone);
+ if(!duplicate)trials.push([gone,ok]);
+ const missing=nums(gone);
+ message=(missing.length?'Missing '+missing.join(', '):'Nobody missing')+' · '+(ok?'Gets through':'Blocked')+(duplicate?' · Already tested':'');
+ render();$('log').scrollTop=$('log').scrollHeight;
+}
+function reset(){gone=0;message="";trials=[];render()}
+$('case').onchange=$('restart').onclick=reset;
+$('probe').onclick=test;
+$('clear').onclick=()=>{gone=0;render()};
+reset();
+</script>
+</html>

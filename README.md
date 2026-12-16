@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[Who was paired with two?](pilots/disclosure/two-teams.html)** All three pairings give 210. Try taking names away to see which team survives. [Check a list with overlapping teams](pilots/disclosure/ROUTES.md).
+
 **[Which four?](pilots/disclosure/which-four.html)** Either way, four cards are enough. You have to choose before you know which two may be copies. [Try your own numbers](pilots/disclosure/WHICH-FOUR.md) or [start with a known source](pilots/disclosure/originals.html).
 
 **[How far past the bell?](pilots/disclosure/REMAINDERS.md)** A third reading changes the answer at four minutes and leaves it alone at two. [Open the offline clock](pilots/disclosure/remainders.html) or save a local record you can question later.
