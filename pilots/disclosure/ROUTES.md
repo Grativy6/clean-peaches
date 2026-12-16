@@ -2,6 +2,8 @@
 
 [Try the three pairings](two-teams.html) · [Local calculation](../../routes.py) · [Proofs](https://github.com/Grativy6/lean-peaches/blob/2bc7a66d249dfbdeabe39c711659416940890a34/examples/remainders/routes/PAIRING.md) · [Pascal’s row 210](https://github.com/Grativy6/lean-peaches/blob/2bc7a66d249dfbdeabe39c711659416940890a34/examples/remainders/routes/PASCAL.md)
 
+[Three examples or six columns?](THREE.md) Try changing one column at a time in Pascal’s row 820. The number of questions and the number of original positions you have to keep can favor different choices.
+
 Four primes name four suppliers. Two suppliers working together form a team. Either intact team can support the same report. Each supplier belongs to one team in this example.
 
 Every pairing gives the same total product, 210. Any single absence leaves the report available. Now remove 2 and 3 together. The report gets through only if 2 and 3 belonged to the same team. In that case the other team, 5 and 7, is still intact.
