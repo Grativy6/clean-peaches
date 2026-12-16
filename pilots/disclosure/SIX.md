@@ -1,6 +1,6 @@
 # Still six
 
-[Open the offline experiment](six.html) · [General proof](https://github.com/Grativy6/lean-peaches/blob/3197ecf0b3ae2b40698f8cdb655dddd445241b3e/examples/prime-space/FlatPrice.lean) · [All seven lists](https://github.com/Grativy6/lean-peaches/blob/3197ecf0b3ae2b40698f8cdb655dddd445241b3e/examples/prime-space/Seven.lean) · [Three examples on row 820](THREE.md)
+[Two pictures, one handle](HANDLE.md) · [Open the offline experiment](six.html) · [General proof](https://github.com/Grativy6/lean-peaches/blob/3197ecf0b3ae2b40698f8cdb655dddd445241b3e/examples/prime-space/FlatPrice.lean) · [All seven lists](https://github.com/Grativy6/lean-peaches/blob/3197ecf0b3ae2b40698f8cdb655dddd445241b3e/examples/prime-space/Seven.lean) · [Three examples on row 820](THREE.md)
 
 **The list can cost the same and leave you six fewer choices.** In row 118 of Pascal’s triangle, each inside column $i$ contains $\binom{118}{i}$. A panel is a selection of columns. Prepare a list of prime numbers before seeing the panel. If any listed prime divides every entry, the greatest common divisor is different from one. If none does, we want to be sure the gcd is one.
 

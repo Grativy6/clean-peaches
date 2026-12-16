@@ -1,0 +1,117 @@
+{
+  "questions": [
+    "where",
+    "earlier",
+    "later",
+    "both",
+    "prime"
+  ],
+  "subjects": {
+    "where": "Which column first contains the prime?",
+    "earlier": "What is the gcd at the preceding column?",
+    "later": "What is the gcd at the first column?",
+    "both": "What is the ordered pair of readings?",
+    "prime": "Which prime was selected?"
+  },
+  "states": [
+    {
+      "id": "A",
+      "reading": "77 / gap 1",
+      "answers": {
+        "where": "2",
+        "earlier": "1",
+        "later": "7",
+        "both": "1,7",
+        "prime": "7"
+      }
+    },
+    {
+      "id": "B",
+      "reading": "77 / gap 1",
+      "answers": {
+        "where": "2",
+        "earlier": "1",
+        "later": "11",
+        "both": "1,11",
+        "prime": "11"
+      }
+    },
+    {
+      "id": "C",
+      "reading": "35 / gap 3",
+      "answers": {
+        "where": "4",
+        "earlier": "7",
+        "later": "35",
+        "both": "7,35",
+        "prime": "5"
+      }
+    },
+    {
+      "id": "D",
+      "reading": "35 / gap 3",
+      "answers": {
+        "where": "4",
+        "earlier": "5",
+        "later": "35",
+        "both": "5,35",
+        "prime": "7"
+      }
+    },
+    {
+      "id": "E",
+      "reading": "77 / gap 5",
+      "answers": {
+        "where": "6",
+        "earlier": "11",
+        "later": "77",
+        "both": "11,77",
+        "prime": "7"
+      }
+    },
+    {
+      "id": "F",
+      "reading": "77 / gap 5",
+      "answers": {
+        "where": "6",
+        "earlier": "7",
+        "later": "77",
+        "both": "7,77",
+        "prime": "11"
+      }
+    },
+    {
+      "id": "G",
+      "reading": "2431 / gap 9",
+      "answers": {
+        "where": "10",
+        "earlier": "221",
+        "later": "2431",
+        "both": "221,2431",
+        "prime": "11"
+      }
+    },
+    {
+      "id": "H",
+      "reading": "2431 / gap 9",
+      "answers": {
+        "where": "10",
+        "earlier": "187",
+        "later": "2431",
+        "both": "187,2431",
+        "prime": "13"
+      }
+    },
+    {
+      "id": "I",
+      "reading": "2431 / gap 9",
+      "answers": {
+        "where": "10",
+        "earlier": "143",
+        "later": "2431",
+        "both": "143,2431",
+        "prime": "17"
+      }
+    }
+  ]
+}
