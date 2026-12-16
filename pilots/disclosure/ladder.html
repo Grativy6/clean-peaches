@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>One question in 108 · CLEAN PEACHES</title>
+<style>
+:root{--ink:#173c38;--quiet:#4a645e;--paper:#fffef9;--bg:#f3f1e9;--line:#c4d1c9;--green:#006450;--blue:#285583;--warm:#ffe2c9;--rust:#963c1e;--dark:#103e39}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1030px;margin:auto;padding:17px clamp(14px,4vw,41px) 29px}
+header,footer,nav,.row,.legend,.score,.custom{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,footer,.row,.score{justify-content:space-between}
+header,footer{font-size:13px;padding:7px 0 14px;border-bottom:1px solid var(--line)}
+footer{padding-top:15px;border-top:1px solid var(--line);border-bottom:0;margin-top:19px;color:var(--quiet)}
+a{color:var(--green);text-underline-offset:3px}
+h1,h2{font:normal 33px/1.06 Georgia,serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h1{font-size:clamp(39px,6vw,62px);margin:22px 0 10px}
+p{color:var(--quiet);margin:7px 0;max-width:85ch}
+p b{color:var(--ink)}
+header b,.cap{font-weight:740;text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+button,select{cursor:pointer;font:650 14px/1.15 system-ui;color:var(--ink);background:var(--paper);min-height:40px;border-radius:8px;border:1px solid #94a99e;padding:8px 12px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+button:hover,select:hover{border-color:var(--green);box-shadow:0 2px #103e3924}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #cf641c;outline-offset:3px}
+label{font-size:14px;font-weight:600}
+select{margin-left:4px;min-width:60px}
+.controls{border-block:1px solid var(--line);margin:17px 0 15px;padding:13px 0;gap:14px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px 21px}
+.panel .row{font-weight:650}
+#cover{font-size:14px}
+#diagram svg{display:block;width:100%;height:auto}
+#diagram{margin:5px 0 9px}
+.legend{font-size:13px;color:var(--quiet);gap:7px 18px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:-1px}
+.legend i.empty{background:var(--paper);border:1.5px solid var(--quiet)}
+.legend i.red{background:none;border-radius:0;border-top:3px dashed var(--rust);width:24px;height:6px;vertical-align:0}
+#explain{font-size:14px;margin:9px 0 0}
+.score{margin:14px 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;background:var(--dark);color:white;border-radius:15px;padding:20px 23px}
+.score p{margin:8px 0 0;max-width:63ch;color:#edf5ee;font-size:15px}
+.score .cap{color:#ffcd96;margin-bottom:6px}
+.score.fails{color:var(--ink);background:var(--warm)}
+.score.fails .cap{color:var(--rust)}
+.score.fails p{color:#5a3b2a}
+.score.cost{background:#243f64}
+.stats{display:flex;gap:25px;text-align:center;border-left:1px solid #94aaa77a;padding:8px 0 8px 23px}
+.stats b{font:500 42px/1 Georgia,serif;display:block}
+.stats small{display:block;font-size:13px;margin-top:6px}
+#evidence{font-size:14px;margin:10px 1px 12px}
+details{padding:11px 0;border-top:1px solid var(--line);font-size:15px}
+summary{font-weight:670;color:var(--green);cursor:pointer}
+#questions{display:flex;gap:5px;flex-wrap:wrap;margin-top:10px}
+#questions span{background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:4px 7px}
+#questions .now{border-color:var(--rust);background:var(--warm)}
+@media(max-width:760px){.score{grid-template-columns:1fr;gap:14px}.stats{border:0;border-top:1px solid #94aaa77a;padding:13px 0 0;justify-content:space-around}.stats b{font-size:32px}.panel{padding:13px}.score{padding:16px}.score h2{font-size:27px}button,select{padding:8px 10px;font-size:13px}.controls{gap:11px}nav{gap:6px}#diagram{margin:11px 0}.legend{font-size:12px;gap:5px 10px}.panel .row{gap:4px}}
+@media(max-width:400px){.panel{padding:11px 8px}nav button{padding:8px 9px}#explain{font-size:13px}.legend{gap:5px 9px}}
+</style>
+<main>
+<header><b>CLEAN PEACHES</b><a href="mixed.html">The twelfth question</a></header>
+<h1>One question in 108</h1>
+<p>Three lists cover 0 through 65 with different pairs missing. After <b>17 consecutive entries</b> disappear, ask which numbers remain. You have 108 questions to identify the list. Up to <b>13 answers can be wrong.</b></p>
+<div class="row controls">
+<nav aria-label="Sample changes"><button id="original">Original</button><button id="break">18 → 2</button><button id="pay">18 → 64</button></nav>
+<div class="custom"><label>Move from <select id="from"></select></label><label>to <select id="to"></select></label></div>
+</div>
+<div class="panel">
+<div class="row"><span class="cap">Neighboring pairs</span><span id="cover"></span></div>
+<div id="diagram"></div>
+<div class="legend"><span><i></i>Asked</span><span><i class="empty"></i>Skipped</span><span><i class="red"></i>Short of 27</span></div>
+<p id="explain"></p>
+</div>
+<section class="score" id="score" aria-live="polite">
+<div><div class="cap" id="label"></div><h2 id="result"></h2><p id="story"></p></div>
+<div class="stats"><div><b id="distance"></b><small>Closest pair</small></div><div><b id="ends"></b><small>End questions</small></div><div><b id="mistakes"></b><small>Errors covered</small></div></div>
+</section>
+<p id="evidence"></p>
+<details><summary>See the two closest histories</summary><p id="cuts"></p><p id="slip"></p></details>
+<details><summary>Where do the 108 questions go?</summary>
+<p>Every list starts with 0 through 65 except two gaps. A lacks 1 and 64, B lacks 16 and 49, C lacks 32 and 33. Each question asks whether a number is still present. The list stays fixed. A repeat gets a fresh reply.</p>
+<div id="questions"></div><p>Each label gives the address × number of questions. The end count is the total at 1 and 64. All 108 positions count toward the distance, including repeats.</p>
+</details>
+<details><summary>Why does the first saving look like this?</summary>
+<p>The original schedule uses 26 end questions, one below the required distance of 27. Each link in the diagram needs at least one more vote from its two endpoints. Fourteen questions have to cover fourteen disjoint pairs. Which positions are left empty at the two corners then forces the alternating pattern.</p>
+<p>The left intervals are 2–15 and 18–31. The right intervals are 34–47 and 50–63. The links are one part of the test. The verdict comes from comparing all 6,912 pairs. The <a href="https://github.com/Grativy6/lean-peaches/blob/b40bc081a403367c92692d8f92592a0fb5ed64cb/examples/ladder/CHECKS.md">complete count rule</a> gives the same answer.</p>
+</details>
+<footer><span>Computed locally · All 144 source histories</span><a href="https://github.com/Grativy6/lean-peaches/blob/b40bc081a403367c92692d8f92592a0fb5ed64cb/examples/ladder/README.md">Proof, limits and correction</a></footer>
+<noscript>The local experiment uses JavaScript. The proof link gives a worked example.</noscript>
+</main>
+<script>
+"use strict";
+const el=s=>document.getElementById(s), range=n=>Array.from({length:n},(_,i)=>i);
+const all=range(66),gap=[[1,64],[16,49],[32,33]],names="ABC";
+const base=all.map(x=>[1,64].includes(x)?13:[16,49].includes(x)?27:
+  [32,33].includes(x)?7:Number((18<=x&&x<=30&&x%2===0)||(35<=x&&x<=47&&x%2===1)));
+const locations=all.filter(x=>base[x]);
+const files=gap.map((g,i)=>{
+  const items=all.filter(x=>!g.includes(x));
+  return range(48).map(start=>{
+    const cut=items.slice(start,start+17),absent=new Set([...cut,...g]);
+    return {label:names[i],start,cut,absent};
+  });
+});
+const pairs=[];
+for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+  for(const a of files[i])for(const b of files[j]){
+    const diff=all.filter(x=>a.absent.has(x)!==b.absent.has(x));
+    const count=diff.reduce((z,x)=>z+base[x],0);
+    pairs.push({a,b,diff,count,example:i===0&&j===2&&a.start===18&&b.start===17});
+  }
+}
+function closest(old,to){
+  let d=Infinity,pair;
+  for(const p of pairs){
+    const here=p.count-Number(p.diff.includes(old))+Number(p.diff.includes(to));
+    if(here<d||(here===d&&p.example)){d=here;pair=p}
+  }
+  return {d,pair};
+}
+const edges=range(14).flatMap(i=>[[17+i,18+i],[34+i,35+i],[17+i,35+i]]);
+function countIssue(c){
+  const L=all.reduce((s,x)=>s+((x>=2&&x<16)||(x>=18&&x<32)?c[x]:0),0);
+  const R=all.reduce((s,x)=>s+((x>=34&&x<48)||(x>=50&&x<64)?c[x]:0),0);
+  const groups=[[c[16]+c[48],"16 and 48"],[c[49]+c[17],"49 and 17"],
+    [c[1]+c[32]+R,"1, 32 and the right intervals"],[c[64]+c[33]+L,"64, 33 and the left intervals"]];
+  for(const [total,name] of groups)if(total<27)return "The group containing "+name+" has only "+total+" questions. It needs 27.";
+  if(L>c[32])return "Question 32 gets "+c[32]+" copies. The left intervals require "+L+".";
+  if(R>c[33])return "Question 33 gets "+c[33]+" copies. The right intervals require "+R+".";
+  for(const [a,b] of [[16,31],[16,50],[49,34],[49,15]])if(c[a]+c[b]<27)
+    return "Questions "+a+" and "+b+" get only "+(c[a]+c[b])+" votes together. They need at least 27.";
+  return "";
+}
+function draw(c,sum){
+  const width=Math.floor(el("diagram").clientWidth),step=width/15;
+  const r=Math.min(18,step*.409),font=Math.min(14,step*.435),h=Math.min(88,Math.max(54,step*1.48));
+  const px=x=>(x%17+.5)*step, py=x=>x<34?r+6:h+r+6;
+  const short=([x,y])=>sum+c[x]+c[y]<27;
+  const missing=edges.filter(short);
+  const total=h+2*r+12;
+  let svg='<svg role="img" aria-label="Of 42 edges, '+missing.length+' are short. The two rows run from 17 to 31 and 34 to 48." viewBox="0 0 '+width+' '+total+'">';
+  for(const [x,y] of edges.slice().sort((a,b)=>Number(short(a))-Number(short(b)))){
+    const bad=short([x,y]);
+    svg+='<line x1="'+px(x)+'" x2="'+px(y)+'" y1="'+py(x)+'" y2="'+py(y)+'" stroke="'+(bad?'#b54014':'#98b5a9')+'" stroke-width="'+(bad?3:1.7)+'" '+(bad?'stroke-dasharray="4 2"':'')+' />';
+  }
+  for(const x of [...range(15).map(i=>i+17),...range(15).map(i=>i+34)]){
+    const danger=missing.some(edge=>edge.includes(x));
+    const border=danger?'#b54014':c[x]?'#006450':'#8ea99f';
+    svg+='<g><title>'+x+' · '+c[x]+' questions</title><circle cx="'+px(x)+'" cy="'+py(x)+'" r="'+r+'" fill="'+(c[x]?'#006450':danger?'#ffe2c9':'#fffef9')+'" stroke="'+border+'" stroke-width="'+(danger?2.3:1.4)+'"/>'+
+      '<text x="'+px(x)+'" y="'+py(x)+'" dy=".35em" font-size="'+font+'" font-weight="650" fill="'+(c[x]?'#fff':danger?'#913515':'#3f5c53')+'" text-anchor="middle">'+x+'</text></g>';
+  }
+  el("diagram").innerHTML=svg+'</svg>';
+  el("cover").textContent=(42-missing.length)+" of 42 pairs covered";
+  const issue=countIssue(c);
+  el("diagram").dataset.passes=String(!issue&&!missing.length);
+  el("explain").textContent=issue&&!missing.length?"Every link passes. "+issue:"Each link counts both its numbers plus the questions at 1 and 64. "+
+    (missing.length?"The pair "+missing[0].join(" and ")+" gets only "+(sum+c[missing[0][0]]+c[missing[0][1]])+" votes.":
+       sum>=27?"The two ends now supply all 27 votes on every link.":"The ends supply "+sum+" votes. Each link gets at least "+(27-sum)+" more.");
+}
+function blocks(values){
+  const out=[];
+  for(let k=0;k<values.length;k++){
+    const start=values[k];while(k+1<values.length&&values[k+1]===values[k]+1)k++;
+    out.push(values[k]===start?start:start+"–"+values[k]);
+  }return out.join(", ");
+}
+function render(){
+  const old=Number(el("from").value),to=Number(el("to").value);
+  const c=base.slice();c[old]--;c[to]++;
+  const sum=c[1]+c[64],{d,pair}=closest(old,to),a=pair.a,b=pair.b;
+  for(const [id,on] of [["original",old===to],["break",old===18&&to===2],["pay",old===18&&to===64]])el(id).setAttribute("aria-pressed",on);
+  draw(c,sum);
+  el("score").className="score"+(d<27?" fails":sum===27?" cost":"");
+  el("label").textContent=d<27?"A tie is possible":sum===27?"Reliable · one more at the ends":"Reliable · fewest end questions";
+  el("result").textContent=d<27?"Two histories can agree.":sum===27?"The guarantee survives.":"The pattern is forced.";
+  el("distance").textContent=d;el("ends").textContent=sum;el("mistakes").textContent=Math.floor((d-1)/2);
+  el("story").textContent=d<27?"The closest true replies differ in "+d+" positions. Change 13 replies in each history and both can send the same slip.":
+      sum===27?"Moving "+old+" to "+to+" preserves 27 differences. The price is one extra question at the ends.":"At 26 end questions this is the only reliable schedule up to order. Moving one question tests what it protects.";
+  el("evidence").textContent="All 6,912 pairs checked. "+(d<27?"The move to "+to+" leaves "+a.label+" and "+b.label+" too close.":"The closest truthful replies differ in 27 positions. Thirteen mistakes on each side can hide at most 26.");
+  el("cuts").textContent=a.label+" loses "+blocks(a.cut)+". "+b.label+" loses "+blocks(b.cut)+". The files differ at "+blocks(pair.diff)+".";
+  el("slip").textContent="Questions at these positions give "+pair.diff.map(x=>c[x]).join(" + ")+" = "+d+" differences. "+(d<27?"Split those differences evenly between the two slips. Each needs exactly 13 changes.":"At least one difference has to survive.");
+  el("questions").innerHTML=all.filter(x=>c[x]||x===old).map(x=>'<span class="'+(c[x]!==base[x]?'now':'')+'">'+x+' × '+c[x]+'</span>').join("");
+}
+function show(old,to){el("from").value=String(old);el("to").value=String(to);render()}
+el("from").innerHTML=locations.map(x=>'<option>'+x+'</option>').join("");
+el("to").innerHTML=all.map(x=>'<option>'+x+'</option>').join("");
+el("from").onchange=render;el("to").onchange=render;
+el("original").onclick=()=>show(18,18);el("break").onclick=()=>show(18,2);el("pay").onclick=()=>show(18,64);
+window.addEventListener("resize",render);
+show(18,18);
+</script>
+</html>

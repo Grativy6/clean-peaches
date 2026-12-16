@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[One question in 108](pilots/disclosure/ladder.html)** Move 18 to 2, then to 64. One move breaks the guarantee. The other spends a saving. [Check the two slips](pilots/disclosure/LADDER.md).
+
 **[Can 2 catch a wrong answer?](pilots/disclosure/mixed.html)** Two slips agree after a mistake. Change the last question and watch the tie break. [Check all possible slips](pilots/disclosure/MIXED.md).
 
 **[When can 33 replace 64?](pilots/disclosure/cut.html)** Compare 16, 17 and 18 missing entries. [See what the length discloses](pilots/disclosure/CUT.md).
