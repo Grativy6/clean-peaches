@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Six addresses, one swap · CLEAN PEACHES</title>
+<style>
+:root{--ink:#193b38;--tea:#42615c;--line:#b9c7bf;--paper:#fffef8;--clay:#963914;--green:#00634d}
+*{box-sizing:border-box}
+body{background:#f5f3e9;color:var(--ink);font:16px/1.45 system-ui,sans-serif;margin:0}
+main{max-width:996px;padding:22px clamp(13px,4vw,42px) 42px;margin:auto}
+header,footer,.line,.actions,.address,.read,.ticket{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header,footer{color:var(--tea);font-size:13px;border-bottom:1px solid var(--line);padding-bottom:12px}
+header b,.eyebrow{letter-spacing:.1em;font-size:12px;font-weight:750}
+h1,h2{font:normal clamp(36px,6vw,57px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:20px 0 10px}
+h2{font-size:28px;margin:0}
+p{color:var(--tea);max-width:78ch;margin:6px 0}strong{color:var(--ink)}
+button{font:600 15px/1.2 system-ui;color:var(--ink);background:var(--paper);padding:9px 12px;border-radius:8px;border:1px solid #90a59a;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{color:white;background:var(--ink)}
+:focus-visible{outline:3px solid #b44d20;outline-offset:3px}
+.actions{justify-content:flex-start;margin:15px 0}
+section,article{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2vw,19px)}
+label{font-weight:700}
+input{display:block;width:100%;accent-color:var(--green);height:29px;margin:3px 0}
+small{font-size:14px;color:var(--tea)}
+.num,button,output{font-variant-numeric:tabular-nums}
+output{font-weight:750;color:var(--green)}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}
+article{--accent:var(--clay);--wash:#f7e5d6;border-top:4px solid var(--accent)}
+article:last-child{--accent:var(--green);--wash:#dfefe7}
+article h2,.eyebrow,.price{color:var(--accent)}
+.price{font-size:14px;font-weight:700}
+.address{margin:13px 0 18px;gap:6px;flex-wrap:nowrap}
+.address div{flex:1;text-align:center;border:1px solid var(--line);border-radius:7px;padding:6px 0;background:var(--paper)}
+.address .active{color:#fff;background:var(--accent);border-color:var(--accent)}
+.address .active small{color:#fff}
+.address b,.address small{display:block}
+.address small{font-size:12px}
+.address div:nth-child(2){box-shadow:0 4px 0 var(--wash)}
+.ticket{background:var(--wash);border-radius:8px;padding:10px 13px}
+.ticket span{display:flex;flex-direction:column;gap:2px}.ticket b{font:normal 28px Georgia,serif;color:var(--accent)}
+.read{margin:10px 0;font-size:14px;color:var(--tea)}
+.rule{font-size:14px;color:var(--tea);line-height:1.48;margin-top:10px}
+.tags{display:flex;gap:6px;margin:10px 0;flex-wrap:wrap}
+.tags span{display:block;padding:5px 8px;font-size:14px;border-radius:7px;color:var(--accent);background:var(--wash)}
+.tags span.focus{outline:2px solid currentColor}
+details{border-top:1px solid var(--line);margin-top:16px;padding:14px 0}
+summary{cursor:pointer;color:var(--green);font-weight:650}
+footer{border-top:1px solid var(--line);border-bottom:none;margin-top:10px;padding:14px 0}
+a{color:var(--green);text-underline-offset:3px}
+@media(max-width:720px){.choices{grid-template-columns:1fr}button{font-size:14px;padding:8px}h2{font-size:25px}.read{margin-top:5px}.actions{gap:5px}.address{gap:4px}}
+</style>
+<main>
+<header><b>CLEAN PEACHES</b><span>Pascal’s triangle　/　Starts 1–23</span></header>
+<h1>Six addresses, one swap.</h1>
+<p>Two plans choose from six columns each. Replace column <strong>3</strong> with <strong>2</strong> and the reader needs one fewer bit with the answer. Try start 2 first. Then compare the two cases with test number 77.</p>
+<div class="actions">
+<button id="reset">Start 2</button><button id="seven">77 · Target 7</button><button id="eleven">77 · Target 11</button>
+</div>
+<section>
+<div class="line"><label for="start">First possible column</label><output id="number" for="start"></output></div>
+<input id="start" type="range" min="1" max="23" value="2">
+<div class="line"><small>1</small><small>23</small></div>
+<p id="case" class="num"></p>
+<small id="how"></small>
+</section>
+<div class="choices" id="plans"></div>
+<p id="explain" aria-live="polite"></p>
+<details>
+<summary>What does the reader know?</summary>
+<p>The selector knows the first possible column. The desk looks up that column in the given row of Pascal’s triangle and sends back its greatest common divisor with the test number. The reader knows the plan and sees only that reading and the letter on the ticket. Row, start, test number and target are shown here to let you check the answer.</p>
+<p>Each column box shows an address above its tag. If the reading is 1, use the printed tag key. For another reading, find its largest prime factor. In a group with just one address, a factor no larger than that address means the same exceptional prime as a reading of 1. Otherwise the factor itself is the target. In a group with multiple addresses every nonunit reading gives its own largest prime factor.</p>
+<p>The examples require a target prime larger than the start, dividing the test number, with a reading of 1 immediately before the start. The cap of 23 concerns the start. The selector can send a later address such as 28 whenever that is an inside column in all the relevant rows.</p>
+</details>
+<footer><a href="ADDRESSES.md">The calculation and proof</a><span>Exact integers · Runs offline</span></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const prime = x => {for(let d=2;d*d<=x;d++)if(x%d===0)return false;return x>=2;};
+function after(s){while(!prime(++s)){}return s;}
+function choose(n,i){let v=1n;for(let j=1;j<=i;j++)v=v*BigInt(n+1-j)/BigInt(j);return v;}
+function gcd(a,b){while(b)[a,b]=[b,a%b];return a;}
+function largest(r){let d=0;for(let i=2;i<=r;++i)if(r%i===0&&prime(i))d=i;return d;}
+const schemes=[
+  {title:'Greedy',addresses:[1,3,6,12,18,28],letters:'AABCDE',names:[3,5,11,17,23],bits:3},
+  {title:'Swap',addresses:[1,2,6,12,18,28],letters:'AAABCD',names:[5,11,17,23],bits:2}
+];
+function panel(plan,s,n,g){
+  const k=plan.addresses.findIndex(i=>s<=i), i=plan.addresses[k], tag=plan.letters[k];
+  const value=Number(gcd(BigInt(g),choose(n,i))), factor=largest(value);
+  const exception=plan.names[tag.charCodeAt(0)-65];
+  const fallback=value===1 || (tag!=='A' && factor<=i);
+  const found=fallback?exception:factor;
+  const rule=value===1?'A reading of 1 uses the tag key.':fallback?
+    'The largest prime factor is '+factor+'. It is at most '+i+', so this tag gives '+exception+'.':
+    'The largest prime factor gives the answer directly.';
+  const item=document.createElement('article');
+  item.innerHTML='<div class="line"><h2>'+plan.title+'</h2><span class="price">'+plan.names.length+' tags · '+plan.bits+' bits</span></div>'+
+    '<div class="address">'+plan.addresses.map((v,j)=>'<div class="'+(j===k?'active':'')+'"><b>'+v+'</b><small>'+plan.letters[j]+'</small></div>').join('')+'</div>'+
+    '<div class="ticket"><span><small>Reading</small><b>'+value+'</b></span><span><small>Tag</small><b>'+tag+'</b></span><span aria-hidden="true">→</span><span><small>Prime</small><b>'+found+'</b></span></div>'+
+    '<p class="rule">'+rule+'</p><div class="read"><b>Tag key for a missed prime</b></div><div class="tags">'+
+    plan.names.map((p,j)=>'<span class="'+(p===exception&&fallback?'focus':'')+'">'+String.fromCharCode(65+j)+' → '+p+'</span>').join('')+'</div>';
+  return item;
+}
+function show(s,mode='normal'){
+  const p=mode==='normal'?after(s):mode==='seven'?7:11;
+  const g=mode==='normal'?p:77,n=p+s-1;
+  el('start').value=s;
+  el('number').textContent=s;
+  el('case').textContent='Row '+n+'　·　Test number '+g+'　·　Target '+p;
+  el('how').textContent=mode==='normal'?'The slider takes the next prime above the start as the test number.':'Both cases return 7. Compare the letters on the tickets.';
+  el('plans').replaceChildren(...schemes.map(plan=>panel(plan,s,n,g)));
+  el('explain').textContent=mode!=='normal'?'Both 77 cases return 7. At address 1 it means 7. At address 12 it identifies 11. The tag lets the reader tell them apart.':s===2?'The greedy plan reads column 3 and gets 1. The swap reads column 2 and gets 3. Now a reading of 1 no longer has to stand for prime 3.':'Keep the same rule as you move the slider. Each tag must give one unambiguous answer for a reading of 1 across every allowed start.';
+  for (const id of ['reset','seven','eleven'])el(id).setAttribute('aria-pressed',id===mode||(id==='reset'&&s===2&&mode==='normal'));
+}
+el('start').addEventListener('input',e=>show(Number(e.target.value)));
+el('reset').onclick=()=>show(2);
+el('seven').onclick=()=>show(1,'seven');
+el('eleven').onclick=()=>show(8,'eleven');
+show(2);
+</script>
+</html>

@@ -1,6 +1,6 @@
 # Two pictures, one handle
 
-[The nine cases](handle.json) · [Check the numbers](test_handle.py) · [Why it works](https://github.com/Grativy6/lean-peaches/blob/3fff48fa288e20e7a0f947e81b5bbe065c6c4ed0/examples/prime-handle/README.md) · [Optional APCI comparison](https://github.com/Grativy6/lean-peaches/blob/3fff48fa288e20e7a0f947e81b5bbe065c6c4ed0/examples/prime-handle/BridgeAPC.lean)
+[What if any useful column will do?](ADDRESSES.md) · [The nine cases](handle.json) · [Check the numbers](test_handle.py) · [Why it works](https://github.com/Grativy6/lean-peaches/blob/3fff48fa288e20e7a0f947e81b5bbe065c6c4ed0/examples/prime-handle/README.md) · [Optional APCI comparison](https://github.com/Grativy6/lean-peaches/blob/3fff48fa288e20e7a0f947e81b5bbe065c6c4ed0/examples/prime-handle/BridgeAPC.lean)
 
 A colleague has a row of Pascal’s triangle. You have just a test number and a gap. What could you tell them to measure, and what could you recover from their reply?
 
