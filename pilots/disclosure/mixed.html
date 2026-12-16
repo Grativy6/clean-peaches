@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The twelfth question · CLEAN PEACHES</title>
+<style>
+:root{--ink:#143d37;--muted:#49675e;--dark:#103f39;--green:#006450;--line:#c7d2c7;--paper:#fffef8;--pale:#dcebe1;--warm:#f8dfc7;--rust:#903816}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f1e8;color:var(--ink);font:16px/1.43 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1060px;margin:auto;padding:17px clamp(13px,4vw,40px) 30px}
+header,footer,.toolbar,.tabs,.legend,.bar,.slot{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+header,footer,.bar,.toolbar{justify-content:space-between}
+header,footer{font-size:13px;padding:6px 0 13px;border-bottom:1px solid var(--line)}
+footer{margin-top:21px;border-top:1px solid var(--line);border-bottom:0;padding-top:15px;color:var(--muted)}
+a{color:var(--green);text-underline-offset:3px}
+header b,.cap{letter-spacing:.115em;font-size:12px;text-transform:uppercase;font-weight:750}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.08;letter-spacing:-.044em;margin:0;text-wrap:balance}
+h1{font-size:clamp(37px,5.5vw,56px);margin:19px 0 11px}
+h2{font-size:clamp(25px,3.3vw,35px)}
+p{margin:6px 0;max-width:84ch;color:var(--muted)}
+strong{color:var(--ink)}
+button{font:650 14px system-ui;color:var(--ink);background:var(--paper);border:1px solid #97afa2;border-radius:8px;padding:8px 12px;min-height:39px;cursor:pointer}
+button:hover{box-shadow:0 2px #19392925;border-color:var(--green)}
+button:focus-visible,summary:focus-visible{outline:3px solid #c06016;outline-offset:3px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.toolbar{padding:12px 0;border-block:1px solid var(--line);margin:17px 0 14px}
+.slot{font-size:14px;font-weight:650}
+.slot input{font:700 17px system-ui;color:var(--ink);width:75px;border:1px solid #8ca599;padding:7px 6px;border-radius:8px;background:white;text-align:center}
+input:focus-visible{outline:3px solid #c06016;outline-offset:3px}
+#bench{display:grid;grid-template-columns:minmax(0,1fr) 252px;gap:13px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:17px;min-width:0}
+.line{display:grid;grid-template-columns:4.1em repeat(var(--n),minmax(0,1fr));gap:4px;align-items:center;margin:5px 0}
+.line b{font-size:13px;color:var(--muted);font-weight:650}
+.line i,#keys button{font-style:normal;font-weight:700;text-align:center;color:var(--ink);background:#eff1eb;border-radius:6px;padding:8px 0}
+.line i.diff{background:#bde1cf;color:#094538}
+.line.header i{font-size:13px;border:1px solid var(--line);background:white}
+.line.header i:last-child{background:var(--green);color:white;border-color:var(--green)}
+#slips{border-top:1px dashed #abbeb2;padding-top:6px;margin-top:11px}
+.line i.changed{background:var(--warm);color:var(--rust);box-shadow:inset 0 0 0 1px #c87540}
+.legend{font-size:12px;margin-top:13px;color:var(--muted);gap:13px}
+.legend em{display:inline-block;width:12px;height:12px;border-radius:3px;background:#bde1cf;margin-right:4px;vertical-align:-1px}
+.legend em.edit{background:var(--warm);border:1px solid #c87540}
+#out{padding:18px;background:var(--dark);border-radius:15px;color:white;display:flex;flex-direction:column;justify-content:center}
+#out .cap{color:#f4c98e}
+#out p{color:#e1ede7;font-size:14px;margin:9px 0 0}
+#out.tie{background:var(--warm);color:var(--ink)}
+#out.tie .cap,#out.tie p{color:#78300d}
+#out h2{margin:8px 0 1px}
+#test{border-top:1px solid #9eaaa860;padding-top:10px}
+#desc{font-size:14px;margin:9px 0 16px}
+#keys{display:grid;grid-template-columns:repeat(22,1fr);gap:4px;margin:10px 0}
+#keys button{min-height:32px;background:#edf0ea;border:1px solid #c9d4cc;padding:4px 0}
+#keys button.good{background:var(--pale);border:1px solid #7fae9d;color:#064a3e}
+#keys button:hover{border-color:var(--ink)}
+#keys button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--green)}
+#keys button[aria-pressed=true]:not(.good){background:var(--rust);box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--rust)}
+details{margin:17px 0 6px;font-size:15px}
+summary{font-weight:650;color:var(--green);cursor:pointer}
+.bar small{color:var(--muted)}
+@media(max-width:860px){#bench{grid-template-columns:1fr}#out{padding:14px 17px}#keys{grid-template-columns:repeat(11,1fr)}}
+@media(max-width:560px){.panel{padding:10px}.line{font-size:14px;grid-template-columns:2.75em repeat(var(--n),minmax(0,1fr));gap:2px}
+.line b,.line.header i{font-size:11px}.line i{padding:7px 0;border-radius:4px}
+#keys{gap:5px}#keys button{font-size:12px}#out h2{font-size:24px}
+button{font-size:13px;padding:8px 9px}.tabs{gap:5px}.toolbar{gap:10px}.slot{gap:6px}.slot input{width:66px}
+h1{margin-top:15px}}
+</style>
+<main>
+<header><b>CLEAN PEACHES</b><a href="cut.html">The seventeenth cut</a></header>
+<h1>Can 2 catch a wrong answer?</h1>
+<p>Three lists contain 0 through 65 with <strong>two gaps each</strong>. Someone removes 17 consecutive entries. Ask which numbers remain. One answer can go wrong. Can you still tell which list you had?</p>
+<div class="toolbar">
+<div role="group" aria-label="Reply damage" class="tabs"><button id="wrong" aria-pressed="true">One mistake · 12 questions</button><button id="blank" aria-pressed="false">One blank · 8 questions</button></div>
+<div class="slot"><label for="pick">Last question</label><input id="pick" type="number" min="0" max="65" value="2"><button id="two">Try 2</button><button id="other">Try 17</button></div>
+</div>
+<div id="bench">
+<section class="panel" aria-label="Membership answers">
+<div id="rows"></div>
+<div id="slips"></div>
+<div class="legend"><span><em></em>True answers differ</span><span><em class="edit"></em>Changed in transit</span><span>Y = yes · N = no</span></div>
+</section>
+<section id="out" aria-live="polite" aria-atomic="true"><span id="stat" class="cap"></span><h2 id="result"></h2><p id="why"></p><p id="test"></p></section>
+</div>
+<p id="desc"></p>
+<section class="panel" aria-label="Every possible last question">
+<div class="bar"><span class="cap">Change the last question</span><small id="valid"></small></div>
+<div id="keys"></div>
+<p id="ranges"></p>
+</section>
+<details><summary>Why these two cuts?</summary>
+<p>A starts without 1 and 64. B lacks 16 and 49. C lacks 32 and 33. Each of the three lists allows 48 possible starting positions for the lost stretch. The experiment compares every pair of different designs, including B.</p>
+<p>The two rows above are a hardest pair at every setting. After the cuts they disagree exactly at <strong>2–15, 18–31, 33 and 64</strong>. A question anywhere else gets the same true reply from both. Repeated questions are allowed. Reordering requires moving the answers with them.</p>
+<p id="lesson"></p>
+</details>
+<footer><span>Local calculation · All 144 cuts</span><a href="https://github.com/Grativy6/lean-peaches/blob/581e7ba0b10d54a57e1c4b09e4de4371525c05a5/examples/mixed/README.md">Read the proof and limits</a></footer>
+<noscript>This experiment uses JavaScript. A worked example is in the proof link.</noscript>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id),nums=n=>Array.from({length:n},(_,i)=>i);
+const gaps=[[1,64],[16,49],[32,33]];
+const files=gaps.map(pair=>{
+  const row=nums(66).filter(x=>!pair.includes(x));
+  return nums(48).map(j=>new Set(row.slice(0,j).concat(row.slice(j+17))));
+});
+const reply=(row,q)=>q.map(x=>row.has(x)?"Y":"N");
+const distance=(u,v)=>u.reduce((p,x,i)=>p+Number(v[i]!==x),0);
+function table(blank){
+  const base=(blank?[]:[1,16,49,64]).concat([1,64,16,16,49,49,32]);
+  const prefix=files.map(group=>group.map(row=>reply(row,base)));
+  const best=nums(66).map(()=>Infinity);
+  let checks=0;
+  for(let i=0;i<3;i++)for(let j=i+1;j<3;j++){
+    for(let k=0;k<48;k++)for(let t=0;t<48;t++){
+      const d=distance(prefix[i][k],prefix[j][t]);
+      for(let x=0;x<66;x++)best[x]=Math.min(best[x],d+Number(files[i][k].has(x)!==files[j][t].has(x)));
+      checks++;
+    }
+  }
+  return {base,best,checks,need:blank?2:3};
+}
+const tabs={wrong:table(false),blank:table(true)};
+let blank=false,last=2;
+function line(title,values,style,mark){
+  return '<div class="line '+style+'"><b>'+title+'</b>'+values.map((x,i)=>'<i class="'+mark(i)+'">'+x+'</i>').join("")+'</div>';
+}
+function render(){
+  const info=tabs[blank?"blank":"wrong"],q=info.base.concat(last);
+  const a=reply(files[0][15],q), c=reply(files[2][1],q);
+  const u=a.slice(),v=c.slice();
+  if(blank){u[1]="?";v[1]="?"}else{u[3]="Y";v[5]="N"}
+  const win=info.best[last]>=info.need;
+  el("wrong").setAttribute("aria-pressed",!blank);el("blank").setAttribute("aria-pressed",blank);
+  el("bench").style.setProperty("--n",q.length);
+  el("rows").innerHTML=line("Ask",q,"header",()=>"")+
+      line("A",a,"",i=>a[i]===c[i]?"":"diff")+line("C",c,"",i=>a[i]===c[i]?"":"diff");
+  el("slips").innerHTML=line("A slip",u,"",i=>u[i]!==a[i]?"changed":u[i]!==v[i]?"diff":"")+
+      line("C slip",v,"",i=>v[i]!==c[i]?"changed":u[i]!==v[i]?"diff":"");
+  el("stat").textContent="Closest pair · "+info.best[last]+(info.best[last]===1?" difference":" differences");
+  el("out").classList.toggle("tie",!win);
+  el("result").textContent=win?"All three lists can be told apart.":"The replies can be identical.";
+  el("why").textContent=(blank?"A blank can hide one difference. ":"A wrong answer in each history can hide two differences. ")+
+      (win?"The question at "+last+" preserves another one.":"Asking about "+last+" gives the same answer in both histories.");
+  el("test").textContent=info.checks.toLocaleString("en-US")+" pairs checked · "+info.need+" differences needed";
+  el("desc").textContent="A lost 16 through 32. C lost 1 through 17. "+(blank?
+    "The reply about 64 went missing on both slips.":"The two slips each have one wrong reply about 64, in different positions.");
+  el("lesson").textContent=blank?"An eight-question schedule using 2 works even though it cannot be divided into two successful four-question sets.":
+    "There are 178 shortest schedules up to order for one possible mistake. Only ten are combinations of three clean four-question sets. On this page eleven questions stay fixed.";
+  el("valid").textContent=info.best.filter(x=>x>=info.need).length+" of 66 work";
+  el("ranges").textContent="The green choices work with these "+(q.length-1)+" earlier questions. The same 30 choices work in both modes.";
+  el("pick").value=last;
+  nums(66).forEach(x=>{
+    const button=el("keys").children[x],valid=info.best[x]>=info.need;
+    button.classList.toggle("good",valid);
+    button.setAttribute("aria-pressed",x===last);
+    button.setAttribute("aria-label",x+(valid?", works":", tie possible"));
+    button.title=x+(valid?" works":" can give a tie");
+  });
+}
+function pick(x){if(Number.isInteger(x)&&x>=0&&x<=65)last=x;render()}
+for(const x of nums(66)){
+  const b=document.createElement("button");b.textContent=x;b.onclick=()=>pick(x);
+  el("keys").append(b);
+}
+el("pick").onchange=e=>pick(e.target.valueAsNumber);
+el("pick").onkeydown=e=>{if(e.key==="Enter")pick(e.target.valueAsNumber)};
+el("two").onclick=()=>pick(2);el("other").onclick=()=>pick(17);
+for(const id of ["wrong","blank"])el(id).onclick=()=>{blank=id==="blank";render()};
+render();
+</script>
+</html>

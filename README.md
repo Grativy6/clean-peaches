@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[Can 2 catch a wrong answer?](pilots/disclosure/mixed.html)** Two slips agree after a mistake. Change the last question and watch the tie break. [Check all possible slips](pilots/disclosure/MIXED.md).
+
 **[When can 33 replace 64?](pilots/disclosure/cut.html)** Compare 16, 17 and 18 missing entries. [See what the length discloses](pilots/disclosure/CUT.md).
 
 **[What the last digit kept](pilots/disclosure/digits.html)** Two lists lose 32 entries and become identical. Can one number saved earlier tell them apart? [Try the handoff](pilots/disclosure/DIGITS.md).
