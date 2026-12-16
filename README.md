@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[Still six](pilots/disclosure/six.html)** Move a single column in Pascal’s row 118. Seven choices for the last prime become one. [Check the arithmetic](pilots/disclosure/SIX.md).
+
 **[Who was paired with two?](pilots/disclosure/two-teams.html)** All three pairings give 210. Try taking names away to see which team survives. [Check a list with overlapping teams](pilots/disclosure/ROUTES.md) or [find the missing prime with three examples](pilots/disclosure/THREE.md).
 
 **[Which four?](pilots/disclosure/which-four.html)** Either way, four cards are enough. You have to choose before you know which two may be copies. [Try your own numbers](pilots/disclosure/WHICH-FOUR.md) or [start with a known source](pilots/disclosure/originals.html).

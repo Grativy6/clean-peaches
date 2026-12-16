@@ -1,6 +1,6 @@
 # Three examples or six columns?
 
-[Try the arithmetic](three_panels.py) · [The first break](https://github.com/Grativy6/lean-peaches/blob/d8dab31d2c021f4a1f6f5b5496c02e9d7352b3d9/examples/prime-frontier/README.md) · [Triangle proof](https://github.com/Grativy6/lean-peaches/blob/d8dab31d2c021f4a1f6f5b5496c02e9d7352b3d9/examples/prime-frontier/Triangle.lean) · [Shared routes](ROUTES.md)
+[Still six on row 118](SIX.md) · [Try the arithmetic](three_panels.py) · [The first break](https://github.com/Grativy6/lean-peaches/blob/d8dab31d2c021f4a1f6f5b5496c02e9d7352b3d9/examples/prime-frontier/README.md) · [Triangle proof](https://github.com/Grativy6/lean-peaches/blob/d8dab31d2c021f4a1f6f5b5496c02e9d7352b3d9/examples/prime-frontier/Triangle.lean) · [Shared routes](ROUTES.md)
 
 Here’s a choice for the next person picking up your calculation. They can open **three examples** if they have seven columns available. If they have only **six columns**, they’ll need a fourth example.
 
