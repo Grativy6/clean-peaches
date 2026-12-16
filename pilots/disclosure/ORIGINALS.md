@@ -34,6 +34,8 @@ The minimum grows from two to five. The last command returns a way to see the fa
 
 ### Change just the source link
 
+If the source is still uncertain, [Which four?](WHICH-FOUR.md) compares every grouping compatible with the supplied links in one calculation.
+
 ~~~sh
 python3 -B witnesses.py --values 0 0 15 21 35 1 1 --loss 1
 python3 -B witnesses.py --values 0 0 15 21 35 1 1 --loss 1 --sources 1 2 3 4 5 6 6

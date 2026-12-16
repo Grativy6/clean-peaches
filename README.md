@@ -6,7 +6,7 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
-**[When a copy counts](pilots/disclosure/originals.html)** Take four readings to a second desk. What happens when two of them come from one source and leave together? [Try your own numbers](pilots/disclosure/ORIGINALS.md).
+**[Which four?](pilots/disclosure/which-four.html)** Either way, four cards are enough. You have to choose before you know which two may be copies. [Try your own numbers](pilots/disclosure/WHICH-FOUR.md) or [start with a known source](pilots/disclosure/originals.html).
 
 **[How far past the bell?](pilots/disclosure/REMAINDERS.md)** A third reading changes the answer at four minutes and leaves it alone at two. [Open the offline clock](pilots/disclosure/remainders.html) or save a local record you can question later.
 
