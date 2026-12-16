@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [Three examples or six columns?](pilots/disclosure/THREE.md) · [Integer check](pilots/disclosure/three_panels.py) · [Proof](https://github.com/Grativy6/lean-peaches/blob/d8dab31d2c021f4a1f6f5b5496c02e9d7352b3d9/examples/prime-frontier/Triangle.lean) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Two minimum costs for recovering the possible sixth primes in Pascal row 820. The position counts are finite computations. |
 | [Who was paired with two?](pilots/disclosure/two-teams.html) · [Shared suppliers](pilots/disclosure/ROUTES.md) · [Reader](routes.py) · [Checks](pilots/disclosure/test_routes.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Remainder decisions under alternative routes and overlapping suppliers. Includes a mathematical example from Pascal’s row 210. |
 | [Which four?](pilots/disclosure/WHICH-FOUR.md) · [Five cards](pilots/disclosure/which-four.html) · [Tests](pilots/disclosure/test_uncertain.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. One choice across unknown source links. Local explanations use possible source IDs. The optional shelf shares counts and scope. |
 | [Two reports](pilots/disclosure/CORROBORATION.md) · [Reader](corroboration.py) · [Cases](pilots/disclosure/reports.json) · [Tests](pilots/disclosure/test_corroboration.py) | 15 December 2026, Christopher D. Pang with Hearthline_Work. Test 42 and Rule 44.24. Trace the dependencies of one claim, then test which judgments survive translation. |
