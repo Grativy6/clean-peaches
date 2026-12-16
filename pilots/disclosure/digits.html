@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>What the last digit kept · CLEAN PEACHES</title>
+<style>
+:root{--ink:#183e38;--muted:#4c635e;--green:#006452;--rule:#c3d0c6;--paper:#fffef8;--peach:#fae0c7;--rust:#a33b13}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2e9;color:var(--ink);font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1080px;padding:20px clamp(14px,4vw,42px) 24px;margin:auto}
+a{color:var(--green);text-underline-offset:3px}
+header,footer,.bar,.control,.row-head,.lossbar,nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+header,footer,.bar,.row-head{justify-content:space-between}
+header,footer{font-size:13px;padding:7px 0 13px;border-bottom:1px solid var(--rule)}
+footer{border:0;border-top:1px solid var(--rule);margin-top:16px;padding-top:14px;color:var(--muted)}
+header b,.cap{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750}
+h1{font:normal clamp(37px,5.8vw,61px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:24px 0 10px}
+p{margin:6px 0;color:var(--muted);max-width:83ch}
+p strong{color:var(--ink)}
+button,select{font:600 14px/1.25 system-ui,sans-serif;min-height:40px;background:var(--paper);border:1px solid #97aaa1;border-radius:9px;color:var(--ink);padding:8px 12px;cursor:pointer}
+button:hover,select:hover{box-shadow:0 2px #183e3824;border-color:var(--green)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #bb531a;outline-offset:4px}
+button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:white}
+.bar{margin-top:20px;padding:0 0 14px;border-bottom:1px solid var(--rule);gap:12px}
+label{font-size:14px;font-weight:650}
+.control{margin-top:14px}
+#note{margin:10px 0 15px;font-size:15px}
+#strips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+article{background:var(--paper);border:1px solid var(--rule);border-radius:15px;padding:16px;overflow-wrap:anywhere}
+.row-head{margin-bottom:7px}
+.name{font:bold 25px Georgia,serif;display:inline-grid;place-items:center;border-radius:50%;width:40px;height:40px;background:var(--ink);color:var(--paper)}
+.holes{font-size:14px;color:var(--muted)}
+.holes b{color:var(--ink)}
+svg{display:block;width:100%;height:auto;margin:10px 0 8px}
+.read{border-top:1px solid var(--rule);padding-top:12px;font:normal clamp(25px,3vw,34px)/1.14 Georgia,serif;letter-spacing:-.025em}
+.read small{font-family:system-ui;font-weight:550;letter-spacing:0;font-size:15px}
+.sub{font-size:14px;color:var(--muted);margin-top:5px}
+.tied{background:#fff6eb;border-color:#d6a780}
+.tied .name{background:#953e1c}
+.tied .read{color:#8c3412}
+#out{margin-top:14px;background:#e0ede4;border-radius:14px;padding:16px 20px}
+#out.tie{background:var(--peach)}
+h2{font:normal clamp(25px,3vw,32px)/1.1 Georgia,serif;margin:3px 0 7px;letter-spacing:-.025em}
+#out p{color:#304c43;margin:4px 0}
+#out button{background:transparent;border:0;border-bottom:1px solid currentColor;border-radius:0;text-align:left;min-height:32px;padding:6px 0 2px;box-shadow:none}
+.lossbar{padding-top:16px;gap:13px}.shortcuts{display:flex;gap:8px;align-items:center}
+input{flex:1;min-width:96px;accent-color:var(--green);cursor:pointer}
+details{font-size:15px;margin:16px 0}
+summary{cursor:pointer;color:var(--green);font-weight:650}
+#facts{margin:12px 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+@media(max-width:740px){#strips{grid-template-columns:1fr;gap:8px}article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px;align-items:center;padding:12px 14px}.row-head{grid-column:1 / 3;justify-content:flex-start;gap:14px}.read{border:0;padding:0;font-size:25px}svg{margin:0}.name{font-size:21px;width:32px;height:32px}button,select{font-size:13px;padding:7px 9px}#out{padding:14px}.sub{font-size:13px}}
+</style>
+<main>
+<header><b>CLEAN PEACHES</b><a href="slices.html">Where did 17 come from?</a></header>
+<h1>What the last digit kept</h1>
+<p id="lead"></p>
+<div class="bar">
+<nav aria-label="Experiment"><button id="keep" aria-pressed="true">Compare records</button><button id="damage" aria-pressed="false">Lose a stretch</button></nav>
+<label>Visits &nbsp;<select id="n" aria-label="Number of visits"></select></label>
+</div>
+<div id="compare" class="control" role="group" aria-label="What was saved">
+<button data-key="seventeen">Mod 17</button><button data-key="split">2 and 5 separately</button><button data-key="ten">Last digits</button><button data-key="seven">Squares mod 7</button><button data-key="trit">One trit</button>
+</div>
+<div id="cut" hidden>
+<div class="lossbar">
+<label for="loss">Entries lost &nbsp;<output id="number" for="loss"></output></label><input id="loss" type="range" min="0" max="64" value="32">
+<span class="shortcuts"><button id="before">31</button><button id="first">32</button><button id="all">62</button></span>
+</div>
+<div class="control" role="group" aria-label="Time of scoring">
+<button data-time="late">Score what’s left</button><button data-time="early">Use saved score</button>
+</div>
+</div>
+<p id="note"></p>
+<div id="strips"></div>
+<section id="out" aria-live="polite" aria-atomic="true">
+<div class="cap" id="kept"></div><h2 id="result"></h2><p id="reason"></p>
+<button id="jump"></button>
+</section>
+<details><summary>Check the numbers by hand</summary><div id="facts"></div></details>
+<footer><span>Local calculation · No data leaves this page</span><a href="https://github.com/Grativy6/lean-peaches/blob/f5cad1db1c2dfa831732220ba43657310c79688b/examples/seven/README.md">Read the proof and limits</a></footer>
+<noscript>The experiment uses JavaScript. The proof link includes the six-visit example.</noscript>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let view="seventeen", damage=false, saved=false;
+const array=n=>Array.from({length:n},(_,i)=>i);
+const pair=p=>p.slice().sort((a,b)=>a-b).join(" & ");
+const mod=(x,d)=>((x%d)+d)%d;
+const counts=(row,d)=>row.reduce((c,x)=>{c[x%d]++;return c},Array(d).fill(0));
+const score=row=>{const c=counts(row,10);return {text:c[1]+" − "+c[3]+" − "+c[5],value:mod(c[1]-c[3]-c[5],3)}};
+const subset=weights=>weights.reduce((a,w)=>a.concat(a.map(x=>x+w)),[0]).sort((a,b)=>a-b);
+const compress=row=>{
+  const out=[];
+  for(let i=0;i<row.length;i++){
+    const start=row[i];while(i+1<row.length&&row[i+1]===row[i]+1)i++;
+    out.push(start===row[i]?String(start):start+"–"+row[i]);
+  }
+  return out.join(", ")||"Empty";
+};
+function chart(row,total,gaps,lost){
+  const X=x=>10+260*x/total;
+  const color="#006452";
+  let bg='<line x1="10" y1="23" x2="270" y2="23" stroke="#a1b6ae" stroke-width="2"/>';
+  if(lost.length)bg+='<rect x="'+(X(lost[0])-2)+'" y="11" width="'+(X(lost.at(-1))-X(lost[0])+4)+'" height="24" rx="2" fill="#e0d0bb"/>';
+  const dots=row.map(x=>'M'+X(x)+' 16v14').join(" ");
+  bg+='<path d="'+dots+'" stroke="'+color+'" stroke-width="'+Math.min(3,170/total)+'"/>';
+  for(const x of gaps){
+    bg+='<path d="M'+X(x)+' 6v32" stroke="#a33b13" stroke-width="1.5"/>';
+  }
+  const desc='Original gaps '+pair(gaps)+'. '+(lost.length?lost.length+' entries removed. ':'')+row.length+' retained.';
+  return '<svg role="img" aria-label="'+desc+'" viewBox="0 0 280 55"><title>'+desc+'</title>'+bg+'<g fill="#4c635e" font-size="12"><text x="8" y="51">0</text><text x="272" y="51" text-anchor="end">'+total+'</text></g></svg>';
+}
+function record(weights,ix){
+  const raw=subset(weights), total=raw.at(-1), have=new Set(raw);
+  const gaps=array(total+1).filter(x=>!have.has(x));
+  const size=damage?Number($("loss").value):0,start=Math.floor((raw.length-size)/2);
+  const row=raw.slice(),lost=row.splice(start,size),id="ABC"[ix];
+  let key,read,sub;
+  if(damage){
+    const c=score(saved?raw:row);
+    key=[row,c.value];read=(saved?"Saved ":"Now ")+c.value;
+    sub=row.length+" left · "+compress(row);
+  }else if(view==="trit"){
+    const c=score(raw);
+    key=c.value;read=key;sub=c.text+" mod 3";
+  }else if(view==="seven"){
+    const squares=raw.reduce((v,x)=>v+x*x,0);
+    key=squares%7;read=key;sub=squares.toLocaleString("en-US")+" mod 7";
+  }else if(view==="split"){
+    key=[counts(raw,2),counts(raw,5)];read=pair(gaps.map(x=>x%2))+" <small>mod 2</small>";
+    sub=pair(gaps.map(x=>x%5))+" mod 5";
+  }else{
+    const q=view==="ten"?10:17;
+    key=counts(raw,q);read=pair(gaps.map(x=>x%q));
+    sub=view==="ten"?"Missing last digits":"Missing residues mod 17";
+  }
+  return {id,gaps,key:JSON.stringify(key),read,sub,chart:chart(row,total,gaps,lost),
+    fact:"<strong>"+id+"</strong> · Weights "+weights.join(", ")+". "+(damage?
+      "Removed "+compress(lost)+". Original score "+score(raw).value+". New score "+score(row).value+".":
+      "Original score "+score(raw).text+" ≡ "+score(raw).value+" mod 3.")};
+}
+function change(action){
+  if(action==="damage"||action==="early"||action==="late"){
+    if(action==="damage")$("loss").value=2**(Number($("n").value)-1);
+    damage=true;saved=action==="early";
+  }else{damage=false;view=action}
+  render();
+}
+function render(){
+  const n=Number($("n").value),L=2**n,m=L/4;
+  $("lead").textContent="Each design makes "+L.toLocaleString("en-US")+" different sums between 0 and "+(L+1)+". Two are missing. Can the next reader tell the three designs apart?";
+  $("compare").hidden=damage;$("cut").hidden=!damage;
+  for(const id of ["keep","damage"])$(id).setAttribute("aria-pressed",(id==="damage")===damage);
+  for(const el of document.querySelectorAll("[data-key]"))el.setAttribute("aria-pressed",view===el.dataset.key);
+  for(const el of document.querySelectorAll("[data-time]"))el.setAttribute("aria-pressed",saved===(el.dataset.time==="early"));
+  $("loss").max=L;$("number").textContent=$("loss").value+" / "+L;
+  for(const [id,count] of [["before",2*m-1],["first",2*m],["all",L-2]]){
+    $(id).textContent=count;$(id).setAttribute("aria-label","Remove "+count+" stored entries");
+    $(id).setAttribute("aria-pressed",Number($("loss").value)===count);
+  }
+  const notes={
+    seventeen:"Count all sums by remainder after division by 17. Comparing with the full range gives the two missing residues. Their order is gone.",
+    split:"Count evens and odds. Separately, count remainders modulo 5. Which missing remainder was odd? The two tallies no longer say.",
+    ten:"Count each last digit. Now each sum keeps its parity together with its remainder modulo 5.",
+    seven:"Square every sum. Add the squares, then keep just the remainder after division by 7.",
+    trit:"Add 1 for each sum ending in 1. Subtract 1 for each ending in 3 or 5. The remainder modulo 3 is one trit."
+  };
+  $("note").textContent=damage?"Remove a centered stretch of stored entries. The reader sees the remaining numbers and one score. Red marks show the two original gaps for comparison.":notes[view];
+  const base=array(n).map(i=>2**i);
+  const rows=[[2,3,...base.slice(2)],[...base.slice(0,-2),m+1,2*m+1],[...base.slice(0,-1),2*m+2]].map(record);
+  const groups=rows.map(a=>rows.filter(b=>a.key===b.key).map(b=>b.id));
+  const tied=groups.find(g=>g.length>1);
+  $("strips").innerHTML=rows.map((r,i)=>'<article data-group="'+groups[i].join("")+'" class="'+(groups[i].length>1?"tied":"")+'"><div class="row-head"><span class="name">'+r.id+'</span><span class="holes">Missing <b>'+pair(r.gaps)+'</b></span></div>'+r.chart+'<div><div class="read">'+r.read+'</div><div class="sub">'+r.sub+'</div></div></article>').join("");
+  $("kept").textContent=damage?(saved?"Remnant + earlier score":"Remnant + fresh score"):"The reader gets only this record";
+  $("result").textContent=!tied?"All three designs are distinct":tied.length===3?"All three look the same":tied.join(" and ")+" look the same";
+  $("out").classList.toggle("tie",!!tied);
+  const reason={
+    seventeen: "At six visits, 16 and 49 leave remainders 16 and 15. The pair 32 and 33 leaves 15 and 16. Each list loses one of each remainder.",
+    split:"A and B at six visits both lack an odd and an even sum, and one sum each with remainders 1 and 4 modulo 5. The odd gap switches partners.",
+    ten:"One missing sum is even. Knowing its last digit keeps the remainder modulo 5 attached to that same sum. It identifies the design at every length here.",
+    seven:"This single number separates all three exactly when the number of visits is a multiple of three.",
+    trit:"This works for every known length from three visits onward. The meaning of a score can change when the length changes."
+  };
+  if(damage){
+    $("reason").textContent=saved?"The saved trit was made from the intact list. Even identical remnants can carry different original scores.":
+      tied?"Identical lists give the same answer to every fresh calculation. An earlier record can still carry the difference.":
+      "Fewer than "+2*m+" consecutive losses cannot hide both gaps of a competing design. The first possible tie costs "+2*m+" stored entries.";
+  }else if(n!==6&&["seventeen","split"].includes(view)){
+    $("reason").textContent=view==="seventeen"?"This histogram fails at visit counts with remainder 1, 2 or 6 modulo 8. The first failure is six visits.":
+      "An odd and an even gap can have different remainders modulo 5. A single last digit keeps both facts attached to each sum.";
+  }else $("reason").textContent=reason[view];
+  const next=damage?(saved?"late":tied?"early":"damage"):({seventeen:"split",split:"ten",ten:"trit",trit:"damage",seven:"trit"})[view];
+  $("jump").textContent=({split:"Separate parity and mod 5",ten:"Count last digits on the original list",trit:"Keep just one trit",damage:"Remove "+2*m+" entries",early:"Use the earlier score",late:"Recompute on the remaining list"})[next]+" →";
+  $("jump").onclick=()=>change(next);
+  $("facts").innerHTML="<p>Choose any subset of each set of weights, including the empty one. Add the chosen weights. The red lines mark sums the original list could never make. The reader only receives the selected measurement and the visit count.</p>"+rows.map(r=>"<p>"+r.fact+"</p>").join("")+
+    "<p>A trit has three possible values. For each last digit 1 add one, for 3 or 5 subtract one, then take the remainder modulo 3. When a cut leaves an odd number of entries, the right side keeps the extra entry.</p>";
+}
+$("n").innerHTML=array(10).map(i=>"<option>"+(i+3)+"</option>").join("");$("n").value="6";
+$("n").onchange=()=>{$("loss").max=2**Number($("n").value);$("loss").value=Number($("loss").max)/2;render()};
+$("keep").onclick=()=>{damage=false;render()};
+$("damage").onclick=()=>change("damage");
+for(const el of document.querySelectorAll("[data-key]"))el.onclick=()=>change(el.dataset.key);
+for(const el of document.querySelectorAll("[data-time]"))el.onclick=()=>change(el.dataset.time);
+for(const id of ["before","first","all"])$(id).onclick=()=>{$("loss").value=$(id).textContent;render()};
+$("loss").oninput=render;
+render();
+</script>
+</html>
