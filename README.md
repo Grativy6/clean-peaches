@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[What the last digit kept](pilots/disclosure/digits.html)** Two lists lose 32 entries and become identical. Can one number saved earlier tell them apart? [Try the handoff](pilots/disclosure/DIGITS.md).
+
 **[Where did 17 come from?](pilots/disclosure/slices.html)** Four pieces or one? Two different circles give the same list of primes. [Try a missing pair of readings](pilots/disclosure/SLICES.md).
 
 **[Six addresses, one swap](pilots/disclosure/addresses.html)** Both plans need six addresses. Change just one and the next reader can save a bit. [Try two cases that return the same 7](pilots/disclosure/ADDRESSES.md).
