@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>The seventeenth cut · CLEAN PEACHES</title>
+<style>
+:root{--ink:#143c38;--quiet:#44655e;--paper:#fffef8;--bg:#f3f1e8;--edge:#c6d1c8;--teal:#00644e;--peach:#f9ddc1;--rust:#8e3817;--dark:#053f3b;--gold:#e8b269}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:16px/1.48 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{width:min(1030px,100%);margin:auto;padding:18px clamp(14px,4vw,40px) 32px}
+header,footer,.strip,.controls,nav,.top,.key,.switch,.audit{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,footer,.strip,.top,.audit{justify-content:space-between}
+header,footer{font-size:13px;padding:6px 0 14px;border-bottom:1px solid var(--edge)}
+footer{margin-top:22px;border-bottom:0;border-top:1px solid var(--edge);color:var(--quiet);padding-top:13px}
+a{color:var(--teal);text-underline-offset:3px}
+.cap,header b{font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+#kicker{color:var(--rust);margin:22px 0 6px}
+h1,h2{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.04em;line-height:1.09;margin:0}
+h1{font-size:clamp(36px,5.8vw,60px);text-wrap:balance}
+h2{font-size:clamp(24px,3.2vw,32px)}
+p{margin:8px 0;max-width:82ch;color:var(--quiet)}
+strong{color:var(--ink)}
+button,select{min-height:40px;cursor:pointer;font:650 15px/1.1 system-ui;color:var(--ink);border:1px solid #96aaa0;border-radius:9px;background:var(--paper);padding:9px 13px}
+button:hover,select:hover{border-color:var(--ink);box-shadow:0 2px #183e3824}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #c06111;outline-offset:4px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+.strip{margin:18px 0 14px;gap:14px;padding:14px 0;border-block:1px solid var(--edge)}
+label,.controls,.key{font-weight:600;font-size:14px}
+select{margin-left:6px}
+nav{gap:5px}
+#cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+article{padding:17px 20px;background:var(--paper);border:1px solid var(--edge);border-radius:14px}
+.top .id{display:flex;align-items:center;gap:10px;font:normal 23px Georgia,serif}
+.id b{display:inline-grid;place-items:center;width:37px;height:37px;border-radius:50%;background:var(--dark);color:white;font:600 22px Georgia,serif}
+.top small{font-size:14px;color:var(--quiet)}
+.picture{display:grid;gap:2px;margin:17px 0 8px}
+.tick{display:block;border:1px solid transparent;background:#38796a;border-radius:1px;height:12px}
+.hole{background:var(--paper);border:1.5px solid #635e52}
+.lost{background:#e18b56;border-color:#cf7139}
+.answer{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+.answer span{border:1px solid #d1d9d0;background:#f4f5ef;border-radius:8px;font-size:13px;color:var(--quiet);padding:5px;text-align:center}
+.answer b{display:block;font-size:17px;color:var(--ink)}
+.answer .diff{border-color:var(--teal);background:#d7ecdf}
+#legend{font-size:12px;margin:9px 0 14px;gap:16px;font-weight:500;color:var(--quiet)}
+#legend i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+#out{padding:18px 21px 14px;border-radius:14px;background:var(--dark);color:white}
+#out h2{margin:2px 0 6px}
+#out p{color:#f1f4e7;margin:5px 0}
+#out .cap{color:#f5c992}
+#out.tie{background:var(--peach);color:var(--ink)}
+#out.tie .cap{color:var(--rust)}
+#out.tie p{color:#543425}
+.audit{margin-top:12px;align-items:center}
+.audit span{font-size:13px}
+.audit button{font-size:14px;min-height:37px}
+details{margin-top:16px;color:var(--quiet);font-size:15px}
+summary{cursor:pointer;font-weight:700;color:var(--teal)}
+#table{margin:12px 0;display:grid;gap:6px}
+.line{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.line b{min-width:19px}
+code{background:var(--paper);font:600 14px/1.1 ui-monospace,monospace;color:var(--ink);padding:6px 8px;border-radius:5px}
+code.tie{background:var(--peach);color:var(--rust)}
+#source{font-size:14px}
+@media(max-width:720px){
+#cards{grid-template-columns:1fr;gap:10px}article{padding:12px 14px}.top .id{font-size:20px}.id b{width:31px;height:31px;font-size:18px}
+button,select{padding:8px 10px;font-size:14px}.strip{gap:10px}#kicker{margin-top:17px}
+.picture{margin:12px 0 0}.tick{height:9px}.answer{margin-top:10px}
+.answer b{font-size:15px}.answer span{padding:4px}
+#out{padding:16px}#legend{gap:10px}.top small{font-size:13px}
+}
+</style>
+<main>
+<header><b>CLEAN PEACHES</b><a href="digits.html">The last digit</a></header>
+<div class="cap" id="kicker">The seventeenth cut</div>
+<h1 id="title">When can 33 replace 64?</h1>
+<p id="lead"></p>
+<div class="strip">
+<div class="controls"><span>Entries lost</span><nav id="losses" aria-label="Exact number of stored entries lost"><button></button><button></button><button></button></nav></div>
+<div class="controls"><span>Last question</span><nav id="choice" aria-label="Fourth address"><button id="move"></button><button id="keep"></button></nav></div>
+<label>Visits<select aria-label="Number of visits" id="n"><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+</div>
+<div id="cards"></div>
+<div class="key" id="legend"><span><i class="tick"></i>Still there</span><span><i class="tick lost"></i>Lost in cut</span><span><i class="tick hole"></i>Original gap</span></div>
+<section id="out" aria-live="polite">
+<div class="cap" id="state"></div><h2 id="verdict"></h2><p id="why"></p>
+<div class="audit"><span id="count"></span><button id="next"></button></div>
+</section>
+<details><summary>Inspect all the replies, including B</summary>
+<p id="caption"></p><div id="table"></div><p id="check"></p></details>
+<details><summary>What does the length give away?</summary><p id="slip"></p>
+<p id="source">One source and one fixed order of questions are assumed. The result concerns possible designs. It can leave several possible positions for the cut.</p></details>
+<footer><span>Computed locally from all subsets</span><a href="https://github.com/Grativy6/lean-peaches/blob/462b54d1bd1f55720d2334b319cb716aaf8fbe24/examples/exact-cut/README.md">The proof and its assumptions</a></footer>
+<noscript>Enable JavaScript for the local experiment. The proof page includes a worked example.</noscript></main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id), range=n=>Array.from({length:n},(_,i)=>i);
+let offset=1, keep=false;
+function rows(n){
+  const a=range(n).map(i=>2**i),b=a.slice(),c=a.slice();
+  a[0]=2;a[1]=3;b[n-2]++;b[n-1]++;c[n-1]+=2;
+  return [a,b,c].map(weights=>weights.reduce((xs,w)=>xs.concat(xs.map(x=>x+w)),[0]).sort((x,y)=>x-y));
+}
+function observe(data,query,d){
+  return data.map(row=>range(row.length-d+1).map(start=>{
+    const word=query.map(x=>{const i=row.indexOf(x);return i<0||(start<=i&&i<start+d)?"N":"Y"}).join("");
+    return {start,word};
+  }));
+}
+function labels(study,word){
+  return study.flatMap((cases,i)=>cases.some(c=>c.word===word)?["ABC"[i]]:[]);
+}
+function card(row,id,cut,query,other,d,n){
+  const grid=range(row.length+2);
+  const lost=row.slice(cut.start,cut.start+d),gaps=grid.filter(x=>!row.includes(x));
+  const ticks=grid.map(x=>{
+    const status=gaps.includes(x)?"hole":lost.includes(x)?"lost":"kept";
+    return '<i title="'+x+' · '+status+'" class="tick '+status+'"></i>';
+  }).join("");
+  const reply=query.map((x,i)=>'<span class="'+(cut.word[i]===other.word[i]?"":"diff")+'">'+x+'?<b>'+(cut.word[i]==="Y"?"Yes":"No")+'</b></span>').join("");
+  const name="List "+id+", gaps at "+gaps.join(" and ")+". Deleted "+lost.join(", ")+".";
+  const columns=[18,17,22,26,43][n-4];
+  return '<article data-word="'+cut.word+'"><div class="top"><div class="id"><b>'+id+'</b>Lost '+lost[0]+'–'+lost.at(-1)+'</div><small>Gaps at '+gaps.join(" & ")+'</small></div>'+
+    '<div class="picture" role="img" aria-label="'+name+'" style="grid-template-columns:repeat('+columns+',minmax(0,1fr))">'+ticks+'</div>'+
+    '<div class="answer">'+reply+'</div></article>';
+}
+function render(){
+  const n=Number(el("n").value),m=2**(n-2),d=m+offset;
+  const q=[1,m,3*m+1,keep?4*m:2*m+1],data=rows(n);
+  const study=observe(data,q,d), a=study[0][offset===0?m+1:m-1], c=study[2][0];
+  const ambiguous=[...new Set(study.flat().map(t=>t.word))].filter(w=>labels(study,w).length>1);
+  const tied=ambiguous.length>0;
+  el("kicker").textContent=n===6?"The seventeenth cut":"The same experiment · "+n+" visits";
+  el("title").textContent="When can "+(2*m+1)+" replace "+(4*m)+"?";
+  el("lead").innerHTML="Each list has all the numbers from <strong>0 through "+(4*m+1)+"</strong> except two. A single cut takes out consecutive entries. Ask which of <strong>"+q.slice(0,3).join(", ")+" and "+q[3]+"</strong> survive. Can you always identify the original list?";
+  [...el("losses").children].forEach((button,i)=>{
+    button.textContent=m+i;button.setAttribute("aria-pressed",i===offset);
+    button.onclick=()=>{offset=i;render()};
+  });
+  el("move").textContent=2*m+1;el("keep").textContent=4*m;
+  el("move").setAttribute("aria-pressed",!keep);el("keep").setAttribute("aria-pressed",keep);
+  el("cards").innerHTML=card(data[0],"A",a,q,c,d,n)+card(data[2],"C",c,q,a,d,n);
+  el("out").classList.toggle("tie",tied);
+  el("state").textContent=tied?"One reply fits two lists":"All three lists distinguishable";
+  el("verdict").textContent=tied?"Both send "+a.word.split("").join(" "):keep?"The outer question works at all three lengths.":"The swap works at exactly "+d+".";
+  const interval=(m+2)+" entries from "+m+" through "+(2*m+1);
+  el("why").textContent=keep?"B lacks both "+m+" and "+(3*m+1)+". A lacks both 1 and "+4*m+". Neither pair can be erased from a competing list by a cut this short.":
+    offset===0?"C can lose 1 while keeping "+m+". A can lose "+(2*m+1)+" while keeping "+m+", too. Every question gives the same reply.":
+    offset===1?"In C, any cut taking 1 must reach "+m+". In A, the "+interval+" cannot all disappear. If "+m+" is gone, "+(2*m+1)+" survives.":
+    "A can now lose all "+interval+". C never had "+(2*m+1)+" and can lose both 1 and "+m+". The tie returns.";
+  el("count").textContent=study.flat().length+" possible cuts checked across A, B and C";
+  el("next").textContent=keep?"Try "+(2*m+1)+" instead →":offset===0?"Lose one more →":offset===1?"Try "+(m+2)+" losses →":"Restore the question at "+4*m+" →";
+  el("next").onclick=()=>{if(keep){keep=false;offset=0}else if(offset===2)keep=true;else offset++;render()};
+  el("caption").textContent="Read left to right in this order — "+q.join(", ")+". Y means present, N means absent. Each word appears once per design that can produce it.";
+  el("table").innerHTML=study.map((group,i)=>'<div class="line"><b>'+"ABC"[i]+'</b>'+[...new Set(group.map(t=>t.word))].sort().map(w=>'<code class="'+(ambiguous.includes(w)?"tie":"")+'">'+w+'</code>').join("")+'</div>').join("");
+  el("check").textContent="B starts without "+m+" and "+(3*m+1)+". A and C cannot lose both of those entries in this experiment. "+(tied?"The shared word is highlighted.":"No word appears on two rows.");
+  const all=range(3).map(j=>observe(data,q,m+j));
+  const options=[...new Set(all.flatMap(group=>labels(group,c.word)))].sort();
+  el("slip").textContent="Take C’s reply above, "+c.word+". If only the three possible lengths are known, it fits "+options.join(" or ")+". With the exact length "+d+", it fits "+labels(study,c.word).join(" or ")+".";
+}
+el("n").onchange=render;
+el("move").onclick=()=>{keep=false;render()};
+el("keep").onclick=()=>{keep=true;render()};
+render();
+</script>
+</html>
