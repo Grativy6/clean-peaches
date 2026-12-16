@@ -6,6 +6,8 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 ## Try it in a browser
 
+**[When can 33 replace 64?](pilots/disclosure/cut.html)** Compare 16, 17 and 18 missing entries. [See what the length discloses](pilots/disclosure/CUT.md).
+
 **[What the last digit kept](pilots/disclosure/digits.html)** Two lists lose 32 entries and become identical. Can one number saved earlier tell them apart? [Try the handoff](pilots/disclosure/DIGITS.md).
 
 **[Where did 17 come from?](pilots/disclosure/slices.html)** Four pieces or one? Two different circles give the same list of primes. [Try a missing pair of readings](pilots/disclosure/SLICES.md).
