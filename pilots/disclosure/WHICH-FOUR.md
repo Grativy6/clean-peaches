@@ -46,6 +46,8 @@ python3 -B witnesses.py --values 0 0 1 1 3 --loss 1 --sources 8 8 2 3 4 --may-sh
 
 Here the zeros must leave together. The ones might. The new constraint also works with [allowed rows, line travel, input checksums and the search limit](ORIGINALS.md). The digest includes all supplied link assumptions. The reader only prints results. Command arguments may enter shell history.
 
+For a report that depends on several named suppliers together or allows fallback routes, [Who was paired with two?](ROUTES.md) uses explicit alternatives.
+
 ## What one test can expose
 
 For a proposed remainder, check the rows that disagree. Enough original evidence remains if all dissenting known sources are still represented by a dissenter, or if dissenters from more separate groups remain than can be withdrawn. If neither condition holds, separating one missing source and joining the others within their groups can expose the error. The [proof](https://github.com/Grativy6/lean-peaches/blob/fc89f8bb0242d0049dea31a685fc991cead780ac/examples/remainders/Uncertain.lean) explains why this handles even large families. Searching for a minimum selection can still be costly.

@@ -140,6 +140,11 @@ def counterexample(values, available, chosen, gone, units):
     eliminated = units.together(gone, available)
     keep = chosen & ~eliminated
     full = available & ~eliminated
+    return {"withdraw":sorted(units.names(gone)), **contrast(values,full,keep)}
+
+
+def contrast(values, full, keep):
+    """Distinguish a known failing sublist from its remaining originals."""
     short = summarize(values[i-1] for i in positions(keep))
     if short is None:
         modulus = 1
@@ -152,7 +157,7 @@ def counterexample(values, available, chosen, gone, units):
     b = comparison(values, full, modulus)["status"]
     if a == b:
         raise RuntimeError("Failed to reproduce the reported difference")
-    return {"withdraw":sorted(units.names(gone)), "modulus":modulus, "selection":a, "full":b}
+    return {"modulus":modulus, "selection":a, "full":b}
 
 
 def groups(values, travel, work):

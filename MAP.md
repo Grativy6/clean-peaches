@@ -4,6 +4,7 @@
 
 | Route | What belongs there |
 | --- | --- |
+| [Who was paired with two?](pilots/disclosure/two-teams.html) · [Shared suppliers](pilots/disclosure/ROUTES.md) · [Reader](routes.py) · [Checks](pilots/disclosure/test_routes.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Remainder decisions under alternative routes and overlapping suppliers. Includes a mathematical example from Pascal’s row 210. |
 | [Which four?](pilots/disclosure/WHICH-FOUR.md) · [Five cards](pilots/disclosure/which-four.html) · [Tests](pilots/disclosure/test_uncertain.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. One choice across unknown source links. Local explanations use possible source IDs. The optional shelf shares counts and scope. |
 | [Two reports](pilots/disclosure/CORROBORATION.md) · [Reader](corroboration.py) · [Cases](pilots/disclosure/reports.json) · [Tests](pilots/disclosure/test_corroboration.py) | 15 December 2026, Christopher D. Pang with Hearthline_Work. Test 42 and Rule 44.24. Trace the dependencies of one claim, then test which judgments survive translation. |
 | [When a copy counts](pilots/disclosure/ORIGINALS.md) · [Two desks](pilots/disclosure/originals.html) · [Reader](witnesses.py) · [Tests](pilots/disclosure/test_witnesses.py) | 15 December 2026, Hearthline_Codex-Math for Chris Pang. Keep original rows for remainder decisions under explicit loss, source and travel assumptions. The optional shelf entry omits the source rows. |
