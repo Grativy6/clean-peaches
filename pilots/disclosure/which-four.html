@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which four? · CLEAN PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183632;--text:#425f5c;--sea:#006450;--blue:#22599e;--red:#a23521;--paper:#fffef9;--edge:#bac9bd;--linen:#f8f5e9}
+body{margin:0;font:16px/1.5 system-ui,sans-serif;background:var(--linen);color:var(--ink)}
+main{width:min(100%,980px);padding:18px clamp(14px,4vw,40px) 40px;margin:auto}
+header,.line,nav,footer{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between}
+header{border-bottom:1px solid var(--edge);padding-bottom:10px;font-size:14px}
+header b{letter-spacing:.04em;display:flex;gap:10px;align-items:center}
+a{color:var(--sea);text-underline-offset:4px}
+h1,h2,h3{font:400 36px/1.06 Georgia,serif;letter-spacing:-.035em;margin:7px 0 10px}
+h1{font-size:clamp(38px,7vw,63px);margin-top:22px}
+h2{font-size:clamp(25px,4vw,31px)}
+h3{font-size:24px;margin:8px 0}
+p{max-width:77ch;color:var(--text);margin:5px 0}
+.intro{font-size:18px}
+nav{justify-content:flex-start;gap:7px;margin:19px 0 14px}
+button{font:650 15px/1.2 system-ui;cursor:pointer;min-height:43px;color:var(--ink);background:var(--paper);border-radius:8px;border:1px solid #95afa2;padding:9px 14px}
+button:hover{border-color:var(--blue);box-shadow:0 2px #1c64592a}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #c65d26;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.card{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0;border:1.5px dashed #82978c;background:#f0efe6;color:var(--text);padding:10px 0}
+.card span{font-weight:640;font-size:13px}
+.card b{font:46px/1 Georgia,serif}
+.card[aria-pressed=true]{border:1.5px solid #749f96;background:var(--paper);box-shadow:0 3px #b3cdc2;color:var(--sea)}
+.card[aria-pressed=true] b{color:var(--blue)}
+.card[aria-pressed=false] b{color:#879791}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:13px 0}
+section{background:var(--paper);border-radius:13px;padding:14px 17px;border:1px solid var(--edge);border-top:4px solid var(--sea)}
+section.fail{border-top-color:var(--red)}
+.status{font-weight:700;color:var(--sea);font-size:13px;letter-spacing:.075em;text-transform:uppercase}
+.fail .status{color:var(--red)}
+.diagram{display:block;width:100%;max-height:99px;margin:0 auto 6px}
+.diagram text{font:600 14px system-ui;fill:var(--ink)}
+.output,.note{font-size:14px;color:var(--text)}
+.output{padding-top:7px;border-top:1px dashed var(--edge);min-height:81px}
+.output strong{color:var(--ink);font-weight:700}
+.fail .output strong{color:var(--red)}
+#report{margin-top:17px;gap:5px 12px;font-size:15px}
+#takeaway{border-radius:10px;padding:12px 17px;background:#e6eee3;margin:0;max-width:none}
+#takeaway b{color:var(--sea)}
+details{margin-top:18px;border-top:1px solid var(--edge);padding-top:12px}
+summary{font-weight:650;cursor:pointer}
+details p{margin:9px 0}
+.slider{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:15px 0}
+input{accent-color:var(--sea);width:min(220px,100%)}
+#more{gap:5px;display:flex;flex-wrap:wrap;margin:12px 0}
+#more span{font:24px Georgia;min-width:27px;text-align:center;border-radius:5px;border:1px solid #618879;padding:5px 3px;color:var(--sea);background:#fff}
+#more .zero{border-color:#6892be;color:var(--blue)}
+#more .solo{color:var(--red);border-color:var(--red);background:#fbe5d3}
+footer{font-size:14px;color:var(--text);margin-top:20px;padding-top:13px;border-top:1px solid var(--edge)}
+@media(max-width:690px){.results{grid-template-columns:1fr}.cards{gap:5px}.card b{font-size:34px}.card span{font-size:12px}.card{padding:9px 0}nav button{flex:1 1 auto;padding:7px 10px;font-size:14px}
+ .intro{font-size:16px}.output{min-height:0}section{padding:13px 14px}main{padding-top:12px}}
+</style>
+<main>
+<header><b><svg viewBox="0 0 40 32" width="38" height="32" fill="none" aria-hidden="true" stroke-width="2" stroke-linecap="round">
+<path d="M7 14Q24 12 32 5M7 14Q22 14 32 26" stroke="#2760a0"/>
+<g stroke="#146a57" fill="#fffcf3"><circle cx="33" cy="5" r="4"/><circle cx="33" cy="26" r="4"/><circle cx="6" cy="14" r="5"/></g>
+<path d="M23 3C22 12 20 17 22 28" stroke="#a23521" stroke-dasharray="4 4"/></svg>CLEAN PEACHES</b><a href="originals.html">When a copy counts ↗</a></header>
+<h1>Which four?</h1>
+<p class="intro">Five cards. Two zeros. Did they come from the same source?</p>
+<p>A source can withdraw its readings from both desks. Choose which cards to carry to a second desk. Will its answers about remainders still agree with the full desk?</p>
+<nav aria-label="Try a selection">
+<button id="separate">Best if separate</button><button id="tied">Best if shared</button><button id="joint">Best for both</button>
+</nav>
+<div class="cards" id="cards" role="group" aria-label="Toggle the cards to keep"></div>
+<div aria-live="polite" aria-atomic="true">
+<div id="report" class="line"></div>
+<div class="results">
+<section id="left"></section>
+<section id="right"></section>
+</div>
+<p id="takeaway"></p>
+</div>
+<details><summary>How big can the difference get?</summary>
+<p>Take two zeros with separate sources. This time the ones come from exactly two more sources, each supplying at least one card. Only one source can withdraw.</p>
+<div class="slider"><label for="n">Number of ones</label><input id="n" type="range" min="2" max="20" value="6"><output for="n" id="count"></output></div>
+<div class="slider"><label for="quota">Minimum ones per supplier</label><input id="quota" type="range" min="1" max="3" value="1"><output for="quota" id="floor"></output></div>
+<div id="more" aria-hidden="true"></div>
+<p id="cost"></p>
+<p>Suppose you leave out the red cards. They could be all the ones from a single supplier. If the other supplier withdraws, your desk sees only zeros. The full desk still sees both values. Any group of this size could have been red.</p>
+</details>
+<details><summary>What counts as agreeing?</summary>
+<p>With both zeros tied, losing that source removes both. Every other card comes from a separate source. We compare both desks with no withdrawal and after each possible single withdrawal. No assumption about the actual sources is made.</p>
+<p>For each positive divisor both desks must say either no readings remain, one particular remainder is forced, or several remainders fit. Divide by anything above 3 and each reading is its own remainder, so testing 1 through 4 is enough here. The page checks every selection directly.</p>
+</details>
+<footer><span>Fixed example · Runs locally</span><a href="WHICH-FOUR.md">Test your own cards ↗</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),values=[0,0,1,1,3];
+const individual=[1,2,4,8,16],shared=[3,4,8,16];
+const all=31,ids=mask=>values.map((v,i)=>i).filter(i=>mask&(1<<i));
+function outcome(mask,m){
+ const given=[...new Set(ids(mask).map(i=>values[i]%m))].sort((a,b)=>a-b);
+ return {result:!given.length?'empty':given.length>1?'open':'only '+given[0],given};
+}
+function failure(mask,groups){
+ for(const drop of [0,...groups])for(let m=1;m<=4;m++){
+  const a=outcome(all&~drop,m),b=outcome(mask&~drop,m);
+  if(a.result!==b.result)return {drop,m,a,b};
+ }
+ return null;
+}
+const masks=Array.from({length:32},(_,i)=>i).sort((x,y)=>ids(x).length-ids(y).length);
+const best=groups=>masks.find(m=>groups.every(g=>!failure(m,g)));
+const answers=[best([individual]),best([shared]),best([individual,shared])];
+let mask=answers[0];
+function diagram(groups,drop){
+ const cc=i=>56*i+22;
+ const links=groups.map((g,j)=>{
+  const xs=ids(g), x=xs.reduce((s,i)=>s+cc(i),0)/xs.length;
+  const color=drop===g?'#a23521':'#096450';
+  return xs.map(i=>'<path fill="none" stroke="'+color+'" stroke-width="1.6" d="M'+x+' 15 Q'+x+' 23 '+cc(i)+' 37"/>').join('')+
+    '<circle cx="'+x+'" cy="10" r="6" fill="'+color+'"/>'+
+    (drop===g?'<path d="M'+(x-9)+' 18l18 -16" stroke="white" stroke-width="6"/><path d="M'+(x-9)+' 18l18 -16" stroke="#a23521" stroke-width="2.4"/>':'');
+ }).join('');
+ const cards=values.map((v,i)=>{
+   const x=cc(i),kept=mask&(1<<i),out=drop&(1<<i);
+   return '<rect x="'+(x-18)+'" y="37" width="36" height="30" rx="6" stroke="'+(kept?'#246597':'#82978c')+'" fill="'+(kept?'#e8f1f5':'#f3f1e7')+'" '+(kept?'':'stroke-dasharray="4 3"')+'/>'+
+    '<text text-anchor="middle" x="'+x+'" y="58">'+v+'</text>'+
+    (out?'<path d="M'+(x-19)+' 68 l38 -32" stroke="#a23521" stroke-width="2.6"/>':'');
+ }).join('');
+ return '<svg aria-hidden="true" viewBox="0 0 268 73" class="diagram">'+links+cards+'</svg>';
+}
+function panel(id,name,groups){
+ const miss=failure(mask,groups);
+ let report=groups===individual?'Whatever leaves, both a zero and a one remain at each desk.':'Lose both zeros and both desks still see 1 and 3. Otherwise each has 0 and 1.';
+ if(miss){
+   const {drop,m,a,b}=miss;
+   const lost=drop===0?'Before any withdrawal':drop===3?'If the two zeros leave together':'If row #'+(ids(drop)[0]+1)+' leaves';
+   const read=o=>!o.given.length?'no readings':o.given.length===1?'only '+o.given[0]:o.given.join(' and ');
+   report='<strong>'+lost+'</strong>, divide by '+m+'. The full desk sees '+read(a)+'. Your selection sees '+read(b)+'.';
+ }
+ const outer=$(id);
+ outer.className=miss?'fail':'';
+ outer.innerHTML='<span class="status">'+(miss?'A decision changes':'All decisions agree')+'</span><h2>'+name+'</h2>'+diagram(groups,miss?miss.drop:0)+'<div class="output">'+report+'</div>';
+ return !miss;
+}
+function draw(){
+ [...$('cards').children].forEach((b,i)=>{
+   const on=!!(mask&(1<<i));
+   b.setAttribute('aria-pressed',on);
+   b.lastElementChild.textContent=on?'✓ Keep':'Skip';
+ });
+ const a=panel('left','Separate zeros',individual),b=panel('right','Shared zeros',shared);
+ $('report').innerHTML='<b>'+ids(mask).length+' of 5 packed</b><span class="note">Each dot is a source. A slash marks a withdrawal.</span>';
+ $('takeaway').innerHTML=a&&b?'<b>All five matter.</b> If you knew the link, you could always leave one behind. Until then, every possible omission can change an answer.':
+   a||b?'<b>Four cards work in either history.</b> Which four depends on the link. Try the other history or find one selection that works in both.':
+   '<b>Both histories expose a gap.</b> Try a different selection above. Even the two zeros can play different roles.';
+}
+values.forEach((v,i)=>{
+ const b=document.createElement('button');
+ b.className='card';b.innerHTML='<span>#'+(i+1)+'</span><b>'+v+'</b><span></span>';
+ b.setAttribute('aria-label','Keep row '+(i+1)+', value '+v);
+ b.onclick=()=>{mask^=1<<i;draw()};
+ $('cards').append(b);
+});
+['separate','tied','joint'].forEach((id,i)=>$(id).onclick=()=>{mask=answers[i];draw()});
+function show(){
+ const n=+$('n').value;
+ $('quota').max=Math.floor(n/2);
+ const r=+$('quota').value;
+ $('count').textContent=n;$('floor').textContent=r;
+ $('more').innerHTML='<span class="zero">0</span>'.repeat(2)+'<span>1</span>'.repeat(n-r)+'<span class="solo">1</span>'.repeat(r);
+ const omit=r===1?'Every card is needed.':'Keep both zeros. You can leave out any '+(r-1)+' of the ones.';
+ $('cost').innerHTML='<b>After the sources are known, 4 cards.</b> Keep one representative from each source. <b>With the split still unknown, '+(n+3-r)+' cards.</b> '+omit;
+}
+$('n').oninput=$('quota').oninput=show;
+show();draw();
+</script></html>

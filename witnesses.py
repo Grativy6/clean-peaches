@@ -97,15 +97,18 @@ def constraints(values, work):
     return sorted(masks - {0})
 
 
-def choose(eligible, needs, units, work):
+def choose(eligible, needs, work):
     """Include forced IDs, then search by size with input order as tie-break."""
     must = 0
-    for m, need in needs:
+    for m, need, _ in needs:
         if (m & eligible).bit_count() == need:
             must |= m & eligible
-    left = [(m & ~units.together(m & must,m), need - units.count(m & must))
-            for m, need in needs]
-    left = sorted(((m, n) for m, n in left if n > 0), key=lambda item: -item[1])
+    left = []
+    for m, need, units in needs:
+        n = need - units.count(m & must)
+        if n > 0:
+            left.append((m & ~units.together(m & must,m), n, units))
+    left.sort(key=lambda item: -item[1])
     if not left:
         return must
     pool = list(positions(eligible ^ must))
@@ -114,7 +117,7 @@ def choose(eligible, needs, units, work):
         for extra in combinations(pool, n):
             work.charge(1 + n + len(left))
             added = sum(1 << (i-1) for i in extra)
-            if all(units.count(m & added) >= need for m, need in left):
+            if all(u.count(m & added) >= need for m, need, u in left):
                 return must | added
     raise RuntimeError("The permitted rows passed but no selection was found")
 
@@ -174,13 +177,44 @@ def groups(values, travel, work):
         yield (paid,stop), cell, sum(1<<i for i in indices), masks
 
 
-def pin(rows, line, sources):
-    return digest({"profile":"clean-peaches.originals/1", "rows":rows, "sources":sources,
-                   "scope":"line" if line else "fixed"})
+def pin(rows, line, sources, may_share=None):
+    data = {"profile":"clean-peaches.originals/1", "rows":rows, "sources":sources,
+            "scope":"line" if line else "fixed"}
+    if may_share is not None:
+        data["may_share"] = may_share
+    return digest(data)
+
+
+def partitions(sources, may_share, n, work):
+    """Fine labels always leave together. They may share a parent only
+    within a declared group. Unrelated labels may even carry equal values."""
+    fine = Units(sources,n,work)
+    if may_share is None:
+        return fine, fine
+    broad = Units(may_share,n,work)
+    if sources is not None:
+        parent = {}
+        for atom, family in zip(sources,may_share,strict=True):
+            if parent.setdefault(atom,family) != family:
+                raise ValueError("A known source cannot span two possible groups")
+    return fine, broad
+
+
+def isolate(fine, broad, missing, work):
+    """One permitted partition exposing a failure. Keep the nominated
+    dissenter separate from the labels being withdrawn."""
+    i = next(positions(missing))
+    isolated = fine.together(1<<(i-1), (1<<len(broad.labels))-1)
+    labels = list(broad.labels)
+    work.charge(len(labels))
+    new = max(labels)+1
+    for j in positions(isolated):
+        labels[j-1] = new
+    return Units(labels,len(labels),work)
 
 
 def solve(values, loss=0, *, allow=None, check=None, moduli=(), limit=DEFAULT_LIMIT, line=False,
-          sources=None):
+          sources=None, may_share=None):
     """All rows are visible locally. 'allow' only restricts output candidates."""
     source = values
     travel = None
@@ -201,7 +235,7 @@ def solve(values, loss=0, *, allow=None, check=None, moduli=(), limit=DEFAULT_LI
     n = len(values)
     work = Work(limit)
     work.charge(n)
-    units = Units(sources,n,work)
+    fine, broad = partitions(sources,may_share,n,work)
     ids = check if check is not None else allow
     eligible = (1 << n)-1 if ids is None else mask_of(ids, n)
     # First test the entire eligible selection. If it fails, every subset
@@ -212,25 +246,39 @@ def solve(values, loss=0, *, allow=None, check=None, moduli=(), limit=DEFAULT_LI
         earlier = full ^ cell
         demands = []
         for mask in tests:
-            need = min(loss + 1, units.count(mask))
+            # If all possible groups fit inside the loss allowance, any
+            # missed fine source could be isolated. Otherwise k+1 different
+            # groups already ensure a survivor. See Uncertain.two_prices.
+            count = broad.count(mask)
+            units = fine if count <= loss else broad
+            need = units.count(mask) if count <= loss else loss + 1
             hit = mask & eligible
-            size = units.count(hit)
-            if size < need and (failure is None or size < failure[0]):
-                failure = (size,hit,full,point)
+            if units.count(hit) < need:
+                price = broad.count(hit)
+                if failure is None or price < failure[0]:
+                    failure = (price,hit,full,point,mask)
+                continue
             credit = mask & earlier
             rest = need - units.count(credit)
             if rest > 0:
                 # A source present at two prices counts once for this test.
-                demands.append(((mask & cell) & ~units.together(credit,mask & cell),rest))
+                demands.append(((mask & cell) & ~units.together(credit,mask & cell),rest,units))
         tasks.append((cell,demands))
-    result = {"values_sha256":pin(source,line,sources), "loss":loss, "input_count":n,
-              "scope":"line" if line else "fixed", "unit":"row" if sources is None else "source",
+    result = {"values_sha256":pin(source,line,sources,may_share), "loss":loss, "input_count":n,
+              "scope":"line" if line else "fixed", "unit":"row" if broad.labels is None else "source",
               "mode":"check" if check is not None else "search",
               "eligible":list(positions(eligible)), "authorization":"not evaluated",
               "source_verified":False, "proof_replayed":False}
+    if may_share is not None:
+        result["linkage"] = "all permitted partitions"
     if failure is not None:
-        _, gone, full, point = failure
-        example = counterexample(values, full, eligible & full, gone, units)
+        _, gone, full, point, mask = failure
+        model = broad
+        if may_share is not None and broad.count(gone)==broad.count(mask):
+            model = isolate(fine,broad,mask & ~fine.together(gone,mask),work)
+        example = counterexample(values, full, eligible & full, gone, model)
+        if may_share is not None:
+            example["possible_sources"] = model.labels
         if point is not None:
             example.update(budget=point[0], destination=point[1])
         result.update(status="insufficient", counterexample=example)
@@ -239,7 +287,7 @@ def solve(values, loss=0, *, allow=None, check=None, moduli=(), limit=DEFAULT_LI
         if check is None:
             chosen = 0
             for cell, demands in tasks:
-                chosen |= choose(eligible & cell, demands, units, work)
+                chosen |= choose(eligible & cell, demands, work)
         work.charge(chosen.bit_count()*len(moduli))
         result.update(status="sufficient" if check is not None else "minimum",
                       rows=list(positions(chosen)),
@@ -257,6 +305,8 @@ def describe(r):
         e = r["counterexample"]
         lead = "No allowed selection works." if r["mode"]=="search" else "This selection fails."
         where = f" Stop {e['destination']}, budget {e['budget']}." if "budget" in e else ""
+        if "possible_sources" in e:
+            where += " One possible grouping in row order is " + wire(e["possible_sources"]) + "."
         remove = (f"Withdraw {r['unit']} IDs {row_text(e['withdraw'])}." if e['withdraw']
                   else "No withdrawal needed.")
         words = {"determined":"one answer","open":"several answers","no_fit":"no readings"}
@@ -264,6 +314,8 @@ def describe(r):
                 f"{words[e['selection']]} and the remaining full list gives {words[e['full']]}.")
     lead = "Minimum" if r["status"] == "minimum" else "Sufficient"
     where = " at every stop and budget" if r["scope"]=="line" else ""
+    if "linkage" in r:
+        where += " across all permitted source groupings"
     unit = r["unit"] + (" withdrawals" if r["loss"] != 1 else " withdrawal")
     lines = [f"{lead}{where} for up to {r['loss']} {unit} · rows {row_text(r['rows'])}"]
     for item in r["current"]:
@@ -286,6 +338,9 @@ def chapter(r):
     if "rows" in r:
         answer += " · " + str(len(r["rows"]))
     where = "Every integer stop and budget." if r["scope"]=="line" else "One fixed reading."
+    if "linkage" in r:
+        report["linkage"] = r["linkage"]
+        where += " One selection must work across the permitted source groupings."
     entry = {"key":"originals.check", "source":"witnesses.py", "report":report,
              "question":"Can original rows preserve all remainder decisions after withdrawals?",
              "given":f"One local list of {r['input_count']} observations. Withdrawal unit is a {r['unit']}. Limit {r['loss']}. "
@@ -308,6 +363,8 @@ def main():
     group.add_argument("--allow",type=int,nargs="*",help="Limit the search to these one-based row numbers")
     group.add_argument("--check",type=int,nargs="*",help="Test these row numbers without optimizing")
     p.add_argument("--sources",type=int,nargs="+",help="One local integer label per row. Matching labels leave together")
+    p.add_argument("--may-share",type=int,nargs="+",
+                   help="One group number per row. Test every way of splitting each group, keeping known sources intact")
     p.add_argument("--expect",help="Expected digest of the ordered input including any source labels")
     p.add_argument("--mod",type=int,nargs="+",help="Show original witnesses before losses")
     p.add_argument("--limit",type=int,default=DEFAULT_LIMIT,help="Search work limit")
@@ -317,12 +374,13 @@ def main():
     args = p.parse_args()
     try:
         values = json.loads(sys.stdin.buffer.read().decode("utf-8-sig")) if args.stdin or args.line else args.values
-        if args.expect is not None and args.expect != pin(values,args.line,args.sources):
+        if args.expect is not None and args.expect != pin(values,args.line,args.sources,args.may_share):
             raise ValueError("Expected a different ordered list")
         if args.mod and (args.chapter or args.record):
             raise ValueError("Use --mod on the local result only")
         result = solve(values,args.loss,allow=args.allow,check=args.check,
-                       moduli=args.mod or (),limit=args.limit,line=args.line,sources=args.sources)
+                       moduli=args.mod or (),limit=args.limit,line=args.line,sources=args.sources,
+                       may_share=args.may_share)
         if args.chapter or args.record:
             index = chapter(result)
             text = wire(record(index,"originals.json") if args.record else index)
