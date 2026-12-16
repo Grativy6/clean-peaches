@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Still six · Pascal 118 · CLEAN PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#163932;--soft:#46635b;--green:#12614e;--pale:#e2e9df;--line:#c4cfc4;--warm:#b74118;--paper:#fcfbf4}
+body{margin:0;color:var(--ink);background:#f2f0e5;font:16px/1.5 system-ui,sans-serif}
+main{width:min(920px,100%);margin:auto;padding:18px clamp(12px,4vw,40px) 40px}
+header,.tools,.axis,.entry,.top,footer{display:flex;align-items:center;justify-content:space-between}
+header,footer{border-bottom:1px solid var(--line);font-size:13px;padding:5px 0 12px;gap:8px;flex-wrap:wrap}
+header b{letter-spacing:.1em}header span{color:var(--soft)}
+h1,h2{font:normal clamp(38px,6vw,60px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:23px 0 10px}
+h2{font-size:25px;margin:0}p{margin:6px 0;max-width:75ch;color:var(--soft)}
+b,strong{color:var(--ink)}
+section{margin:20px 0 14px;padding:clamp(12px,3vw,24px);background:var(--paper);border-radius:14px;border:1px solid var(--line)}
+output,.num,.entry{font-variant-numeric:tabular-nums}
+output{color:var(--warm);font-weight:700}
+.tools{gap:8px;flex-wrap:wrap;justify-content:flex-start;margin:8px 0 16px}
+button{min-height:40px;min-width:42px;background:none;color:var(--green);font:600 15px system-ui;border:1px solid #9aac9e;border-radius:8px;padding:5px 10px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid var(--warm);outline-offset:3px}
+input{width:100%;margin:6px 0 0;accent-color:var(--warm);height:28px;cursor:ew-resize}
+.axis,.entry{gap:9px}
+.key,.verdict{width:38px;flex-shrink:0;text-align:right;font:bold 16px/1.2 system-ui}
+.verdict{text-align:left;font-size:13px;color:var(--green)}
+.axis{font-size:12px;color:var(--soft);margin:0 0 8px}
+.axis div,.track{flex:1;position:relative}
+.axis span{width:38px}.axis div{display:flex;justify-content:space-between}
+.track{height:18px;background:var(--pale);display:flex;border-radius:3px;cursor:crosshair}
+.track i{flex:1;background:transparent;box-shadow:inset 1px 0 var(--paper)}
+.track .hit{background:var(--green)}
+.entry{margin:10px 0;line-height:1.2}
+.track .here{outline:2px solid var(--warm);background:#ffb47c;box-shadow:none;z-index:1}
+.track .here.hit{background:var(--warm)}
+.entry.no .verdict,.entry.no .key{color:#69766c}
+.result{margin:16px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.result strong{font:normal clamp(24px,4vw,34px)/1.3 Georgia,serif;letter-spacing:-.02em}
+.result p{min-height:1.6em}
+.result .num{color:var(--warm)}
+small{font-size:13px;color:var(--soft)}
+details{padding:10px 0}summary{color:var(--green);cursor:pointer;font-weight:650}
+a{color:var(--green);text-underline-offset:3px}
+footer{border:0;border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
+@media(max-width:480px){.tools{gap:5px}button{padding:5px 8px;min-width:36px}.entry,.axis{gap:6px}.entry .key,.entry .verdict,.axis span{width:30px}.key{font-size:14px}.track i{box-shadow:none}h2{font-size:21px}.top{align-items:baseline;flex-wrap:wrap;gap:6px}header{font-size:12px}}
+</style>
+<main>
+<header><b>CLEAN PEACHES</b><span>Pascal’s triangle　/　Row 118</span></header>
+<h1>Still six.</h1>
+<p>Five places on a shortest list of six primes are already spoken for. At three columns, <strong>seven primes</strong> could fill the last place. Allow one more column and only one can.</p>
+<p>Start with columns <b>59, 27 and 48</b>. The bars show where each of the seven primes divides a row entry. Try column <b>6</b>, then <b>37</b>.</p>
+<section>
+<div class="top"><h2><label for="column">Fourth column</label></h2><output id="picked" for="column">None</output></div>
+<input id="column" type="range" min="0" max="59" value="0" step="1">
+<div class="tools" id="presets"></div>
+<div class="axis"><span></span><div><b>1</b><b>15</b><b>30</b><b>45</b><b>59</b></div><span></span></div>
+<div id="bars" role="group" aria-label="Prime divisibility by column"></div>
+<small>Green bands show multiples. Orange marks your selection. Columns above 59 mirror these positions.</small>
+<div class="result" aria-live="polite">
+<strong>GCD　<span id="answer" class="num"></span></strong>
+<p id="message"></p>
+</div>
+</section>
+<details open><summary>What does one choice tell us?</summary>
+<p>A listed prime that divides every selected entry shows their greatest common divisor exceeds one. This page holds the first three entries fixed. A single panel can rule a prime out. Showing a list always works takes all allowed panels.</p>
+<p>The five fixed primes are <b>2, 3, 13, 23 and 59</b>. The <a href="SIX.md">worked argument</a> shows how the seven choices arise and why the later minimum must be unique.</p>
+</details>
+<details><summary>Can you read a prime with its name covered?</summary>
+<p>Start at the left. Find the first green band. Its first gap begins at a power of the prime. For 37 the gap starts at 37. For the longer bands, the gap is beyond the middle, on the reflected half.</p>
+</details>
+<footer><a href="SIX.md">Proof and pencil test</a><span>Exact integer arithmetic · Works offline</span></footer>
+</main>
+<script>
+const get = id => document.getElementById(id);
+const gcd = (x,y) => y ? gcd(y,x%y) : x;
+const c = [1n];
+for (let i=1; i<=59; ++i) c.push(c[i-1]*BigInt(119-i)/BigInt(i));
+const start = gcd(c[59],gcd(c[27],c[48]));
+const primes = [37,97,101,103,107,109,113];
+const range = get('column');
+let active = -1;
+const rows = primes.map(p => {
+  const e = document.createElement('div');
+  e.className = 'entry';
+  e.innerHTML = '<span class="key">'+p+'</span><div class="track" aria-hidden="true"></div><span class="verdict"></span>';
+  const t = e.querySelector('.track');
+  for (let i=1; i<=59; ++i) {
+    const x = document.createElement('i');
+    if (c[i] % BigInt(p) === 0n) x.className = 'hit';
+    x.title = 'Column '+i+' · '+(x.className?'divisible by ':'not divisible by ')+p;
+    x.addEventListener('click',()=>select(i));
+    t.append(x);
+  }
+  get('bars').append(e);
+  return {p,e,t};
+});
+for (const i of [0,1,6,8,22,37,45]) {
+  const b = document.createElement('button');
+  b.textContent = i || 'Just three';
+  b.dataset.index = i;
+  b.addEventListener('click',()=>select(i));
+  get('presets').append(b);
+}
+function select(i) {
+  range.value = i;
+  const value = i ? gcd(start,c[i]) : start;
+  get('answer').textContent = value.toLocaleString('en-US');
+  get('picked').textContent = i || 'None';
+  range.setAttribute('aria-valuetext',i ? 'Column '+i : 'No fourth column');
+  for (const b of get('presets').children) b.setAttribute('aria-pressed',Number(b.dataset.index)===i);
+  let kept = [];
+  for (const {p,e,t} of rows) {
+    const yes = value % BigInt(p) === 0n;
+    if (active>0) t.children[active-1].classList.remove('here');
+    if (i) t.children[i-1].classList.add('here');
+    e.classList.toggle('no',!yes);
+    e.querySelector('.verdict').textContent = yes ? 'Yes' : 'No';
+    if (yes) kept.push(p);
+  }
+  active = i;
+  get('message').textContent = value === 1n ? 'The gcd is one. This panel needs no common prime.'
+    : kept.length===1 ? 'Only '+kept[0]+' remains. Any working list for four columns must include it.'
+    : kept.length+' of the seven primes divide every entry in this panel.';
+}
+range.addEventListener('input',()=>select(Number(range.value)));
+select(0);
+</script>
+</html>
