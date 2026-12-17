@@ -4,6 +4,34 @@ CLEAN PEACHES helps a person and an AI leave work the next person can pick up. A
 
 **Ω-humility** means a record can carry a checked result alongside a question its evidence leaves open.
 
+## Did anyone check 17 twice?
+
+Desk A tests 2 and 3, the only possible prime divisors up to √17. Neither divides 17. Desk B also says **17 is prime**.
+
+Two reviewers sign the same judgment. **“Yes, we have a second matching check.”** Both signatures verify.
+
+Then you learn B read the answer from a ledger that quoted A. **What would you take back?**
+
+<details>
+<summary>Follow the two paths</summary>
+
+`A → trial division`<br>
+`B → ledger → A → trial division`
+
+Keep both reports and both signatures. Withdraw the claim of a second calculation. The paths meet at A.
+
+Now change just B's source. An independent divisor list earns **yes**. A missing source leaves it **open**. A separate calculation that disagrees earns **no** for a *matching* check.
+
+</details>
+
+**[Get the offline experiment](https://github.com/Grativy6/clean-peaches/archive/refs/heads/main.zip)** · Extract and open [`pilots/disclosure/seventeen.html`](pilots/disclosure/seventeen.html). Try all four histories. Change one signed byte. Nothing needs an account or a server.
+
+| Where to go | What you can check |
+| --- | --- |
+| [CLEAN PEACHES](pilots/disclosure/CORROBORATION.md) | Follow each report back to the calculation that supplied it. |
+| [Lean PEACHES](https://github.com/Grativy6/lean-peaches/blob/main/interop/SEVENTEEN.md) | See why a shared step settles the question. Replay all three projects together. |
+| [Book of PEACHES](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen) | Verify the two test signatures and inspect the exact judgment they preserve. |
+
 ## Try it in a browser
 
 **[One question in 108](pilots/disclosure/ladder.html)** Move 18 to 2, then to 64. One move breaks the guarantee. The other spends a saving. [Check the two slips](pilots/disclosure/LADDER.md).

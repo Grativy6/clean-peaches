@@ -6,12 +6,21 @@
 
 Keep both reports. Withdraw the claim that B supplied a second calculation. This is the part Christopher D. Pang asked to keep one layer above the original accounts in July’s Test 42. Rule 44.24 gives a simple example. If a ledger repeats a reviewer’s report, that reviewer cannot cite the ledger as a second witness. This December exercise with Hearthline_Work lets another reader test the rule.
 
+## The signed answer sheet
+
+[Save the single HTML file](seventeen.html) using **Download raw file** on GitHub, then open it in a browser. Pick B’s source and make your own call. **Check signatures** lets you change one byte of a claimed date and restore it. The changed stamp fails verification. Restoring it repairs the signature while the wrong judgment stays wrong.
+
+The [Book of PEACHES example](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen) contains two public test stamps on one sheet of decisions. The keys represent reviewers of the reports. Counting those keys tells you nothing about how many calculations the desks made. [Lean PEACHES](https://github.com/Grativy6/lean-peaches/blob/main/interop/SEVENTEEN.md) compares both declarations with the four computed rows. The only disagreement is `copy`.
+
+The page embeds the four cases and both stamps, checks their Ed25519 signatures and compares the declared file hash against the embedded bytes. Its small reader follows these four single-parent paths. It accepts no external stamp files. For other stamps use the Book’s Floor checker. If your browser lacks Ed25519, the paths still work and the signature check is marked unavailable.
+
 ## Try it
 
 From the repository root with Python 3.10 or later, run the following command. It reads a local file and uses the standard library.
 
 ~~~sh
 python3 -B corroboration.py pilots/disclosure/reports.json
+python3 -B pilots/disclosure/test_seventeen.py
 ~~~
 
 A checks the possible prime divisors 2 and 3. The four histories change what B reports and which information supplied that report.
