@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Did anyone check 17 twice? · CLEAN PEACHES</title>
+<style>
+*{box-sizing:border-box}
+:root{--ivory:#f8f6ed;--paper:#fffef8;--ink:#163f35;--dim:#50645d;--pine:#123f35;--green:#166041;--rust:#a13c16;--line:#ced6c8;--apricot:#ffbc8a;--pale:#dcf0de}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:1130px;margin:auto;padding:0 clamp(16px,4vw,52px)}
+a{color:var(--green);text-underline-offset:4px}
+button{font:inherit;color:inherit;border:1px solid transparent;background:transparent;cursor:pointer;min-height:44px;font-weight:650;padding:9px 15px;border-radius:12px}
+:focus-visible{outline:3px solid #d77426;outline-offset:3px}
+.flex,nav,.logo,.bar,.tabs,.keys{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+nav,.bar,.between{justify-content:space-between}
+nav{padding:17px 0;border-bottom:1px solid var(--line);font-size:14px}
+.logo{gap:9px;font-weight:820;text-decoration:none;letter-spacing:.09em;color:var(--ink)}
+nav .flex{gap:21px}
+h1,h2,h3,p{margin:0}
+h1,h2,.word{font:400 1em/1.06 Georgia,serif;letter-spacing:-.04em}
+h1{font-size:clamp(41px,6.2vw,76px);margin:28px 0 10px}
+em{color:var(--rust)}
+.intro{color:var(--dim);font-size:clamp(16px,2vw,19px);max-width:74ch}
+.tabs{margin:25px 0 13px;gap:8px;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{font-size:15px;background:var(--paper);border-color:#bdcbbc;display:flex;align-items:center;gap:11px;min-height:52px}
+.tabs button:hover{background:#edf2e9}
+.tabs [aria-pressed=true]{background:#ffdfc7;border-color:#b64b21;color:#813514;box-shadow:inset 0 -2px #b64b21}
+.tabs b{font:14px Georgia,serif;opacity:.85}
+.panels{display:grid;grid-template-columns:1.17fr 1fr;gap:15px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.3vw,28px);min-width:0}
+.trail{background:#103e35;color:var(--paper);border-color:var(--pine)}
+.tag{font-size:12px;font-weight:740;letter-spacing:.13em;text-transform:uppercase}
+.trail .tag{color:#b6e7d0}
+h2{font-size:clamp(29px,3.6vw,40px);margin:8px 0 11px}
+.trail p{color:#ecf7ef;font-size:16px}
+#paths{display:block;width:100%;max-height:205px;margin:12px 0 4px}
+.trail small{color:#c4e8d6;font-size:14px;display:block}
+.rule{border-top:1px solid var(--line);margin:17px 0}
+.row{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.word{font-size:37px;color:var(--rust)}
+.verdict h2{font-size:30px}
+.note{font-size:14px;color:var(--dim)}
+.answers{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:15px}
+.answers button{border:1px solid #95aa9c}
+.answers button:hover{background:#edf2e9}
+.answers [aria-pressed=true],.answers [aria-pressed=true]:hover{color:white;background:#145642;border-color:#145642}
+#replay{margin:16px 0 0;background:#e9f3e8;border-radius:12px;padding:14px}
+#replay[data-state=dispute]{background:#ffead9}
+#why{font-size:15px;padding-top:5px}
+#reveal{padding:7px 0 0;text-decoration:underline;text-underline-offset:4px;font-size:14px;color:var(--green)}
+#proof{margin-top:15px}
+summary{cursor:pointer;font-weight:650}
+summary::marker{color:var(--rust)}
+#proof summary{font-size:16px}
+#proof[open] summary{margin-bottom:14px}
+#verification{font-weight:680}
+[data-verification=valid]{color:var(--green)}
+[data-verification=failed]{color:var(--rust)}
+.keys{gap:8px;margin:14px 0}
+.keys span{background:#e7f3e8;color:var(--pine);padding:8px 12px;border-radius:10px;font-size:14px;font-weight:650}
+.keys [data-verification=failed]{background:#ffe3cf;color:#80351a}
+code{overflow-wrap:anywhere}
+#flip{border:1px solid #90aa95;font-size:15px}
+#flip:disabled{cursor:default;opacity:.6}
+summary+div{margin-top:10px}
+details p+p{margin-top:8px}
+table{width:100%;border-collapse:collapse;margin:12px 0 18px;text-align:left}
+td,th{padding:10px 5px;border-bottom:1px solid var(--line)}
+tr.error{background:#ffe6cf;color:#752d15}
+#all{margin:14px 0}
+footer{margin:24px auto 36px}
+footer .bar{border-top:1px solid var(--line);padding-top:18px;align-items:flex-start}
+footer a{font-weight:650}
+footer small{display:block;color:var(--dim);margin-top:3px}
+[hidden]{display:none!important}
+@media(max-width:830px){
+.panels{grid-template-columns:1fr}.tabs{grid-template-columns:1fr 1fr}.tabs button{padding:9px 11px;font-size:14px;min-height:46px;gap:7px}
+h1{margin-top:19px}.trail{padding-bottom:17px}.intro{line-height:1.38}#paths{max-width:490px;margin:auto}.panel{border-radius:17px}
+}
+@media(max-width:500px){
+nav{gap:10px;padding:12px 0}nav .flex{gap:12px;font-size:13px}.logo{font-size:13px}.logo svg{width:33px;height:33px}
+.tabs{margin:17px 0 10px;gap:7px}.tabs b{display:none}.tabs button{justify-content:center;padding-inline:4px}
+.trail p{font-size:15px}#paths{margin:7px 0}.trail small,.note{font-size:13px}.verdict h2{font-size:27px}
+.answers button{padding-inline:4px}.keys span{font-size:12px}.word{font-size:33px}
+table{font-size:14px}td,th{padding-inline:3px}footer .bar{display:grid}
+}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="PEACHES">
+<a class="logo" href="https://github.com/Grativy6/clean-peaches">
+<svg viewBox="0 0 48 48" width="42" height="42" aria-hidden="true">
+<rect width="48" height="48" rx="14" fill="#123f35"/>
+<path d="M23 14Q22 8 16 7M24 14Q25 4 37 6Q34 16 24 14" fill="#a6e8b0" stroke="#a6e8b0" stroke-width="1.8"/>
+<path d="M24 16C8 8 2 28 17 37Q21 39 24 42Q26 40 31 38C47 28 39 10 26 16Q34 22 27 32Q32 22 24 16" fill="#ffb57d"/>
+<path d="M14 22L23 31L33 22" stroke="#123f35" fill="none" stroke-width="1.7"/>
+<g fill="#fff7de" stroke="#123f35" stroke-width="1.6"><circle cx="14" cy="22" r="3.4"/><circle cx="33" cy="22" r="3.4"/><circle cx="23" cy="31" r="3.4"/></g>
+</svg>CLEAN PEACHES</a>
+<div class="flex"><a href="#proof">Check signatures</a><a href="#all">All four cases</a></div>
+</nav>
+</header>
+<main>
+<h1>Did anyone check <em>17 twice?</em></h1>
+<p class="intro">Two desks report whether 17 is prime. Two reviewers sign the same judgments about their work. One judgment is wrong. Can you find it?</p>
+<div class="tabs" aria-label="Choose a history" role="group">
+<button data-case="fresh"><b>01</b>Separate checks</button>
+<button data-case="dissent"><b>02</b>Disagreement</button>
+<button data-case="copy"><b>03</b>The ledger</button>
+<button data-case="missing"><b>04</b>Missing source</button>
+</div>
+<div class="panels">
+<section class="panel trail">
+<div class="tag">The reports</div>
+<h2 id="question">Is 17 prime?</h2>
+<p>A checked the only possible prime factors up to √17, namely 2 and 3. Neither divides 17.</p>
+<svg id="paths" viewBox="0 0 440 180" role="img" aria-label="Source trails"></svg>
+<p id="history"></p>
+<small id="guide"></small>
+</section>
+<section class="panel verdict" aria-labelledby="test">
+<span class="tag">The signed judgment</span>
+<h2 id="test">Is there a second matching check?</h2>
+<div class="row"><div><strong>Both reviewers signed</strong><div class="note" id="verification" role="status">Checking two signatures…</div></div><span class="word" id="judgment"></span></div>
+<div class="rule"></div>
+<strong>Your call</strong>
+<p class="note">Decide from the paths, then compare with the replay.</p>
+<div class="answers" role="group" aria-label="Your judgment">
+<button data-vote="yes">Yes</button><button data-vote="no">No</button><button data-vote="open">Open</button>
+</div>
+<div id="replay" aria-live="polite" hidden><strong id="result"></strong><p id="why"></p></div>
+<button id="reveal">Show the replay</button>
+</section>
+</div>
+<details class="panel" id="proof"><summary>What do the two signatures cover?</summary>
+<p>The reviewers signed the same answer sheet with two disposable test keys. The sheet identifies one exact file containing all four histories. The signatures stay the same when you switch rows.</p>
+<div class="keys" aria-live="polite"><span id="left">Left key</span><span id="right">Right key</span><button id="flip" disabled>Change one signed byte</button></div>
+<p id="byteNote" class="note"></p>
+<p class="note">This page checks these fixed examples locally with Ed25519 and SHA-256. The Book’s full checker also checks the Floor format. A key alone cannot identify a person or confirm that a report is true.</p>
+<details><summary>Inspect the signed decisions and file digest</summary><div><code id="digest"></code><p id="claims"></p></div></details>
+</details>
+<details class="panel" id="all"><summary>Compare all four histories</summary>
+<table><thead><tr><th>History</th><th>Signed</th><th>Replay</th></tr></thead><tbody id="rows"></tbody></table>
+<p>17 is prime in every row. The changing answer is about the evidence for a second matching check. Keep both reports, even when the second quotes the first.</p>
+</details>
+<noscript>This experiment needs JavaScript. You can also read the four cases in the linked guide below.</noscript>
+</main>
+<footer><div class="bar">
+<div><a href="https://github.com/Grativy6/clean-peaches/blob/main/pilots/disclosure/CORROBORATION.md">CLEAN PEACHES ↗</a><small>Trace the reports</small></div>
+<div><a href="https://github.com/Grativy6/lean-peaches/tree/main/examples/two-readings">Lean PEACHES ↗</a><small>Prove the rule</small></div>
+<div><a href="https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen">Book of PEACHES ↗</a><small>Inspect the signed sheet</small></div>
+</div></footer>
+<script type="application/json" id="sheet">
+{
+  "reports": "{\n  \"question\": \"Is 17 prime?\",\n  \"cases\": [\n    {\n      \"id\": \"fresh\", \"A\": \"yes\", \"B\": \"yes\",\n      \"roots\": [\"trial\", \"list\"],\n      \"parents\": {\"A\": [\"trial\"], \"B\": [\"list\"]}\n    },\n    {\n      \"id\": \"dissent\", \"A\": \"yes\", \"B\": \"no\",\n      \"roots\": [\"trial\", \"other\"],\n      \"parents\": {\"A\": [\"trial\"], \"B\": [\"other\"]}\n    },\n    {\n      \"id\": \"copy\", \"A\": \"yes\", \"B\": \"yes\",\n      \"roots\": [\"trial\"],\n      \"parents\": {\"A\": [\"trial\"], \"B\": [\"ledger\"], \"ledger\": [\"A\"]}\n    },\n    {\n      \"id\": \"missing\", \"A\": \"yes\", \"B\": \"yes\",\n      \"roots\": [\"trial\"],\n      \"parents\": {\"A\": [\"trial\"], \"B\": [\"unknown\"]}\n    }\n  ]\n}\n",
+  "stamps": [
+    {
+      "claimed_at": "2000-01-01T00:00:00Z",
+      "declaration": {
+        "bytes": "eyJhcnRpZmFjdCI6InNoYTI1Njo1MzVmYjUzMDk2Y2IwZjdiZDgxM2Y4OGFiMTYxYTM4MjMwMTI4MjA4YmE4MWFiN2JmMDNjZWQ0N2ZkMDcxNjBiIiwiY2xhaW0iOiJEbyB0aGUgdHdvIHJlcG9ydHMgZG9jdW1lbnQgYSBzZWNvbmQgbWF0Y2hpbmcgY2hlY2s_IiwiZGVjaXNpb25zIjp7ImNvcHkiOiJ5ZXMiLCJkaXNzZW50Ijoibm8iLCJmcmVzaCI6InllcyIsIm1pc3NpbmciOiJvcGVuIn0sInBlcm1pc3Npb25zIjp7fSwicHJvZmlsZSI6ImNsZWFuLXBlYWNoZXMud29ya2luZy10ZXJtcy8xIiwidGFzayI6IkNsYXNzaWZ5IGVhY2ggY2FzZSBpbiB0aGUgc3ludGhldGljIGV4cGVyaW1lbnQgYWJvdXQgMTcuIn0",
+        "media_type": "application/json",
+        "sha256": "sha256:37d2dc4608de420e4dbb9be019e23c4fd91a223fb153eba44d24683074202dbc"
+      },
+      "floor": "peaches.floor/1",
+      "issuer": {
+        "issuer_id": "peaches:issuer:v1:57353f09d8f5e7ed61746250f028884a7017fc963c59e12437a87a2e5a7e63cb",
+        "key_type": "Ed25519",
+        "public_key": "cpPk7IsSRxUl0nCEo22PyfKXqeihknOS7N9pub2eoYI"
+      },
+      "nonce": "4Fj48g4D5mWR0QrO_IZD3Z_xkguE13Z36wlitBVkusA",
+      "rubric_id": null,
+      "schema": "peaches.floor.stamp/1",
+      "signature": {
+        "suite": "Ed25519",
+        "value": "JRMEynVh3hYbfzBVbTGVN8tObqf0nQrxT2uhcencdrJtcoye_uM41mMHRfp7t_mOhdshT6Re1orzsmeM2R6OCQ"
+      },
+      "stamp_id": "peaches:stamp:v1:c8b128e38a33ab5e48de82af742ba8f265649b154cb434382a6c26715103480d"
+    },
+    {
+      "claimed_at": "2000-01-01T00:00:00Z",
+      "declaration": {
+        "bytes": "eyJhcnRpZmFjdCI6InNoYTI1Njo1MzVmYjUzMDk2Y2IwZjdiZDgxM2Y4OGFiMTYxYTM4MjMwMTI4MjA4YmE4MWFiN2JmMDNjZWQ0N2ZkMDcxNjBiIiwiY2xhaW0iOiJEbyB0aGUgdHdvIHJlcG9ydHMgZG9jdW1lbnQgYSBzZWNvbmQgbWF0Y2hpbmcgY2hlY2s_IiwiZGVjaXNpb25zIjp7ImNvcHkiOiJ5ZXMiLCJkaXNzZW50Ijoibm8iLCJmcmVzaCI6InllcyIsIm1pc3NpbmciOiJvcGVuIn0sInBlcm1pc3Npb25zIjp7fSwicHJvZmlsZSI6ImNsZWFuLXBlYWNoZXMud29ya2luZy10ZXJtcy8xIiwidGFzayI6IkNsYXNzaWZ5IGVhY2ggY2FzZSBpbiB0aGUgc3ludGhldGljIGV4cGVyaW1lbnQgYWJvdXQgMTcuIn0",
+        "media_type": "application/json",
+        "sha256": "sha256:37d2dc4608de420e4dbb9be019e23c4fd91a223fb153eba44d24683074202dbc"
+      },
+      "floor": "peaches.floor/1",
+      "issuer": {
+        "issuer_id": "peaches:issuer:v1:4e2500858f02e3151cc1bd7a707bad02f14052e72d2458ccc11c073de5c237ee",
+        "key_type": "Ed25519",
+        "public_key": "4u4Vf2RpEcp8ie_xNQeXLATvvTXih6czKf-6AYDgYlE"
+      },
+      "nonce": "jf2uyIS7eThZiWEzb2CL7zdIf6G10KBANfpMcZ_igwY",
+      "rubric_id": null,
+      "schema": "peaches.floor.stamp/1",
+      "signature": {
+        "suite": "Ed25519",
+        "value": "326CeDKF51SMyHvHPbfL9XEtvhWadGQw1WeYYR2pZHatZKB0NySb7DDgpHjT4VD3mLrazMVvBs5XMPNTb5MjAQ"
+      },
+      "stamp_id": "peaches:stamp:v1:3d7b889fee3fed2c95c6d5710cfe3ef6f432f5fb72722274196d9893ecabe3ef"
+    }
+  ]
+}
+</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const write = (id,s) => { $(id).textContent = s; };
+const sheet = JSON.parse($("sheet").textContent);
+const reports = JSON.parse(sheet.reports);
+const decode = s => Uint8Array.from(atob(s.replaceAll("-","+").replaceAll("_","/")),c=>c.charCodeAt(0));
+const terms = sheet.stamps.map(s=>JSON.parse(new TextDecoder().decode(decode(s.declaration.bytes))));
+const signed = terms[0].decisions;
+const labels = {fresh:"Separate checks",dissent:"Disagreement",copy:"The ledger",missing:"Missing source"};
+const stories = {
+  fresh:"B independently listed the divisors of 17 and found only 1 and 17.",
+  dissent:"B used a separate calculation and reported that 17 was composite.",
+  copy:"B read the answer in a ledger. The ledger quoted A.",
+  missing:"B also answered yes. The record doesn’t say where B got the answer."
+};
+const why = {
+  fresh:"The two paths end at different calculations and the answers agree.",
+  dissent:"There are two calculations, but their answers differ. The question asks for a matching check.",
+  copy:"Follow B through the ledger and you reach A. Two reports lead to one calculation. Both reviewers missed that.",
+  missing:"B may have checked independently or quoted A. The missing link leaves both histories possible."
+};
+const cap = s => s[0].toUpperCase()+s.slice(1);
+function trail(c,start) {
+  // In these four cases each step has at most one parent.
+  const path = [];
+  for(let id=start; !path.includes(id); ){
+    path.push(id);
+    if(c.roots.includes(id)) return {path,closed:true};
+    if(!c.parents[id]) break;
+    if(c.parents[id].length!==1) throw Error("This example needs a single path.");
+    id=c.parents[id][0];
+  }
+  return {path,closed:false};
+}
+function replay(c) {
+  const a=trail(c,"A"), b=trail(c,"B");
+  const common=a.path.some(n=>b.path.includes(n));
+  return c.A!==c.B||common ? "no" : a.closed&&b.closed ? "yes" : "open";
+}
+function draw(c) {
+  const svg=$("paths");
+  svg.replaceChildren();
+  const attr=(tag,o,parent=svg)=>{
+    const el=document.createElementNS("http://www.w3.org/2000/svg",tag);
+    for(const [k,v] of Object.entries(o))el.setAttribute(k,v);
+    parent.append(el);
+    return el;
+  };
+  const marker=attr("marker",{id:"tip",markerWidth:8,markerHeight:8,refX:6,refY:3,orient:"auto"});
+  attr("path",{d:"M0,0 L6,3 L0,6Z",fill:"#99caba"},marker);
+  const line=(d,broken=false)=>attr("path",{d,fill:"none",stroke:"#99caba","stroke-width":2.6,
+    "marker-end":"url(#tip)","stroke-dasharray":broken?"6 6":"none"});
+  function box(x,y,w,label,kind) {
+    const empty=kind==="gap", color=kind==="shared"?"#ffbc8a":empty?"#103e35":"#caf0d6";
+    attr("rect",{x,y:y-24,width:w,height:48,rx:14,fill:color,
+      stroke:empty?"#dfefe4":color,"stroke-dasharray":empty?"6 5":"none","stroke-width":2});
+    attr("text",{x:x+w/2,y:y+6,"font-weight":700,"font-size":18,
+      fill:empty?"#f1f7f1":"#103e35","text-anchor":"middle"}).textContent=label;
+  }
+  const via=trail(c,"B").path;
+  const copy=via.includes("A");
+  svg.setAttribute("aria-label",["A","B"].map(k=>trail(c,k).path.join(" uses ")).join(". "));
+  line("M120 45 H262");
+  box(4,45,116,"A · "+cap(c.A),copy?"shared":"");
+  box(266,45,170,"Trial division",copy?"shared":"");
+  box(4,136,116,"B · "+cap(c.B));
+  const bStep=via[1];
+  line("M120 136 H262",bStep==="unknown");
+  box(266,136,170,({ledger:"Ledger",list:"Divisor list",unknown:"Unknown",other:"Other test"})[bStep],bStep==="unknown"?"gap":"");
+  if(copy)line("M350 111 C350 78 62 110 62 72");
+}
+let chosen;
+function select(id) {
+  chosen=reports.cases.find(c=>c.id===id);
+  for(const el of document.querySelectorAll("[data-case]"))el.setAttribute("aria-pressed",el.dataset.case===id);
+  for(const el of document.querySelectorAll("[data-vote]"))el.setAttribute("aria-pressed","false");
+  write("history",stories[id]);
+  write("guide","Follow each arrow back to its source.");
+  write("judgment",cap(signed[id]));
+  $("replay").hidden=true;
+  $("reveal").hidden=false;
+  draw(chosen);
+}
+function show(vote) {
+  const computed=replay(chosen);
+  const disagree=computed!==signed[chosen.id];
+  for(const el of document.querySelectorAll("[data-vote]"))el.setAttribute("aria-pressed",el.dataset.vote===vote);
+  const lead=vote?(vote===computed?"You got it. ":"Look again. "):"";
+  write("result",lead+"Replay · "+cap(computed)+(disagree?" — the signed judgment is wrong.":"."));
+  write("why",why[chosen.id]);
+  $("replay").dataset.state=disagree?"dispute":"match";
+  $("replay").hidden=false;
+  $("reveal").hidden=true;
+}
+for(const el of document.querySelectorAll("[data-case]"))el.onclick=()=>select(el.dataset.case);
+for(const el of document.querySelectorAll("[data-vote]"))el.onclick=()=>show(el.dataset.vote);
+$("reveal").onclick=()=>show(null);
+for(const c of reports.cases) {
+  const row=$("rows").insertRow();
+  if(signed[c.id]!==replay(c)) row.className="error";
+  for(const value of [labels[c.id],cap(signed[c.id]),cap(replay(c))])row.insertCell().textContent=value;
+}
+write("digest",terms[0].artifact);
+write("claims",reports.cases.map(c=>labels[c.id]+" · "+cap(signed[c.id])).join(" / "));
+for(const id of ["proof","all"])document.querySelector('a[href="#'+id+'"]').onclick=()=>{$(id).open=true;};
+select("fresh");
+
+// Verify only the two embedded fixtures. Their field names are sorted ASCII and
+// the bodies contain only objects, strings and null. No external stamps are read.
+const utf8=s=>new TextEncoder().encode(s);
+const hex=buf=>Array.from(new Uint8Array(buf),b=>b.toString(16).padStart(2,"0")).join("");
+const sha=async data=>"sha256:"+hex(await crypto.subtle.digest("SHA-256",data));
+async function verify(stamp,edit) {
+  const {signature,stamp_id,...body}=stamp;
+  if(edit)body.claimed_at="2000-01-02T00:00:00Z";
+  const bytes=utf8("PEACHES-STAMP-SIGNATURE-V1\0"+JSON.stringify(body));
+  const key=await crypto.subtle.importKey("raw",decode(body.issuer.public_key),"Ed25519",false,["verify"]);
+  return crypto.subtle.verify("Ed25519",key,decode(signature.value),bytes);
+}
+let edited=false;
+function badge(id,msg,state){write(id,msg);$(id).dataset.verification=state;}
+async function checkSignatures(){
+  $("flip").disabled=true;
+  try {
+    const [a,b]=sheet.stamps;
+    const digest=await sha(utf8(sheet.reports));
+    const same=a.declaration.bytes===b.declaration.bytes&&terms.every(t=>t.artifact===digest);
+    const distinct=a.issuer.public_key!==b.issuer.public_key;
+    const checks=await Promise.all(sheet.stamps.map((s,i)=>verify(s,edited&&i===0)));
+    const ok=checks.every(Boolean)&&same&&distinct;
+    checks.forEach((good,i)=>badge(i?"right":"left",(i?"Right":"Left")+(good?" · verified":" · failed"),good?"valid":"failed"));
+    badge("verification",ok?"2 signatures verified · same sheet":!same?"Sheet mismatch":!distinct?"Repeated key":"Signature check failed",ok?"valid":"failed");
+    write("byteNote",edited?"The left stamp’s date now says January 2 instead of January 1. That change breaks its signature. The reports and their paths are untouched.":"Change one digit of the left stamp’s claimed date in memory. The decisions and source paths will stay the same.");
+    write("flip",edited?"Restore the byte":"Change one signed byte");
+    $("flip").disabled=false;
+  }catch{
+    badge("verification","Signature check unavailable","unavailable");
+    write("byteNote","This browser could not verify Ed25519 here. You can still trace the reports. Use the Book link below for the full check.");
+  }
+}
+$("flip").onclick=()=>{edited=!edited;checkSignatures()};
+checkSignatures();
+</script>
+</body>
+</html>
