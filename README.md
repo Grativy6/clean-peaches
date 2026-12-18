@@ -32,6 +32,12 @@ Now change just B's source. An independent divisor list earns **yes**. A missing
 | [Lean PEACHES](https://github.com/Grativy6/lean-peaches/blob/main/interop/SEVENTEEN.md) | See why a shared step settles the question. Replay all three projects together. |
 | [Book of PEACHES](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen) | Verify the two test signatures and inspect the exact judgment they preserve. |
 
+## Which question was asked?
+
+Two teams receive **22, 64, 17, 54, 7, 47, 71, 797**. One repairs 22 to 24. The other keeps 22 and repairs 71 to 73. Both explanations fit real geometry. Can you answer the question in front of you before deciding which repair to trust?
+
+[Try the exercise](pilots/disclosure/which-question.html) offline from the extracted ZIP. Start with **Rival repairs** and move the cutoff from 23 to 24. [Run your own comparison](pilots/disclosure/WHICH-QUESTION.md) · [See the Lean proof](https://github.com/Grativy6/lean-peaches/tree/main/examples/handoff) · [Verify the signed questions](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/which-question).
+
 ## Try it in a browser
 
 **[One question in 108](pilots/disclosure/ladder.html)** Move 18 to 2, then to 64. One move breaks the guarantee. The other spends a saving. [Check the two slips](pilots/disclosure/LADDER.md).

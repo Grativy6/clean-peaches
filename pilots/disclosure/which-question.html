@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Which question was asked? · PEACHES</title>
+<style>
+:root{--ink:#153d39;--back:#faf5e9;--paper:#fffdf7;--rust:#903b20;--line:#d2d9cc;--soft:#f9e0cb;--muted:#465f56;--pine:#0b665a;--pale:#deefe5;--peach:#ffb681}
+*{box-sizing:border-box}
+body{background:var(--back);color:var(--ink);font:16px/1.48 system-ui,sans-serif;margin:0}
+main{width:min(94%,1100px);margin:auto;padding:14px 0 32px}
+header,footer,.line,nav,.range{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header,footer{padding:10px 0 17px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+footer{margin-top:24px;border-bottom:none;border-top:1px solid var(--line);padding:14px 0}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal clamp(39px,6.3vw,69px)/1.06 Georgia,serif;letter-spacing:-.04em}
+h1{margin:24px 0 12px}h1 i{color:var(--rust)}h2{font-size:30px}h3{font-size:25px}
+p{max-width:78ch}.lead{color:var(--muted);font-size:17px}
+.kicker{font:bold 11px/1.45 system-ui;letter-spacing:.135em;text-transform:uppercase;color:var(--rust)}
+button{cursor:pointer;min-height:44px;font:600 14px/1.2 system-ui;color:var(--ink);background:var(--paper);border-radius:10px;border:1px solid #a6baad;padding:9px 14px}
+button:hover{border-color:var(--rust)}button[aria-pressed="true"]{color:var(--paper);background:var(--pine);border-color:var(--pine)}
+:focus-visible{outline:3px solid #eb974e;outline-offset:2px}
+nav{gap:7px;justify-content:flex-start;margin:21px 0 14px}nav button{flex:auto}
+.packet{background:#123b38;color:#fffdf4;padding:20px 26px;border-radius:18px 18px 0 0}
+.packet .kicker{color:var(--peach)}.packet .line{gap:6px}#packet{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:7px;margin:15px 0}
+#packet span{background:#214e49;padding:8px 5px;text-align:center;font-size:13px;font-weight:600;border-radius:8px;color:#c3dfd8}
+#packet b{display:block;font:normal 28px/1.2 Georgia;color:#fff9e8}
+#packet span.variable{box-shadow:inset 0 -3px var(--peach)}#packet span.variable b{color:#ffbe90}
+.packet p{font-size:14px;color:#dcf0e7}
+.bound{border:1px solid var(--line);border-radius:0 0 18px 18px;padding:20px 26px;background:var(--paper)}
+.options{justify-content:flex-start;gap:8px}.options button{min-width:46px}.options .kicker{margin-right:6px}
+#bits{letter-spacing:.15em;font-size:19px;font-family:monospace;color:var(--ink);white-space:nowrap}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:14px 0 10px;font-size:15px}
+td,th{text-align:left;vertical-align:middle;padding:11px 8px;border-block:1px solid var(--line)}
+td:first-child,th:first-child{padding-left:0}th{color:var(--muted);font-size:13px;font-weight:600}
+td:last-child,th:last-child{padding-right:0;text-align:right}td:last-child{font-weight:600}
+td small{display:block;font-size:13px;color:var(--muted)}
+.hot{color:var(--rust);font-weight:600}
+.pass{color:var(--pine)}.lost{color:#606e66}
+#rationale,.note{font-size:14px;color:var(--muted);max-width:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:24px}
+.grid section{padding:5px 0}
+.answers{margin:12px 0 0}.answers .line{padding:9px 0;border-bottom:1px solid var(--line);gap:5px 10px;font-size:15px}
+.badge{padding:4px 11px;font-size:13px;font-weight:650;border-radius:7px;color:var(--pine);background:var(--pale)}
+.badge.unknown{background:var(--soft);color:var(--rust)}
+#limit{accent-color:var(--rust);min-width:0;flex:1;height:30px}
+#decision{display:inline-block;margin-top:14px}
+.formula{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+#label{font-size:18px;font-weight:650;white-space:nowrap}
+#explain{margin-top:9px;color:var(--muted);font-size:14px;min-height:42px}
+details{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+details p{font-size:15px;margin:8px 0}summary{cursor:pointer;font-weight:650}
+@media(max-width:760px){.grid{grid-template-columns:1fr;gap:12px}main{width:94%}.packet,.bound{padding:15px}#packet{grid-template-columns:repeat(4,1fr);gap:5px}#packet b{font-size:23px}
+nav{gap:5px}nav button{font-size:13px;flex-basis:30%;padding:8px 6px;min-height:53px}td{font-size:14px}td small{font-size:12px}.options .kicker{width:100%}header,footer{font-size:12px}.lead{font-size:15px}}
+@media(max-width:530px){table,tbody,tr,td{display:block;width:100%}thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}td{padding:2px 0;border:none}td:last-child{text-align:left}
+tr{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:3px}td small{font-size:12px}td:nth-child(3){grid-column:1/3}td:nth-child(2){text-align:right}td:nth-child(4){grid-column:1/3}
+td:nth-child(3)::before{content:"Label changes needed · ";color:var(--muted)}h2{font-size:27px}.options button{min-width:44px}
+.line{gap:6px} .answers .line{font-size:14px}#bits{font-size:16px}.range{gap:7px}}
+</style>
+</head><body>
+<main>
+<header><span class="kicker">CLEAN PEACHES · The handoff</span><span>Four axes · 17 marks</span></header>
+<h1>Which question <i>was asked?</i></h1>
+<p class="lead">Two rooms agree on the first seven measurements. Their eighth questions differ. One reading or one label bit may have changed. Keep the original record and see what each room can explain.</p>
+<nav id="scenarios" aria-label="Choose a handoff">
+<button data-n="0">1 · Rival repairs</button>
+<button data-n="1">2 · Same geometry</button>
+<button data-n="2">3 · Identical answers</button>
+</nav>
+<div class="packet">
+<div class="line"><span class="kicker">Received squares · unchanged</span><span id="rawHead"></span></div>
+<div id="packet"></div>
+<p id="story"></p>
+</div>
+<div class="bound">
+<div class="line">
+<div class="line options" id="switches" role="group" aria-label="How many vulnerable label bits travel?"><span class="kicker">Label bits sent</span><button data-b="0">0</button><button data-b="1">1</button><button data-b="2">2</button><button data-b="3">3</button></div>
+<div>Received label &nbsp; <b id="bits"></b></div>
+</div>
+<table><colgroup><col style="width:26%"><col style="width:27%"><col style="width:24%"><col style="width:23%"></colgroup>
+<thead><tr><th>Eighth question</th><th>Proposed repair</th><th>Label changes needed</th><th>Can it fit?</th></tr></thead>
+<tbody id="stories"></tbody></table>
+<p id="rationale"></p>
+</div>
+<div class="grid">
+<section aria-live="polite"><h2>What survives?</h2>
+<div class="answers">
+<div class="line"><span>Geometry</span><b class="badge" id="g"></b></div>
+<div class="line"><span>Eight original readings</span><b class="badge" id="m"></b></div>
+<div class="line"><span>Question used</span><b class="badge" id="b"></b></div>
+</div></section>
+<section>
+<h2>What can we conclude?</h2>
+<div class="formula"><label id="label" for="limit">AB² ≤ <span id="t"></span></label><div class="range" style="flex:1;min-width:145px"><span>20</span><input id="limit" type="range" min="20" max="26" step="1" value="23"><span>26</span></div></div>
+<b id="decision" class="badge" aria-live="polite"></b><p id="explain"></p>
+</section>
+</div>
+<details><summary>How the two questions differ</summary>
+<p>Keep one unmatched positive on A. On the Porch, park four pairs on A and compare ABBD with CCCC. On Dust, compare one A and seven B with three C and five D. The allocation differences are (1, 2, −4, 1) and (1, 7, −3, −5).</p>
+<p>Both decoders compare the first six squares against two geometric checks. Each viable repair comes from an actual Euclidean example. The label repeats 0 for the Porch or 1 for Dust. For the preset cases, changing the bit count reveals a longer prefix of the same tag. The question label travels separately from the eight numbers.</p>
+<p>Try the first case with no label. Move the cutoff from 23 to 24. The comparison becomes definite while the question stays unknown. A condition passing does not by itself supply anyone’s permission.</p>
+</details>
+<footer><span>Offline experiment · Exact integers</span><span>One possible change across all slots</span></footer>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const names=['AB','AC','AD','BC','BD','CD','P','Q'];
+const data=[
+ {packet:[22,64,17,54,7,47,71,797],tag:'000',story:'Either AB changed in transit, or the check P did. No answer key travels with the numbers.'},
+ {packet:[24,64,17,54,7,47,71,783],tag:'011',story:'One reading might be wrong, or the sender’s question might be different. Try one bit and then two.'},
+ {packet:[24,62,17,52,7,45,69,765],tag:'010',story:'Both questions give exactly 765 on a noncollapsed tetrahedron. We know every number. Do we know the question?'}
+];
+const layouts=['Porch','Dust'];
+const comparisons=['ABBD vs CCCC','1A + 7B vs 3C + 5D'];
+const H=[1,-1,-1,-1,-1,1,1,0];
+const K=[[2,-4,1,-8,2,-4,0,1],[7,-3,-5,-21,-35,15,0,1]];
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const equal=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+function candidate(raw,b,bits){
+  const u=dot(H,raw),v=dot(K[b],raw),m=raw.slice();
+  const idx=u||v?H.findIndex((x,i)=>x*v===K[b][i]*u):-1;
+  if(idx<0&&(u||v))throw Error('No valid one-change explanation');
+  if(idx>=0)m[idx]-=idx===7?v:H[idx]*u;
+  if(dot(H,m)||dot(K[b],m))throw Error('Bad restoration');
+  const missed=Array.from(bits).reduce((t,a)=>t+Number(Number(a)!==b),0);
+  const cost=Number(idx>=0)+missed;
+  return {b,m,idx,missed,cost};
+}
+let active=0,count=0,valid=[];
+function status(id,ok,yes,no){
+ const node=$(id);node.textContent=ok?yes:no;node.classList.toggle('unknown',!ok);
+}
+function claim(){
+ const cutoff=Number($('limit').value);
+ $('t').textContent=cutoff;
+ const results=valid.map(o=>o.m[0]<=cutoff);
+ const ok=results.every(b=>b===results[0]);
+ status('decision',ok,results[0]?'Condition passes':'Condition fails','Unresolved');
+ $('explain').textContent=valid.map(o=>layouts[o.b]+' gives '+o.m[0]+(o.m[0]<=cutoff?' ≤ ':' > ')+cutoff+'.').join(' ')+(ok?'':' Keep both repairs. Neither outcome is forced.');
+}
+function draw(){
+ for(const e of $('scenarios').children)e.setAttribute('aria-pressed',+e.dataset.n===active);
+ for(const e of $('switches').querySelectorAll('button'))e.setAttribute('aria-pressed',+e.dataset.b===count);
+ const d=data[active],bits=d.tag.slice(0,count),raw=d.packet;
+ $('rawHead').textContent='Case '+(active+1)+' / 3'; $('story').textContent=d.story;
+ $('bits').textContent=bits||'—';
+ const options=[candidate(raw,0,bits),candidate(raw,1,bits)];
+ valid=options.filter(o=>o.cost<=1);
+ $('packet').innerHTML=raw.map((n,i)=>'<span class="'+(options[0].m[i]!==options[1].m[i]?'variable':'')+'">'+names[i]+'<b>'+n+'</b></span>').join('');
+ $('stories').innerHTML=options.map(({b,m,idx,missed,cost})=>{
+   const answer=idx===-1?'Keep all eight':names[idx]+' &nbsp; '+raw[idx]+' → '+m[idx];
+   return '<tr class="'+(cost>1?'lost':'')+'"><td><b>'+layouts[b]+'</b><small>'+comparisons[b]+'</small></td><td class="'+(cost<=1&&idx!==-1?'hot':'')+'">'+answer+'</td><td>'+ (count?missed:'No label')+'</td><td class="'+(cost>1?'lost':'pass')+'">'+(cost>1?'No · '+cost+' changes':cost===0?'Yes · intact':'Yes · one change')+'</td></tr>';
+ }).join('');
+ const first=valid[0],g=valid.every(o=>equal(o.m.slice(0,6),first.m.slice(0,6))),m=valid.every(o=>equal(o.m,first.m));
+ status('g',g,'Settled','Two possibilities');
+ status('m',m,'Settled','Two possibilities');
+ status('b',valid.length===1,layouts[first.b],'Unresolved');
+ $('rationale').textContent=[
+ 'No label traveled. Both candidate explanations fit the numbers.',
+ 'One bit determines the geometry. If that bit changed, the first seven values must be intact.',
+ 'Two copies settle the numbers. If the bits disagree, the only possible change was in the label.',
+ 'Three copies settle the question by majority, even when the two answers coincide.'
+ ][count]+' The sender repeats 0 for Porch or 1 for Dust.';
+ claim();
+}
+for(const e of $('scenarios').children)e.onclick=()=>{active=+e.dataset.n;count=0;$('limit').value='23';draw()};
+for(const e of $('switches').querySelectorAll('button'))e.onclick=()=>{count=+e.dataset.b;draw()};
+$('limit').oninput=claim;
+draw();
+</script></body></html>
