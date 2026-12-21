@@ -1,0 +1,101 @@
+'use strict'
+const {chromium}=require('playwright'),fs=require('node:fs'),assert=require('node:assert/strict'),path=require('node:path')
+const {pathToFileURL}=require('node:url')
+const src=path.resolve(__dirname,'../../work/claim-window-candidate')
+const {candidate:C,T,api}=require(src+'/inspect.cjs')
+const url=pathToFileURL(path.resolve(__dirname,'../../index.html')).href
+const hash=v=>require('node:crypto').createHash('sha256').update(v).digest('hex')
+const buf=(raw,name='candidate.json')=>({name,mimeType:'application/octet-stream',buffer:Buffer.from(raw)})
+;(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true})
+ try{
+ let p;const errors=[]
+ const fit=async()=>assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Page wider than viewport')
+ const show=s=>p.waitForSelector('#ca'+s+':visible'),hide=s=>p.waitForSelector('#ca'+s,{state:'hidden'})
+ const text=k=>p.textContent('#ca'+k)
+ const click=k=>p.click('#ca'+k)
+ const save=async k=>{
+    const [d]=await Promise.all([p.waitForEvent('download'),click(k)])
+    return fs.readFileSync(await d.path(),'utf-8')
+ }
+ const start=async(model,width)=>{
+    if(p)await p.context().close()
+    p=await b.newPage({offline:true,acceptDownloads:true,viewport:{width,height:835}})
+    p.setDefaultTimeout(6500)
+    p.on('pageerror',e=>errors.push(String(e)))
+    p.on('request',r=>{if(!/^(blob|file):/.test(r.url()))errors.push('Network')})
+    await p.goto(url+'#tolerance')
+    await p.click('[data-assume='+model+']')
+    await p.click('#tlFreeze')
+    await p.click('[data-band=small]');await p.waitForSelector('#candidate:visible');await fit()
+ }
+ const choose=async name=>{
+    await p.click('[data-candidate='+name+']');await show('Panel');await hide('Error');await fit()
+    return JSON.parse(await text('Exact'))
+ }
+ for(const [model,width] of [['band',1380],['band',320],['line',390],['plane',768],['direct',1050]]){
+   await start(model,width)
+   let gap=await choose('hiddenGap')
+   if(model==='band'){
+      assert.equal(gap.admissible,'fails');assert.equal(gap.atTarget,true)
+      assert.match(await text('Count'),/5 of 5/)
+      assert.match(await text('ProofTitle'),/same mathematical/)
+      assert.match(await text('ProofBody'),/theorem evidence : ¬/)
+      assert.match(await text('Coverage'),/another request/)
+      await p.click('#caProof summary');await fit()
+      assert.match(await text('Witness'),/1681\/152100/)
+      assert.equal(await p.locator('#caDots circle').count(),6)
+   }
+   if(model==='direct'||model==='line')await hide('Plot')
+   const good=await choose('justEnough')
+   if(model==='band'){
+      assert.match(await text('ProofBody'),/theorem evidence : consistent/)
+      await p.fill('#caInput','x/2 + (2*z-1)^2/1000 + 0');await click('Check');await show('Panel')
+      assert.match(await text('ProofTitle'),/no matching/)
+      assert.equal(await text('ProofBody'),'')
+   }
+   assert.equal(good.admissible,model==='plane'?'fails':'holds')
+   assert.equal((await choose('maximum')).atTarget,false)
+   assert.equal((await choose('hidden')).admissible,['plane','band'].includes(model)?'fails':'holds')
+   assert.equal((await choose('onplane')).planeDegree,0)
+   await choose('original')
+   await p.fill('#caInput','x/0');await hide('Panel');await click('Check')
+   await show('Error');await hide('Panel')
+   await p.fill('#caInput','x/2+(2*z-1)^2/1000');await click('Check');await show('Panel')
+   await p.locator('#caPanel details > summary').first().click();await fit()
+   await p.fill('#tlNote','Private human decision');await p.selectOption('#tlDecision','decline')
+   const out=await save('Save'),fp=(await save('Pin')).trim()
+   assert.equal(hash(out),fp);assert(!out.includes('Private human decision'))
+   const h=await T.keep({model,x:'3',y:'1',delta:'0.04',purpose:'',previous:null,...(T.usesEnds(model)?{eta:'0.01'}:{})})
+   const r=T.inspect(h,[{x:'4',y:'0',center:'0',radius:'0.01'}])
+   const v=await C.reopen(h,r,out,fp);assert.deepEqual(v.data,JSON.parse(out))
+   await p.click('#caOpen summary');await p.setInputFiles('#caFile',buf(out));await p.setInputFiles('#caFileID',buf(fp,'pin.txt'))
+   await p.waitForFunction(s=>document.querySelector('#caStamp').value===s,fp)
+   await click('Verify');await show('Checked');await show('Panel')
+   await p.fill('#caStamp','0'.repeat(64));await hide('Checked')
+   await click('Verify');await show('Error');await hide('Panel')
+   const changed=JSON.parse(out);changed.atTarget=!changed.atTarget
+   const altered=api.asJson(changed)
+   await p.setInputFiles('#caFile',buf(altered));await p.fill('#caStamp',hash(altered))
+   await click('Verify');await show('Error');await hide('Panel');assert.match(await text('Error'),/differ/)
+   await choose('original');await p.fill('#tlRows [data-col=radius]','0.02')
+   await hide('Panel');await p.click('#tlCheck');await p.waitForSelector('#candidate:visible')
+   assert.equal(await p.inputValue('#caInput'),'')
+   await p.click('#caOpen summary');await p.setInputFiles('#caFile',buf(out));await p.fill('#caStamp',fp)
+   await click('Verify');await show('Error');await hide('Panel')
+   console.log('PASS',model,width,'raw check, display, human isolation, browser to terminal, reopen and stale rejection')
+ }
+ await start('band',390)
+ p.once('dialog',d=>d.accept())
+ await p.click('#tlLoad')
+ const tolerance=path.resolve(__dirname,'../tolerance')
+ const raw=fs.readFileSync(path.join(tolerance,'band.request.json'),'utf8')
+ await p.setInputFiles('#tlSource',buf(raw));await p.fill('#tlSourceID',hash(raw));await p.click('#tlRestore')
+ await p.click('[data-band=small]');await choose('justEnough')
+ assert.match(await text('ProofTitle'),/this frozen calculation/)
+ await p.fill('#tlRows [data-col=radius]','0.011');await p.click('#tlCheck');await choose('justEnough')
+ assert.match(await text('ProofTitle'),/no matching/)
+ console.log('PASS frozen proof vs same numbers on a new request vs different formula or different evidence')
+ assert.deepEqual(errors,[])
+ }finally{await b.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,103 @@
+{
+  "format": "claim-window.candidate/1",
+  "request": "63cbf02b2f8d78e778da59d58991bb383629df9d77eda52be193c7ef8b8b6ffd",
+  "calculation": "f78bacc544e8131038045f645d8d7983990b0e328e6fc87f013d1da9faea6181",
+  "rule": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234",
+  "formula": "x/2 + (9*x/2-x^2-y^2-z^2)/100",
+  "formulaPin": "e870abfc9f55d90bff4b6a5c6536aaa15fcff02d21b3baeb2cd052782cfff2e0",
+  "expression": "(((b 0) / (2 : ℝ)) + (((((((9 : ℝ) * (b 0)) / (2 : ℝ)) - ((b 0) ^ 2)) - ((b 1) ^ 2)) - ((b 2) ^ 2)) / (100 : ℝ)))",
+  "error": "−1/100·x^2 − 1/100·y^2 − 1/100·z^2 + 9/200·x",
+  "planeError": "−1/20·x^2 − 2/25·x·y − 1/20·y^2 + 81/200·x + 9/25·y − 81/100",
+  "circleRemainder": "0",
+  "degree": 2,
+  "planeDegree": 2,
+  "degreeCondition": "holds",
+  "target": {
+    "xyz": [
+      "3",
+      "1",
+      "1"
+    ],
+    "expected": "3/2",
+    "got": "61/40",
+    "error": "1/40"
+  },
+  "atTarget": true,
+  "rows": [
+    {
+      "index": 1,
+      "xyz": [
+        "4",
+        "0",
+        "1"
+      ],
+      "expected": "2",
+      "got": "201/100",
+      "error": "1/100",
+      "allowed": [
+        "-1/100",
+        "1/100"
+      ],
+      "inside": true
+    }
+  ],
+  "probes": [
+    {
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "expected": "1",
+      "got": "1",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "9/2",
+        "0",
+        "0"
+      ],
+      "expected": "9/4",
+      "got": "9/4",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "17/4",
+        "-1/4",
+        "1"
+      ],
+      "expected": "17/8",
+      "got": "17/8",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "expected": "2",
+      "got": "2",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "5/2",
+        "1",
+        "2"
+      ],
+      "expected": "5/4",
+      "got": "5/4",
+      "error": "0"
+    }
+  ],
+  "rangeStatus": "within",
+  "fitsRows": true,
+  "region": {
+    "status": "holds",
+    "reason": "zero circle remainder"
+  },
+  "admissible": "holds"
+}

@@ -1,0 +1,2515 @@
+{
+  "kept": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+  "lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "tools": {
+    "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+    "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+    "lean4lean": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+  },
+  "cases": {
+    "original": {
+      "source": "7ab4c10345c6317e3217ccbce3e0cabb75d9dc56dc0c00451d19ab6954019028",
+      "observed": {
+        "raw": "4707cb8bed7518bab434f95fe88475a5f15a757cb5990fe89d5dd7bab5fdd451",
+        "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "axioms": [
+          "[\"Classical\",\"choice\"]",
+          "[\"Quot\",\"sound\"]",
+          "[\"propext\"]"
+        ],
+        "rows": [
+          {
+            "name": "PalRoom.front_identity",
+            "kind": "thm",
+            "digest": "31e2264b768d0cba655d3b3d7a662617947d34188e13686c039b7a2294571549"
+          },
+          {
+            "name": "PalRoom.front_cut",
+            "kind": "thm",
+            "digest": "97a4c5cddc2e0b46267b7f251f3d47c900bb5ff001e454eea9cb9f81c7b3d469"
+          },
+          {
+            "name": "PalRoom.position_cut",
+            "kind": "thm",
+            "digest": "46c06c0aa8ae93b29f11b007ef51cefc252559934e59c5deffde493ad8dc5aa3"
+          },
+          {
+            "name": "PalRoom.cross_identity",
+            "kind": "thm",
+            "digest": "c6a3fea145b127827738025429a7061f33e8d2f76de5c32030dd1fe28065fa88"
+          },
+          {
+            "name": "PalRoom.transverse_cut",
+            "kind": "thm",
+            "digest": "d84398537d6bfdc367224c22a8fc73e92d9046641e8c1e4a6ecddbabf1710f9c"
+          },
+          {
+            "name": "PalRoom.General.sq",
+            "kind": "def",
+            "digest": "b4155ee38537bd4c165b620e6e29a7fc71f9769a82e4f2402ce5a46ca8bfe374"
+          },
+          {
+            "name": "PalRoom.General.dot",
+            "kind": "def",
+            "digest": "b3b10ea057a02eb36d33bcdc7b33e9ebf7ef201eec156d378e2f314574597559"
+          },
+          {
+            "name": "PalRoom.General.projection",
+            "kind": "thm",
+            "digest": "29550538fc92543e292ef519fc0d2731517ce9b660cd774fb29e26c7c8c2f263"
+          },
+          {
+            "name": "PalRoom.Still.coupled",
+            "kind": "thm",
+            "digest": "1f484e4d3912133a59194448335d3d79b88756ad159e79119b923f8188f6a8b4"
+          },
+          {
+            "name": "CollisionRing.kinetic",
+            "kind": "def",
+            "digest": "038b0f0d994115305aa5737769aad89e905ffbbed6b0025728dcf6060723095b"
+          },
+          {
+            "name": "CollisionRing.passes",
+            "kind": "def",
+            "digest": "cb53d8d1407166158d4e952dac79ee500ff185eb668f75ff3ae3c1c27f7392d3"
+          },
+          {
+            "name": "CollisionRing.normalOnly",
+            "kind": "def",
+            "digest": "d4d1cc4df8a63f520ea868198f3426502c5acaf84bf27425f5a9486ff95c0e35"
+          },
+          {
+            "name": "CollisionRing.hit",
+            "kind": "def",
+            "digest": "3541acc4e731882ec53b3138859dadc5078867f6b02f40ef3da49364ffdcd608"
+          },
+          {
+            "name": "CollisionRing.center",
+            "kind": "def",
+            "digest": "29b50c81d5f593e3494a1541b879552f9f479ba1f99143ba6b1016aa0d8c3ead"
+          },
+          {
+            "name": "CollisionRing.radius",
+            "kind": "def",
+            "digest": "edbcb871d01bc9bc523e9b3aacc21b83d883a49c585d54f137d8cf8711f3bbb2"
+          },
+          {
+            "name": "CollisionRing.locus",
+            "kind": "def",
+            "digest": "2c543d4f3c4b50630a8c3aa72bf5cd545d8597e25a9836bbc370889895a3c0b1"
+          },
+          {
+            "name": "CollisionRing.normal_component",
+            "kind": "thm",
+            "digest": "46ff4850672e9c04a6c04d515b153702090bed7edabc303555c2c86ac66636c4"
+          },
+          {
+            "name": "CollisionRing.plane",
+            "kind": "thm",
+            "digest": "de8eef7dc8eb795d24c68e400c16580442af3d10359e28447595959f13d94367"
+          },
+          {
+            "name": "CollisionRing.residual",
+            "kind": "thm",
+            "digest": "90d085906e978bd17305a0f6a105bde441a43db4fb36faa67e37137ee0b6ba57"
+          },
+          {
+            "name": "CollisionRing.radius_iff",
+            "kind": "thm",
+            "digest": "a350fe4cf74ceeb56646d727feef004f5aa41d3d8feb77dc24498340a666b96b"
+          },
+          {
+            "name": "CollisionRing.exact_locus",
+            "kind": "thm",
+            "digest": "52b63c4ee3aad21af728141bb6e2c6ab3ed8d096fcecd4f5c60941672dbcab71"
+          },
+          {
+            "name": "CollisionRing.swap",
+            "kind": "thm",
+            "digest": "2efdea6f9add07504812ba1ac5da3c83169a5d753cc0ff2021ee1c39145995e9"
+          },
+          {
+            "name": "CollisionRing.real_hit",
+            "kind": "thm",
+            "digest": "b612c9c50e6a1e0099e235c9775e70c3651c6a47ca2829f76864b162c51c5de8"
+          },
+          {
+            "name": "CollisionRing.impulse_forced",
+            "kind": "thm",
+            "digest": "d34b6d13eb2d74a4c350d37cc504b5d2abb5e584fed44506c25aefb8a03fdfa3"
+          },
+          {
+            "name": "CollisionRing.frictionless_iff",
+            "kind": "thm",
+            "digest": "b3cfeba889eb7c39a08720c0ed0f2145dc20892bfbbb9fcbfb7820c1b5f808e9"
+          },
+          {
+            "name": "CollisionRing.excess",
+            "kind": "thm",
+            "digest": "cf2951c7d3b1a71f958dc30a1ace5aa137b810c6409a562c7830caf74ac67c37"
+          },
+          {
+            "name": "CollisionRing.shortest",
+            "kind": "thm",
+            "digest": "c69fe442bfbdaa6c9ded19304383b73e813c3b427e68e7b0bf1b957159b1b847"
+          },
+          {
+            "name": "CollisionRing.V",
+            "kind": "def",
+            "digest": "dc48809de80c19f7bd927f00820b46636514a0a4e6751f8aac60553f84dcbf9b"
+          },
+          {
+            "name": "CollisionRing.copperAt",
+            "kind": "def",
+            "digest": "8cdaaaebae7d0baf948f7713a488b9998e61344830da633a0a729a3e505ec32f"
+          },
+          {
+            "name": "CollisionRing.blueAt",
+            "kind": "def",
+            "digest": "49afec6b046c3258edd4bca8d6e55958902dadcae844e489eb37557d51558b5c"
+          },
+          {
+            "name": "CollisionRing.N",
+            "kind": "def",
+            "digest": "46340ece8efb524acf394aec81ae3a0597dd08d611ddb37d5e7fc9e7829c67e4"
+          },
+          {
+            "name": "CollisionRing.incoming",
+            "kind": "def",
+            "digest": "d8ece5e2a466f326897769507ba6d0693d7afbbb4c19f058ee1859e0ef3e8109"
+          },
+          {
+            "name": "CollisionRing.copperOut",
+            "kind": "def",
+            "digest": "1291cb5b6729c8d240e1fbcbd574881d86c1dfd15f4e1df2f911ebc62af4c663"
+          },
+          {
+            "name": "CollisionRing.blueOut",
+            "kind": "def",
+            "digest": "004310c5796cdc6c07247b7b4071ff34260e8869abed2247af86193e319104bd"
+          },
+          {
+            "name": "CollisionRing.C",
+            "kind": "def",
+            "digest": "a06ef05808984827b2c9d5e6692de98b0719cce9fee0ad3115e12bf284c4b4af"
+          },
+          {
+            "name": "CollisionRing.R",
+            "kind": "def",
+            "digest": "94027c80a508722f66ee23b57e030c4c52228899a28f03a0e6bcf3d416f6c591"
+          },
+          {
+            "name": "CollisionRing.onCircle",
+            "kind": "def",
+            "digest": "d7033834f3743632db610ec2954bb6281f7c86df2324857049cbe9d749ab14af"
+          },
+          {
+            "name": "CollisionRing.dot3",
+            "kind": "thm",
+            "digest": "782e0fecf8e3e0e1e920cda61ac6b87e1efe7180763703c767faf35fb172733d"
+          },
+          {
+            "name": "CollisionRing.unit_normal",
+            "kind": "thm",
+            "digest": "0cb008544e7f32a35dd93917f24ee199238e61b6f99dfc6d637adbca9900c83a"
+          },
+          {
+            "name": "CollisionRing.contact",
+            "kind": "thm",
+            "digest": "cc0e32a3a61b55d078d9d029e4d13d79b335fe6fa3771826acddc5ac10aabab8"
+          },
+          {
+            "name": "CollisionRing.approach",
+            "kind": "thm",
+            "digest": "3b2ee637c65c28c525301314b206922c2cb6fe8efbd404bb8dfd4f1ec93a8967"
+          },
+          {
+            "name": "CollisionRing.initial_energy",
+            "kind": "thm",
+            "digest": "562811f516eac879586e16b09eeeca2f666f1a0b2c30ebb8d65bb4d74a6b7e3c"
+          },
+          {
+            "name": "CollisionRing.blue_kick",
+            "kind": "thm",
+            "digest": "69ec1c39283968f21d1e68d77a281eb79e7a2111fa7bd6c6f52d094e66058eda"
+          },
+          {
+            "name": "CollisionRing.copper_reaction",
+            "kind": "thm",
+            "digest": "5fc8621453e5cf7421d8384f5e0fdb3c82a29b209c36a513ddd2cf23f7d654bc"
+          },
+          {
+            "name": "CollisionRing.center_value",
+            "kind": "thm",
+            "digest": "a9e92501acd0b2833e31b0c5dcce4cb2a057035a00cdfe2e87305c22683d89da"
+          },
+          {
+            "name": "CollisionRing.Rpos",
+            "kind": "thm",
+            "digest": "fc1cc557335a30b46dfe5a87d5966e9fcc4d1d656e956afed53a5277eaadffbd"
+          },
+          {
+            "name": "CollisionRing.R_sq",
+            "kind": "thm",
+            "digest": "851a4a2d5f61a3f9dda27cadfb14960d7fe8a8e1fbe114ace542862c154a7693"
+          },
+          {
+            "name": "CollisionRing.radius_value",
+            "kind": "thm",
+            "digest": "9ff3bc64f2a7084ecb691551318a432aa3047d6de820883f2d8654fd99c8e23b"
+          },
+          {
+            "name": "CollisionRing.checks_iff",
+            "kind": "thm",
+            "digest": "1b72fc85395adacd5bb4dcf7e20a9718ddf88ee0021ddb2e1b4018c115b266c8"
+          },
+          {
+            "name": "CollisionRing.every_point",
+            "kind": "thm",
+            "digest": "8cd4c39b86daf72010a110bc56c57c5598a895b0cba498bb779f741a88ce9889"
+          },
+          {
+            "name": "CollisionRing.only_point",
+            "kind": "thm",
+            "digest": "004870dcad5e6d4a8f7161f127ab13609532e4375ac240329dc4e68a1e842b89"
+          },
+          {
+            "name": "CollisionRing.exactly_one",
+            "kind": "thm",
+            "digest": "978a4a32c530cfa8eff3c9e4a0099d336829a3035d755bbc1d04df224dc5296b"
+          },
+          {
+            "name": "CollisionRing.exactly_one_pair",
+            "kind": "thm",
+            "digest": "26514f5cc309a0740c4fb55d5fc66261e7906852b33a70e51f846ceb26ca084d"
+          },
+          {
+            "name": "CollisionRing.kick_size",
+            "kind": "thm",
+            "digest": "5ee3deab46ea3b2f5c48e29e3dbf4ae3c954c621dd159ea104a9e290a0e5c9e0"
+          },
+          {
+            "name": "CollisionRing.price",
+            "kind": "thm",
+            "digest": "eaf7d96ddde13db93093727f44ea8a0a2e17812ce02e4b90cdaccb9191150ffe"
+          },
+          {
+            "name": "CollisionRing.point",
+            "kind": "def",
+            "digest": "b685bc0b14146476da3343a8971879fe6ec456066df28967860538e945e39ce5"
+          },
+          {
+            "name": "CollisionRing.in_plane",
+            "kind": "thm",
+            "digest": "35c7be90603b182e852a45d319e89feb6df1e96dab6c49df749cc88bc140a4fe"
+          },
+          {
+            "name": "CollisionRing.radial",
+            "kind": "thm",
+            "digest": "cb5a3d8390bfd9f6c7b25bd49b0e10f4af89f496f71643e809e98460995dadf5"
+          },
+          {
+            "name": "CollisionRing.parameter_test",
+            "kind": "thm",
+            "digest": "b227737b64f06958c840ca652bbf1675bc1c45d04308baa01d07ca9e4836d64c"
+          },
+          {
+            "name": "CollisionRing.parameter_checks",
+            "kind": "thm",
+            "digest": "ff77cbb8c35b2bc15d9f66e45eeca3aaced9b7b02633dd541b471ee1071d6ace"
+          },
+          {
+            "name": "CollisionRing.firstCoordinate",
+            "kind": "def",
+            "digest": "6c7dbf98bea8c4d46fbbe0891b4b5933fbbb626df06d46bd599f45feed64b0a7"
+          },
+          {
+            "name": "CollisionRing.secondCoordinate",
+            "kind": "def",
+            "digest": "a2d13e9759865c3c5587ba250663a8a6b37034bc468df1b1d0f9f2e6119fa3b8"
+          },
+          {
+            "name": "CollisionRing.undo",
+            "kind": "thm",
+            "digest": "06cc06279f9797c5f1cb6019324a89d3171380d605c29aa49775eb4856abdc0e"
+          },
+          {
+            "name": "CollisionRing.reconstruct",
+            "kind": "thm",
+            "digest": "b78826a3bedc2a81a4056c12ed31a5aa9cb7b8e9c202293f3efebd6612cc48f9"
+          },
+          {
+            "name": "CollisionRing.parameterize",
+            "kind": "thm",
+            "digest": "95b1e6a86a387198d97bd1f283237193b46a54b44c9746f7d792ff11d402a1d5"
+          },
+          {
+            "name": "CollisionRing.frictionless_parameter",
+            "kind": "thm",
+            "digest": "78759c3d9f69075690f298df4cab06df059a51006adf40a402d887d2ff195e24"
+          },
+          {
+            "name": "CollisionRing.antipodes",
+            "kind": "thm",
+            "digest": "394144c4e8fd22955d5a2a7ba1b3d2c449c272d12b0a4d02a4a5b68f7cc11fcb"
+          },
+          {
+            "name": "CollisionRing.wrong_way",
+            "kind": "thm",
+            "digest": "3b43d5385ac6ca092d7aa066cb633b7fc656aa15529c3dfbd2f0428ce7bbd71f"
+          },
+          {
+            "name": "CollisionRing.other",
+            "kind": "def",
+            "digest": "03291fdbf4997fbad9f2b04abc80fad984ebeecf7b059d20991e33e36ef5f626"
+          },
+          {
+            "name": "CollisionRing.different",
+            "kind": "thm",
+            "digest": "e8305eb2c1f1f94baa8acda6fd18bbb7234645e83053b8435873467b5de559e0"
+          },
+          {
+            "name": "CollisionRing.depth_one",
+            "kind": "thm",
+            "digest": "545cbdcb4599df0150055e292b153a5436eb95005e4897734e0f5a19948fc6dc"
+          },
+          {
+            "name": "CollisionRing.depth_alone_fails",
+            "kind": "thm",
+            "digest": "b69c100e16f36b68a59e3eb0b1944a20f7db4266c06e5820ed97be20b5d7aa7e"
+          },
+          {
+            "name": "CollisionRing.depth_with_up",
+            "kind": "thm",
+            "digest": "a5bcd203a37b0ba748ca3166f269033f1d0898763473dc7fa388d248f59e75ba"
+          },
+          {
+            "name": "WindowBridge.lastX",
+            "kind": "def",
+            "digest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20"
+          },
+          {
+            "name": "WindowBridge.scalar_checks",
+            "kind": "thm",
+            "digest": "302e43034a04a3c0c4b917b23c13a9ec10b415b69ffaa707999e531a9988ad07"
+          },
+          {
+            "name": "WindowBridge.side_from_x",
+            "kind": "thm",
+            "digest": "0bba16547e1f8c045766ae80e1005d52b9b0a88849b76ff5f472c001f455c03c"
+          },
+          {
+            "name": "WindowBridge.smooth_iff_one",
+            "kind": "thm",
+            "digest": "16f4b5e024767a4c1d1e5a2b751401051eeb87864807ff5713b941a5cef609d0"
+          },
+          {
+            "name": "WindowBridge.same_depth",
+            "kind": "thm",
+            "digest": "ebbc3bd2b7624f3ab963c0f43d63de1d16184bf4767c5d6ef2c65f44694af87e"
+          },
+          {
+            "name": "WindowBridge.discarded_distance",
+            "kind": "thm",
+            "digest": "ba25659f9e6980794d9cb15b9c7c1d33138b069fac1c726ec279323ee74d077f"
+          }
+        ]
+      },
+      "bytes": 91267418,
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18673 declarations",
+      "differences": [],
+      "matched": true
+    },
+    "weaker": {
+      "source": "4347f973436557b2f31e294e3f7c4332b695af0b342c64e2106fad7814d1822f",
+      "observed": {
+        "raw": "dff7e77bab3a52e3e6259f8ec7011d55ed3ffe1ccc961fab617f93fdbdc6c7e8",
+        "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "axioms": [
+          "[\"Classical\",\"choice\"]",
+          "[\"Quot\",\"sound\"]",
+          "[\"propext\"]"
+        ],
+        "rows": [
+          {
+            "name": "PalRoom.front_identity",
+            "kind": "thm",
+            "digest": "31e2264b768d0cba655d3b3d7a662617947d34188e13686c039b7a2294571549"
+          },
+          {
+            "name": "PalRoom.front_cut",
+            "kind": "thm",
+            "digest": "97a4c5cddc2e0b46267b7f251f3d47c900bb5ff001e454eea9cb9f81c7b3d469"
+          },
+          {
+            "name": "PalRoom.position_cut",
+            "kind": "thm",
+            "digest": "46c06c0aa8ae93b29f11b007ef51cefc252559934e59c5deffde493ad8dc5aa3"
+          },
+          {
+            "name": "PalRoom.cross_identity",
+            "kind": "thm",
+            "digest": "c6a3fea145b127827738025429a7061f33e8d2f76de5c32030dd1fe28065fa88"
+          },
+          {
+            "name": "PalRoom.transverse_cut",
+            "kind": "thm",
+            "digest": "d84398537d6bfdc367224c22a8fc73e92d9046641e8c1e4a6ecddbabf1710f9c"
+          },
+          {
+            "name": "PalRoom.General.sq",
+            "kind": "def",
+            "digest": "b4155ee38537bd4c165b620e6e29a7fc71f9769a82e4f2402ce5a46ca8bfe374"
+          },
+          {
+            "name": "PalRoom.General.dot",
+            "kind": "def",
+            "digest": "b3b10ea057a02eb36d33bcdc7b33e9ebf7ef201eec156d378e2f314574597559"
+          },
+          {
+            "name": "PalRoom.General.projection",
+            "kind": "thm",
+            "digest": "29550538fc92543e292ef519fc0d2731517ce9b660cd774fb29e26c7c8c2f263"
+          },
+          {
+            "name": "PalRoom.Still.coupled",
+            "kind": "thm",
+            "digest": "1f484e4d3912133a59194448335d3d79b88756ad159e79119b923f8188f6a8b4"
+          },
+          {
+            "name": "CollisionRing.kinetic",
+            "kind": "def",
+            "digest": "038b0f0d994115305aa5737769aad89e905ffbbed6b0025728dcf6060723095b"
+          },
+          {
+            "name": "CollisionRing.passes",
+            "kind": "def",
+            "digest": "cb53d8d1407166158d4e952dac79ee500ff185eb668f75ff3ae3c1c27f7392d3"
+          },
+          {
+            "name": "CollisionRing.normalOnly",
+            "kind": "def",
+            "digest": "d4d1cc4df8a63f520ea868198f3426502c5acaf84bf27425f5a9486ff95c0e35"
+          },
+          {
+            "name": "CollisionRing.hit",
+            "kind": "def",
+            "digest": "3541acc4e731882ec53b3138859dadc5078867f6b02f40ef3da49364ffdcd608"
+          },
+          {
+            "name": "CollisionRing.center",
+            "kind": "def",
+            "digest": "29b50c81d5f593e3494a1541b879552f9f479ba1f99143ba6b1016aa0d8c3ead"
+          },
+          {
+            "name": "CollisionRing.radius",
+            "kind": "def",
+            "digest": "edbcb871d01bc9bc523e9b3aacc21b83d883a49c585d54f137d8cf8711f3bbb2"
+          },
+          {
+            "name": "CollisionRing.locus",
+            "kind": "def",
+            "digest": "2c543d4f3c4b50630a8c3aa72bf5cd545d8597e25a9836bbc370889895a3c0b1"
+          },
+          {
+            "name": "CollisionRing.normal_component",
+            "kind": "thm",
+            "digest": "46ff4850672e9c04a6c04d515b153702090bed7edabc303555c2c86ac66636c4"
+          },
+          {
+            "name": "CollisionRing.plane",
+            "kind": "thm",
+            "digest": "de8eef7dc8eb795d24c68e400c16580442af3d10359e28447595959f13d94367"
+          },
+          {
+            "name": "CollisionRing.residual",
+            "kind": "thm",
+            "digest": "90d085906e978bd17305a0f6a105bde441a43db4fb36faa67e37137ee0b6ba57"
+          },
+          {
+            "name": "CollisionRing.radius_iff",
+            "kind": "thm",
+            "digest": "a350fe4cf74ceeb56646d727feef004f5aa41d3d8feb77dc24498340a666b96b"
+          },
+          {
+            "name": "CollisionRing.exact_locus",
+            "kind": "thm",
+            "digest": "52b63c4ee3aad21af728141bb6e2c6ab3ed8d096fcecd4f5c60941672dbcab71"
+          },
+          {
+            "name": "CollisionRing.swap",
+            "kind": "thm",
+            "digest": "2efdea6f9add07504812ba1ac5da3c83169a5d753cc0ff2021ee1c39145995e9"
+          },
+          {
+            "name": "CollisionRing.real_hit",
+            "kind": "thm",
+            "digest": "b612c9c50e6a1e0099e235c9775e70c3651c6a47ca2829f76864b162c51c5de8"
+          },
+          {
+            "name": "CollisionRing.impulse_forced",
+            "kind": "thm",
+            "digest": "d34b6d13eb2d74a4c350d37cc504b5d2abb5e584fed44506c25aefb8a03fdfa3"
+          },
+          {
+            "name": "CollisionRing.frictionless_iff",
+            "kind": "thm",
+            "digest": "b3cfeba889eb7c39a08720c0ed0f2145dc20892bfbbb9fcbfb7820c1b5f808e9"
+          },
+          {
+            "name": "CollisionRing.excess",
+            "kind": "thm",
+            "digest": "cf2951c7d3b1a71f958dc30a1ace5aa137b810c6409a562c7830caf74ac67c37"
+          },
+          {
+            "name": "CollisionRing.shortest",
+            "kind": "thm",
+            "digest": "c69fe442bfbdaa6c9ded19304383b73e813c3b427e68e7b0bf1b957159b1b847"
+          },
+          {
+            "name": "CollisionRing.V",
+            "kind": "def",
+            "digest": "dc48809de80c19f7bd927f00820b46636514a0a4e6751f8aac60553f84dcbf9b"
+          },
+          {
+            "name": "CollisionRing.copperAt",
+            "kind": "def",
+            "digest": "8cdaaaebae7d0baf948f7713a488b9998e61344830da633a0a729a3e505ec32f"
+          },
+          {
+            "name": "CollisionRing.blueAt",
+            "kind": "def",
+            "digest": "49afec6b046c3258edd4bca8d6e55958902dadcae844e489eb37557d51558b5c"
+          },
+          {
+            "name": "CollisionRing.N",
+            "kind": "def",
+            "digest": "46340ece8efb524acf394aec81ae3a0597dd08d611ddb37d5e7fc9e7829c67e4"
+          },
+          {
+            "name": "CollisionRing.incoming",
+            "kind": "def",
+            "digest": "d8ece5e2a466f326897769507ba6d0693d7afbbb4c19f058ee1859e0ef3e8109"
+          },
+          {
+            "name": "CollisionRing.copperOut",
+            "kind": "def",
+            "digest": "1291cb5b6729c8d240e1fbcbd574881d86c1dfd15f4e1df2f911ebc62af4c663"
+          },
+          {
+            "name": "CollisionRing.blueOut",
+            "kind": "def",
+            "digest": "004310c5796cdc6c07247b7b4071ff34260e8869abed2247af86193e319104bd"
+          },
+          {
+            "name": "CollisionRing.C",
+            "kind": "def",
+            "digest": "a06ef05808984827b2c9d5e6692de98b0719cce9fee0ad3115e12bf284c4b4af"
+          },
+          {
+            "name": "CollisionRing.R",
+            "kind": "def",
+            "digest": "94027c80a508722f66ee23b57e030c4c52228899a28f03a0e6bcf3d416f6c591"
+          },
+          {
+            "name": "CollisionRing.onCircle",
+            "kind": "def",
+            "digest": "d7033834f3743632db610ec2954bb6281f7c86df2324857049cbe9d749ab14af"
+          },
+          {
+            "name": "CollisionRing.dot3",
+            "kind": "thm",
+            "digest": "782e0fecf8e3e0e1e920cda61ac6b87e1efe7180763703c767faf35fb172733d"
+          },
+          {
+            "name": "CollisionRing.unit_normal",
+            "kind": "thm",
+            "digest": "0cb008544e7f32a35dd93917f24ee199238e61b6f99dfc6d637adbca9900c83a"
+          },
+          {
+            "name": "CollisionRing.contact",
+            "kind": "thm",
+            "digest": "cc0e32a3a61b55d078d9d029e4d13d79b335fe6fa3771826acddc5ac10aabab8"
+          },
+          {
+            "name": "CollisionRing.approach",
+            "kind": "thm",
+            "digest": "3b2ee637c65c28c525301314b206922c2cb6fe8efbd404bb8dfd4f1ec93a8967"
+          },
+          {
+            "name": "CollisionRing.initial_energy",
+            "kind": "thm",
+            "digest": "562811f516eac879586e16b09eeeca2f666f1a0b2c30ebb8d65bb4d74a6b7e3c"
+          },
+          {
+            "name": "CollisionRing.blue_kick",
+            "kind": "thm",
+            "digest": "69ec1c39283968f21d1e68d77a281eb79e7a2111fa7bd6c6f52d094e66058eda"
+          },
+          {
+            "name": "CollisionRing.copper_reaction",
+            "kind": "thm",
+            "digest": "5fc8621453e5cf7421d8384f5e0fdb3c82a29b209c36a513ddd2cf23f7d654bc"
+          },
+          {
+            "name": "CollisionRing.center_value",
+            "kind": "thm",
+            "digest": "a9e92501acd0b2833e31b0c5dcce4cb2a057035a00cdfe2e87305c22683d89da"
+          },
+          {
+            "name": "CollisionRing.Rpos",
+            "kind": "thm",
+            "digest": "fc1cc557335a30b46dfe5a87d5966e9fcc4d1d656e956afed53a5277eaadffbd"
+          },
+          {
+            "name": "CollisionRing.R_sq",
+            "kind": "thm",
+            "digest": "851a4a2d5f61a3f9dda27cadfb14960d7fe8a8e1fbe114ace542862c154a7693"
+          },
+          {
+            "name": "CollisionRing.radius_value",
+            "kind": "thm",
+            "digest": "9ff3bc64f2a7084ecb691551318a432aa3047d6de820883f2d8654fd99c8e23b"
+          },
+          {
+            "name": "CollisionRing.checks_iff",
+            "kind": "thm",
+            "digest": "1b72fc85395adacd5bb4dcf7e20a9718ddf88ee0021ddb2e1b4018c115b266c8"
+          },
+          {
+            "name": "CollisionRing.every_point",
+            "kind": "thm",
+            "digest": "8cd4c39b86daf72010a110bc56c57c5598a895b0cba498bb779f741a88ce9889"
+          },
+          {
+            "name": "CollisionRing.only_point",
+            "kind": "thm",
+            "digest": "004870dcad5e6d4a8f7161f127ab13609532e4375ac240329dc4e68a1e842b89"
+          },
+          {
+            "name": "CollisionRing.exactly_one",
+            "kind": "thm",
+            "digest": "978a4a32c530cfa8eff3c9e4a0099d336829a3035d755bbc1d04df224dc5296b"
+          },
+          {
+            "name": "CollisionRing.exactly_one_pair",
+            "kind": "thm",
+            "digest": "26514f5cc309a0740c4fb55d5fc66261e7906852b33a70e51f846ceb26ca084d"
+          },
+          {
+            "name": "CollisionRing.kick_size",
+            "kind": "thm",
+            "digest": "5ee3deab46ea3b2f5c48e29e3dbf4ae3c954c621dd159ea104a9e290a0e5c9e0"
+          },
+          {
+            "name": "CollisionRing.price",
+            "kind": "thm",
+            "digest": "eaf7d96ddde13db93093727f44ea8a0a2e17812ce02e4b90cdaccb9191150ffe"
+          },
+          {
+            "name": "CollisionRing.point",
+            "kind": "def",
+            "digest": "b685bc0b14146476da3343a8971879fe6ec456066df28967860538e945e39ce5"
+          },
+          {
+            "name": "CollisionRing.in_plane",
+            "kind": "thm",
+            "digest": "35c7be90603b182e852a45d319e89feb6df1e96dab6c49df749cc88bc140a4fe"
+          },
+          {
+            "name": "CollisionRing.radial",
+            "kind": "thm",
+            "digest": "cb5a3d8390bfd9f6c7b25bd49b0e10f4af89f496f71643e809e98460995dadf5"
+          },
+          {
+            "name": "CollisionRing.parameter_test",
+            "kind": "thm",
+            "digest": "b227737b64f06958c840ca652bbf1675bc1c45d04308baa01d07ca9e4836d64c"
+          },
+          {
+            "name": "CollisionRing.parameter_checks",
+            "kind": "thm",
+            "digest": "ff77cbb8c35b2bc15d9f66e45eeca3aaced9b7b02633dd541b471ee1071d6ace"
+          },
+          {
+            "name": "CollisionRing.firstCoordinate",
+            "kind": "def",
+            "digest": "6c7dbf98bea8c4d46fbbe0891b4b5933fbbb626df06d46bd599f45feed64b0a7"
+          },
+          {
+            "name": "CollisionRing.secondCoordinate",
+            "kind": "def",
+            "digest": "a2d13e9759865c3c5587ba250663a8a6b37034bc468df1b1d0f9f2e6119fa3b8"
+          },
+          {
+            "name": "CollisionRing.undo",
+            "kind": "thm",
+            "digest": "06cc06279f9797c5f1cb6019324a89d3171380d605c29aa49775eb4856abdc0e"
+          },
+          {
+            "name": "CollisionRing.reconstruct",
+            "kind": "thm",
+            "digest": "b78826a3bedc2a81a4056c12ed31a5aa9cb7b8e9c202293f3efebd6612cc48f9"
+          },
+          {
+            "name": "CollisionRing.parameterize",
+            "kind": "thm",
+            "digest": "95b1e6a86a387198d97bd1f283237193b46a54b44c9746f7d792ff11d402a1d5"
+          },
+          {
+            "name": "CollisionRing.frictionless_parameter",
+            "kind": "thm",
+            "digest": "78759c3d9f69075690f298df4cab06df059a51006adf40a402d887d2ff195e24"
+          },
+          {
+            "name": "CollisionRing.antipodes",
+            "kind": "thm",
+            "digest": "394144c4e8fd22955d5a2a7ba1b3d2c449c272d12b0a4d02a4a5b68f7cc11fcb"
+          },
+          {
+            "name": "CollisionRing.wrong_way",
+            "kind": "thm",
+            "digest": "3b43d5385ac6ca092d7aa066cb633b7fc656aa15529c3dfbd2f0428ce7bbd71f"
+          },
+          {
+            "name": "CollisionRing.other",
+            "kind": "def",
+            "digest": "03291fdbf4997fbad9f2b04abc80fad984ebeecf7b059d20991e33e36ef5f626"
+          },
+          {
+            "name": "CollisionRing.different",
+            "kind": "thm",
+            "digest": "e8305eb2c1f1f94baa8acda6fd18bbb7234645e83053b8435873467b5de559e0"
+          },
+          {
+            "name": "CollisionRing.depth_one",
+            "kind": "thm",
+            "digest": "545cbdcb4599df0150055e292b153a5436eb95005e4897734e0f5a19948fc6dc"
+          },
+          {
+            "name": "CollisionRing.depth_alone_fails",
+            "kind": "thm",
+            "digest": "b69c100e16f36b68a59e3eb0b1944a20f7db4266c06e5820ed97be20b5d7aa7e"
+          },
+          {
+            "name": "CollisionRing.depth_with_up",
+            "kind": "thm",
+            "digest": "a5bcd203a37b0ba748ca3166f269033f1d0898763473dc7fa388d248f59e75ba"
+          },
+          {
+            "name": "WindowBridge.lastX",
+            "kind": "def",
+            "digest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20"
+          },
+          {
+            "name": "WindowBridge.scalar_checks",
+            "kind": "thm",
+            "digest": "302e43034a04a3c0c4b917b23c13a9ec10b415b69ffaa707999e531a9988ad07"
+          },
+          {
+            "name": "WindowBridge.side_from_x",
+            "kind": "thm",
+            "digest": "0bba16547e1f8c045766ae80e1005d52b9b0a88849b76ff5f472c001f455c03c"
+          },
+          {
+            "name": "WindowBridge.smooth_iff_one",
+            "kind": "thm",
+            "digest": "16f4b5e024767a4c1d1e5a2b751401051eeb87864807ff5713b941a5cef609d0"
+          },
+          {
+            "name": "WindowBridge.same_depth",
+            "kind": "thm",
+            "digest": "ebbc3bd2b7624f3ab963c0f43d63de1d16184bf4767c5d6ef2c65f44694af87e"
+          },
+          {
+            "name": "WindowBridge.discarded_distance",
+            "kind": "thm",
+            "digest": "d6e6163973c430ff197809cfa59d9de5dcf1e783a5416b993a4a438a58cbab79"
+          }
+        ]
+      },
+      "bytes": 91269356,
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18673 declarations",
+      "differences": [
+        [
+          "WindowBridge.discarded_distance",
+          "changed"
+        ]
+      ],
+      "matched": false
+    },
+    "omitted": {
+      "source": "7ab4c10345c6317e3217ccbce3e0cabb75d9dc56dc0c00451d19ab6954019028",
+      "observed": {
+        "raw": "8d6eba8bfd87457f85e04179f5ce8b140873712641a2c78054a94815e0bc5dee",
+        "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "axioms": [
+          "[\"Classical\",\"choice\"]",
+          "[\"Quot\",\"sound\"]",
+          "[\"propext\"]"
+        ],
+        "rows": [
+          {
+            "name": "PalRoom.front_identity",
+            "kind": "thm",
+            "digest": "31e2264b768d0cba655d3b3d7a662617947d34188e13686c039b7a2294571549"
+          },
+          {
+            "name": "PalRoom.front_cut",
+            "kind": "thm",
+            "digest": "97a4c5cddc2e0b46267b7f251f3d47c900bb5ff001e454eea9cb9f81c7b3d469"
+          },
+          {
+            "name": "PalRoom.position_cut",
+            "kind": "thm",
+            "digest": "46c06c0aa8ae93b29f11b007ef51cefc252559934e59c5deffde493ad8dc5aa3"
+          },
+          {
+            "name": "PalRoom.cross_identity",
+            "kind": "thm",
+            "digest": "c6a3fea145b127827738025429a7061f33e8d2f76de5c32030dd1fe28065fa88"
+          },
+          {
+            "name": "PalRoom.transverse_cut",
+            "kind": "thm",
+            "digest": "d84398537d6bfdc367224c22a8fc73e92d9046641e8c1e4a6ecddbabf1710f9c"
+          },
+          {
+            "name": "PalRoom.General.sq",
+            "kind": "def",
+            "digest": "b4155ee38537bd4c165b620e6e29a7fc71f9769a82e4f2402ce5a46ca8bfe374"
+          },
+          {
+            "name": "PalRoom.General.dot",
+            "kind": "def",
+            "digest": "b3b10ea057a02eb36d33bcdc7b33e9ebf7ef201eec156d378e2f314574597559"
+          },
+          {
+            "name": "PalRoom.General.projection",
+            "kind": "thm",
+            "digest": "29550538fc92543e292ef519fc0d2731517ce9b660cd774fb29e26c7c8c2f263"
+          },
+          {
+            "name": "PalRoom.Still.coupled",
+            "kind": "thm",
+            "digest": "1f484e4d3912133a59194448335d3d79b88756ad159e79119b923f8188f6a8b4"
+          },
+          {
+            "name": "CollisionRing.kinetic",
+            "kind": "def",
+            "digest": "038b0f0d994115305aa5737769aad89e905ffbbed6b0025728dcf6060723095b"
+          },
+          {
+            "name": "CollisionRing.passes",
+            "kind": "def",
+            "digest": "cb53d8d1407166158d4e952dac79ee500ff185eb668f75ff3ae3c1c27f7392d3"
+          },
+          {
+            "name": "CollisionRing.normalOnly",
+            "kind": "def",
+            "digest": "d4d1cc4df8a63f520ea868198f3426502c5acaf84bf27425f5a9486ff95c0e35"
+          },
+          {
+            "name": "CollisionRing.hit",
+            "kind": "def",
+            "digest": "3541acc4e731882ec53b3138859dadc5078867f6b02f40ef3da49364ffdcd608"
+          },
+          {
+            "name": "CollisionRing.center",
+            "kind": "def",
+            "digest": "29b50c81d5f593e3494a1541b879552f9f479ba1f99143ba6b1016aa0d8c3ead"
+          },
+          {
+            "name": "CollisionRing.radius",
+            "kind": "def",
+            "digest": "edbcb871d01bc9bc523e9b3aacc21b83d883a49c585d54f137d8cf8711f3bbb2"
+          },
+          {
+            "name": "CollisionRing.locus",
+            "kind": "def",
+            "digest": "2c543d4f3c4b50630a8c3aa72bf5cd545d8597e25a9836bbc370889895a3c0b1"
+          },
+          {
+            "name": "CollisionRing.normal_component",
+            "kind": "thm",
+            "digest": "46ff4850672e9c04a6c04d515b153702090bed7edabc303555c2c86ac66636c4"
+          },
+          {
+            "name": "CollisionRing.plane",
+            "kind": "thm",
+            "digest": "de8eef7dc8eb795d24c68e400c16580442af3d10359e28447595959f13d94367"
+          },
+          {
+            "name": "CollisionRing.residual",
+            "kind": "thm",
+            "digest": "90d085906e978bd17305a0f6a105bde441a43db4fb36faa67e37137ee0b6ba57"
+          },
+          {
+            "name": "CollisionRing.radius_iff",
+            "kind": "thm",
+            "digest": "a350fe4cf74ceeb56646d727feef004f5aa41d3d8feb77dc24498340a666b96b"
+          },
+          {
+            "name": "CollisionRing.exact_locus",
+            "kind": "thm",
+            "digest": "52b63c4ee3aad21af728141bb6e2c6ab3ed8d096fcecd4f5c60941672dbcab71"
+          },
+          {
+            "name": "CollisionRing.swap",
+            "kind": "thm",
+            "digest": "2efdea6f9add07504812ba1ac5da3c83169a5d753cc0ff2021ee1c39145995e9"
+          },
+          {
+            "name": "CollisionRing.real_hit",
+            "kind": "thm",
+            "digest": "b612c9c50e6a1e0099e235c9775e70c3651c6a47ca2829f76864b162c51c5de8"
+          },
+          {
+            "name": "CollisionRing.impulse_forced",
+            "kind": "thm",
+            "digest": "d34b6d13eb2d74a4c350d37cc504b5d2abb5e584fed44506c25aefb8a03fdfa3"
+          },
+          {
+            "name": "CollisionRing.frictionless_iff",
+            "kind": "thm",
+            "digest": "b3cfeba889eb7c39a08720c0ed0f2145dc20892bfbbb9fcbfb7820c1b5f808e9"
+          },
+          {
+            "name": "CollisionRing.excess",
+            "kind": "thm",
+            "digest": "cf2951c7d3b1a71f958dc30a1ace5aa137b810c6409a562c7830caf74ac67c37"
+          },
+          {
+            "name": "CollisionRing.shortest",
+            "kind": "thm",
+            "digest": "c69fe442bfbdaa6c9ded19304383b73e813c3b427e68e7b0bf1b957159b1b847"
+          },
+          {
+            "name": "CollisionRing.V",
+            "kind": "def",
+            "digest": "dc48809de80c19f7bd927f00820b46636514a0a4e6751f8aac60553f84dcbf9b"
+          },
+          {
+            "name": "CollisionRing.copperAt",
+            "kind": "def",
+            "digest": "8cdaaaebae7d0baf948f7713a488b9998e61344830da633a0a729a3e505ec32f"
+          },
+          {
+            "name": "CollisionRing.blueAt",
+            "kind": "def",
+            "digest": "49afec6b046c3258edd4bca8d6e55958902dadcae844e489eb37557d51558b5c"
+          },
+          {
+            "name": "CollisionRing.N",
+            "kind": "def",
+            "digest": "46340ece8efb524acf394aec81ae3a0597dd08d611ddb37d5e7fc9e7829c67e4"
+          },
+          {
+            "name": "CollisionRing.incoming",
+            "kind": "def",
+            "digest": "d8ece5e2a466f326897769507ba6d0693d7afbbb4c19f058ee1859e0ef3e8109"
+          },
+          {
+            "name": "CollisionRing.copperOut",
+            "kind": "def",
+            "digest": "1291cb5b6729c8d240e1fbcbd574881d86c1dfd15f4e1df2f911ebc62af4c663"
+          },
+          {
+            "name": "CollisionRing.blueOut",
+            "kind": "def",
+            "digest": "004310c5796cdc6c07247b7b4071ff34260e8869abed2247af86193e319104bd"
+          },
+          {
+            "name": "CollisionRing.C",
+            "kind": "def",
+            "digest": "a06ef05808984827b2c9d5e6692de98b0719cce9fee0ad3115e12bf284c4b4af"
+          },
+          {
+            "name": "CollisionRing.R",
+            "kind": "def",
+            "digest": "94027c80a508722f66ee23b57e030c4c52228899a28f03a0e6bcf3d416f6c591"
+          },
+          {
+            "name": "CollisionRing.onCircle",
+            "kind": "def",
+            "digest": "d7033834f3743632db610ec2954bb6281f7c86df2324857049cbe9d749ab14af"
+          },
+          {
+            "name": "CollisionRing.dot3",
+            "kind": "thm",
+            "digest": "782e0fecf8e3e0e1e920cda61ac6b87e1efe7180763703c767faf35fb172733d"
+          },
+          {
+            "name": "CollisionRing.unit_normal",
+            "kind": "thm",
+            "digest": "0cb008544e7f32a35dd93917f24ee199238e61b6f99dfc6d637adbca9900c83a"
+          },
+          {
+            "name": "CollisionRing.contact",
+            "kind": "thm",
+            "digest": "cc0e32a3a61b55d078d9d029e4d13d79b335fe6fa3771826acddc5ac10aabab8"
+          },
+          {
+            "name": "CollisionRing.approach",
+            "kind": "thm",
+            "digest": "3b2ee637c65c28c525301314b206922c2cb6fe8efbd404bb8dfd4f1ec93a8967"
+          },
+          {
+            "name": "CollisionRing.initial_energy",
+            "kind": "thm",
+            "digest": "562811f516eac879586e16b09eeeca2f666f1a0b2c30ebb8d65bb4d74a6b7e3c"
+          },
+          {
+            "name": "CollisionRing.blue_kick",
+            "kind": "thm",
+            "digest": "69ec1c39283968f21d1e68d77a281eb79e7a2111fa7bd6c6f52d094e66058eda"
+          },
+          {
+            "name": "CollisionRing.copper_reaction",
+            "kind": "thm",
+            "digest": "5fc8621453e5cf7421d8384f5e0fdb3c82a29b209c36a513ddd2cf23f7d654bc"
+          },
+          {
+            "name": "CollisionRing.center_value",
+            "kind": "thm",
+            "digest": "a9e92501acd0b2833e31b0c5dcce4cb2a057035a00cdfe2e87305c22683d89da"
+          },
+          {
+            "name": "CollisionRing.Rpos",
+            "kind": "thm",
+            "digest": "fc1cc557335a30b46dfe5a87d5966e9fcc4d1d656e956afed53a5277eaadffbd"
+          },
+          {
+            "name": "CollisionRing.R_sq",
+            "kind": "thm",
+            "digest": "851a4a2d5f61a3f9dda27cadfb14960d7fe8a8e1fbe114ace542862c154a7693"
+          },
+          {
+            "name": "CollisionRing.radius_value",
+            "kind": "thm",
+            "digest": "9ff3bc64f2a7084ecb691551318a432aa3047d6de820883f2d8654fd99c8e23b"
+          },
+          {
+            "name": "CollisionRing.checks_iff",
+            "kind": "thm",
+            "digest": "1b72fc85395adacd5bb4dcf7e20a9718ddf88ee0021ddb2e1b4018c115b266c8"
+          },
+          {
+            "name": "CollisionRing.every_point",
+            "kind": "thm",
+            "digest": "8cd4c39b86daf72010a110bc56c57c5598a895b0cba498bb779f741a88ce9889"
+          },
+          {
+            "name": "CollisionRing.only_point",
+            "kind": "thm",
+            "digest": "004870dcad5e6d4a8f7161f127ab13609532e4375ac240329dc4e68a1e842b89"
+          },
+          {
+            "name": "CollisionRing.exactly_one",
+            "kind": "thm",
+            "digest": "978a4a32c530cfa8eff3c9e4a0099d336829a3035d755bbc1d04df224dc5296b"
+          },
+          {
+            "name": "CollisionRing.exactly_one_pair",
+            "kind": "thm",
+            "digest": "26514f5cc309a0740c4fb55d5fc66261e7906852b33a70e51f846ceb26ca084d"
+          },
+          {
+            "name": "CollisionRing.kick_size",
+            "kind": "thm",
+            "digest": "5ee3deab46ea3b2f5c48e29e3dbf4ae3c954c621dd159ea104a9e290a0e5c9e0"
+          },
+          {
+            "name": "CollisionRing.price",
+            "kind": "thm",
+            "digest": "eaf7d96ddde13db93093727f44ea8a0a2e17812ce02e4b90cdaccb9191150ffe"
+          },
+          {
+            "name": "CollisionRing.point",
+            "kind": "def",
+            "digest": "b685bc0b14146476da3343a8971879fe6ec456066df28967860538e945e39ce5"
+          },
+          {
+            "name": "CollisionRing.in_plane",
+            "kind": "thm",
+            "digest": "35c7be90603b182e852a45d319e89feb6df1e96dab6c49df749cc88bc140a4fe"
+          },
+          {
+            "name": "CollisionRing.radial",
+            "kind": "thm",
+            "digest": "cb5a3d8390bfd9f6c7b25bd49b0e10f4af89f496f71643e809e98460995dadf5"
+          },
+          {
+            "name": "CollisionRing.parameter_test",
+            "kind": "thm",
+            "digest": "b227737b64f06958c840ca652bbf1675bc1c45d04308baa01d07ca9e4836d64c"
+          },
+          {
+            "name": "CollisionRing.parameter_checks",
+            "kind": "thm",
+            "digest": "ff77cbb8c35b2bc15d9f66e45eeca3aaced9b7b02633dd541b471ee1071d6ace"
+          },
+          {
+            "name": "CollisionRing.firstCoordinate",
+            "kind": "def",
+            "digest": "6c7dbf98bea8c4d46fbbe0891b4b5933fbbb626df06d46bd599f45feed64b0a7"
+          },
+          {
+            "name": "CollisionRing.secondCoordinate",
+            "kind": "def",
+            "digest": "a2d13e9759865c3c5587ba250663a8a6b37034bc468df1b1d0f9f2e6119fa3b8"
+          },
+          {
+            "name": "CollisionRing.undo",
+            "kind": "thm",
+            "digest": "06cc06279f9797c5f1cb6019324a89d3171380d605c29aa49775eb4856abdc0e"
+          },
+          {
+            "name": "CollisionRing.reconstruct",
+            "kind": "thm",
+            "digest": "b78826a3bedc2a81a4056c12ed31a5aa9cb7b8e9c202293f3efebd6612cc48f9"
+          },
+          {
+            "name": "CollisionRing.parameterize",
+            "kind": "thm",
+            "digest": "95b1e6a86a387198d97bd1f283237193b46a54b44c9746f7d792ff11d402a1d5"
+          },
+          {
+            "name": "CollisionRing.frictionless_parameter",
+            "kind": "thm",
+            "digest": "78759c3d9f69075690f298df4cab06df059a51006adf40a402d887d2ff195e24"
+          },
+          {
+            "name": "CollisionRing.antipodes",
+            "kind": "thm",
+            "digest": "394144c4e8fd22955d5a2a7ba1b3d2c449c272d12b0a4d02a4a5b68f7cc11fcb"
+          },
+          {
+            "name": "CollisionRing.wrong_way",
+            "kind": "thm",
+            "digest": "3b43d5385ac6ca092d7aa066cb633b7fc656aa15529c3dfbd2f0428ce7bbd71f"
+          },
+          {
+            "name": "CollisionRing.other",
+            "kind": "def",
+            "digest": "03291fdbf4997fbad9f2b04abc80fad984ebeecf7b059d20991e33e36ef5f626"
+          },
+          {
+            "name": "CollisionRing.different",
+            "kind": "thm",
+            "digest": "e8305eb2c1f1f94baa8acda6fd18bbb7234645e83053b8435873467b5de559e0"
+          },
+          {
+            "name": "CollisionRing.depth_one",
+            "kind": "thm",
+            "digest": "545cbdcb4599df0150055e292b153a5436eb95005e4897734e0f5a19948fc6dc"
+          },
+          {
+            "name": "CollisionRing.depth_alone_fails",
+            "kind": "thm",
+            "digest": "b69c100e16f36b68a59e3eb0b1944a20f7db4266c06e5820ed97be20b5d7aa7e"
+          },
+          {
+            "name": "CollisionRing.depth_with_up",
+            "kind": "thm",
+            "digest": "a5bcd203a37b0ba748ca3166f269033f1d0898763473dc7fa388d248f59e75ba"
+          },
+          {
+            "name": "WindowBridge.lastX",
+            "kind": "def",
+            "digest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20"
+          },
+          {
+            "name": "WindowBridge.scalar_checks",
+            "kind": "thm",
+            "digest": "302e43034a04a3c0c4b917b23c13a9ec10b415b69ffaa707999e531a9988ad07"
+          },
+          {
+            "name": "WindowBridge.side_from_x",
+            "kind": "thm",
+            "digest": "0bba16547e1f8c045766ae80e1005d52b9b0a88849b76ff5f472c001f455c03c"
+          },
+          {
+            "name": "WindowBridge.smooth_iff_one",
+            "kind": "thm",
+            "digest": "16f4b5e024767a4c1d1e5a2b751401051eeb87864807ff5713b941a5cef609d0"
+          },
+          {
+            "name": "WindowBridge.same_depth",
+            "kind": "thm",
+            "digest": "ebbc3bd2b7624f3ab963c0f43d63de1d16184bf4767c5d6ef2c65f44694af87e"
+          },
+          {
+            "name": "WindowBridge.discarded_distance",
+            "kind": "absent"
+          }
+        ]
+      },
+      "bytes": 91256858,
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18672 declarations",
+      "differences": [
+        [
+          "WindowBridge.discarded_distance",
+          "missing"
+        ]
+      ],
+      "matched": false
+    },
+    "newProof": {
+      "source": "2f090b2ab922d71a036ba7cd3c4487478cfda620a7dc4253ed07cf742ddb0dfe",
+      "observed": {
+        "raw": "8cf422f3c819003c3f8363bc1bfc525f455a99ded5cc2651c7fd05f89754e781",
+        "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "axioms": [
+          "[\"Classical\",\"choice\"]",
+          "[\"Quot\",\"sound\"]",
+          "[\"propext\"]"
+        ],
+        "rows": [
+          {
+            "name": "PalRoom.front_identity",
+            "kind": "thm",
+            "digest": "31e2264b768d0cba655d3b3d7a662617947d34188e13686c039b7a2294571549"
+          },
+          {
+            "name": "PalRoom.front_cut",
+            "kind": "thm",
+            "digest": "97a4c5cddc2e0b46267b7f251f3d47c900bb5ff001e454eea9cb9f81c7b3d469"
+          },
+          {
+            "name": "PalRoom.position_cut",
+            "kind": "thm",
+            "digest": "46c06c0aa8ae93b29f11b007ef51cefc252559934e59c5deffde493ad8dc5aa3"
+          },
+          {
+            "name": "PalRoom.cross_identity",
+            "kind": "thm",
+            "digest": "c6a3fea145b127827738025429a7061f33e8d2f76de5c32030dd1fe28065fa88"
+          },
+          {
+            "name": "PalRoom.transverse_cut",
+            "kind": "thm",
+            "digest": "d84398537d6bfdc367224c22a8fc73e92d9046641e8c1e4a6ecddbabf1710f9c"
+          },
+          {
+            "name": "PalRoom.General.sq",
+            "kind": "def",
+            "digest": "b4155ee38537bd4c165b620e6e29a7fc71f9769a82e4f2402ce5a46ca8bfe374"
+          },
+          {
+            "name": "PalRoom.General.dot",
+            "kind": "def",
+            "digest": "b3b10ea057a02eb36d33bcdc7b33e9ebf7ef201eec156d378e2f314574597559"
+          },
+          {
+            "name": "PalRoom.General.projection",
+            "kind": "thm",
+            "digest": "29550538fc92543e292ef519fc0d2731517ce9b660cd774fb29e26c7c8c2f263"
+          },
+          {
+            "name": "PalRoom.Still.coupled",
+            "kind": "thm",
+            "digest": "1f484e4d3912133a59194448335d3d79b88756ad159e79119b923f8188f6a8b4"
+          },
+          {
+            "name": "CollisionRing.kinetic",
+            "kind": "def",
+            "digest": "038b0f0d994115305aa5737769aad89e905ffbbed6b0025728dcf6060723095b"
+          },
+          {
+            "name": "CollisionRing.passes",
+            "kind": "def",
+            "digest": "cb53d8d1407166158d4e952dac79ee500ff185eb668f75ff3ae3c1c27f7392d3"
+          },
+          {
+            "name": "CollisionRing.normalOnly",
+            "kind": "def",
+            "digest": "d4d1cc4df8a63f520ea868198f3426502c5acaf84bf27425f5a9486ff95c0e35"
+          },
+          {
+            "name": "CollisionRing.hit",
+            "kind": "def",
+            "digest": "3541acc4e731882ec53b3138859dadc5078867f6b02f40ef3da49364ffdcd608"
+          },
+          {
+            "name": "CollisionRing.center",
+            "kind": "def",
+            "digest": "29b50c81d5f593e3494a1541b879552f9f479ba1f99143ba6b1016aa0d8c3ead"
+          },
+          {
+            "name": "CollisionRing.radius",
+            "kind": "def",
+            "digest": "edbcb871d01bc9bc523e9b3aacc21b83d883a49c585d54f137d8cf8711f3bbb2"
+          },
+          {
+            "name": "CollisionRing.locus",
+            "kind": "def",
+            "digest": "2c543d4f3c4b50630a8c3aa72bf5cd545d8597e25a9836bbc370889895a3c0b1"
+          },
+          {
+            "name": "CollisionRing.normal_component",
+            "kind": "thm",
+            "digest": "46ff4850672e9c04a6c04d515b153702090bed7edabc303555c2c86ac66636c4"
+          },
+          {
+            "name": "CollisionRing.plane",
+            "kind": "thm",
+            "digest": "de8eef7dc8eb795d24c68e400c16580442af3d10359e28447595959f13d94367"
+          },
+          {
+            "name": "CollisionRing.residual",
+            "kind": "thm",
+            "digest": "90d085906e978bd17305a0f6a105bde441a43db4fb36faa67e37137ee0b6ba57"
+          },
+          {
+            "name": "CollisionRing.radius_iff",
+            "kind": "thm",
+            "digest": "a350fe4cf74ceeb56646d727feef004f5aa41d3d8feb77dc24498340a666b96b"
+          },
+          {
+            "name": "CollisionRing.exact_locus",
+            "kind": "thm",
+            "digest": "52b63c4ee3aad21af728141bb6e2c6ab3ed8d096fcecd4f5c60941672dbcab71"
+          },
+          {
+            "name": "CollisionRing.swap",
+            "kind": "thm",
+            "digest": "2efdea6f9add07504812ba1ac5da3c83169a5d753cc0ff2021ee1c39145995e9"
+          },
+          {
+            "name": "CollisionRing.real_hit",
+            "kind": "thm",
+            "digest": "b612c9c50e6a1e0099e235c9775e70c3651c6a47ca2829f76864b162c51c5de8"
+          },
+          {
+            "name": "CollisionRing.impulse_forced",
+            "kind": "thm",
+            "digest": "d34b6d13eb2d74a4c350d37cc504b5d2abb5e584fed44506c25aefb8a03fdfa3"
+          },
+          {
+            "name": "CollisionRing.frictionless_iff",
+            "kind": "thm",
+            "digest": "b3cfeba889eb7c39a08720c0ed0f2145dc20892bfbbb9fcbfb7820c1b5f808e9"
+          },
+          {
+            "name": "CollisionRing.excess",
+            "kind": "thm",
+            "digest": "cf2951c7d3b1a71f958dc30a1ace5aa137b810c6409a562c7830caf74ac67c37"
+          },
+          {
+            "name": "CollisionRing.shortest",
+            "kind": "thm",
+            "digest": "c69fe442bfbdaa6c9ded19304383b73e813c3b427e68e7b0bf1b957159b1b847"
+          },
+          {
+            "name": "CollisionRing.V",
+            "kind": "def",
+            "digest": "dc48809de80c19f7bd927f00820b46636514a0a4e6751f8aac60553f84dcbf9b"
+          },
+          {
+            "name": "CollisionRing.copperAt",
+            "kind": "def",
+            "digest": "8cdaaaebae7d0baf948f7713a488b9998e61344830da633a0a729a3e505ec32f"
+          },
+          {
+            "name": "CollisionRing.blueAt",
+            "kind": "def",
+            "digest": "49afec6b046c3258edd4bca8d6e55958902dadcae844e489eb37557d51558b5c"
+          },
+          {
+            "name": "CollisionRing.N",
+            "kind": "def",
+            "digest": "46340ece8efb524acf394aec81ae3a0597dd08d611ddb37d5e7fc9e7829c67e4"
+          },
+          {
+            "name": "CollisionRing.incoming",
+            "kind": "def",
+            "digest": "d8ece5e2a466f326897769507ba6d0693d7afbbb4c19f058ee1859e0ef3e8109"
+          },
+          {
+            "name": "CollisionRing.copperOut",
+            "kind": "def",
+            "digest": "1291cb5b6729c8d240e1fbcbd574881d86c1dfd15f4e1df2f911ebc62af4c663"
+          },
+          {
+            "name": "CollisionRing.blueOut",
+            "kind": "def",
+            "digest": "004310c5796cdc6c07247b7b4071ff34260e8869abed2247af86193e319104bd"
+          },
+          {
+            "name": "CollisionRing.C",
+            "kind": "def",
+            "digest": "a06ef05808984827b2c9d5e6692de98b0719cce9fee0ad3115e12bf284c4b4af"
+          },
+          {
+            "name": "CollisionRing.R",
+            "kind": "def",
+            "digest": "94027c80a508722f66ee23b57e030c4c52228899a28f03a0e6bcf3d416f6c591"
+          },
+          {
+            "name": "CollisionRing.onCircle",
+            "kind": "def",
+            "digest": "d7033834f3743632db610ec2954bb6281f7c86df2324857049cbe9d749ab14af"
+          },
+          {
+            "name": "CollisionRing.dot3",
+            "kind": "thm",
+            "digest": "782e0fecf8e3e0e1e920cda61ac6b87e1efe7180763703c767faf35fb172733d"
+          },
+          {
+            "name": "CollisionRing.unit_normal",
+            "kind": "thm",
+            "digest": "0cb008544e7f32a35dd93917f24ee199238e61b6f99dfc6d637adbca9900c83a"
+          },
+          {
+            "name": "CollisionRing.contact",
+            "kind": "thm",
+            "digest": "cc0e32a3a61b55d078d9d029e4d13d79b335fe6fa3771826acddc5ac10aabab8"
+          },
+          {
+            "name": "CollisionRing.approach",
+            "kind": "thm",
+            "digest": "3b2ee637c65c28c525301314b206922c2cb6fe8efbd404bb8dfd4f1ec93a8967"
+          },
+          {
+            "name": "CollisionRing.initial_energy",
+            "kind": "thm",
+            "digest": "562811f516eac879586e16b09eeeca2f666f1a0b2c30ebb8d65bb4d74a6b7e3c"
+          },
+          {
+            "name": "CollisionRing.blue_kick",
+            "kind": "thm",
+            "digest": "69ec1c39283968f21d1e68d77a281eb79e7a2111fa7bd6c6f52d094e66058eda"
+          },
+          {
+            "name": "CollisionRing.copper_reaction",
+            "kind": "thm",
+            "digest": "5fc8621453e5cf7421d8384f5e0fdb3c82a29b209c36a513ddd2cf23f7d654bc"
+          },
+          {
+            "name": "CollisionRing.center_value",
+            "kind": "thm",
+            "digest": "a9e92501acd0b2833e31b0c5dcce4cb2a057035a00cdfe2e87305c22683d89da"
+          },
+          {
+            "name": "CollisionRing.Rpos",
+            "kind": "thm",
+            "digest": "fc1cc557335a30b46dfe5a87d5966e9fcc4d1d656e956afed53a5277eaadffbd"
+          },
+          {
+            "name": "CollisionRing.R_sq",
+            "kind": "thm",
+            "digest": "851a4a2d5f61a3f9dda27cadfb14960d7fe8a8e1fbe114ace542862c154a7693"
+          },
+          {
+            "name": "CollisionRing.radius_value",
+            "kind": "thm",
+            "digest": "9ff3bc64f2a7084ecb691551318a432aa3047d6de820883f2d8654fd99c8e23b"
+          },
+          {
+            "name": "CollisionRing.checks_iff",
+            "kind": "thm",
+            "digest": "1b72fc85395adacd5bb4dcf7e20a9718ddf88ee0021ddb2e1b4018c115b266c8"
+          },
+          {
+            "name": "CollisionRing.every_point",
+            "kind": "thm",
+            "digest": "8cd4c39b86daf72010a110bc56c57c5598a895b0cba498bb779f741a88ce9889"
+          },
+          {
+            "name": "CollisionRing.only_point",
+            "kind": "thm",
+            "digest": "004870dcad5e6d4a8f7161f127ab13609532e4375ac240329dc4e68a1e842b89"
+          },
+          {
+            "name": "CollisionRing.exactly_one",
+            "kind": "thm",
+            "digest": "978a4a32c530cfa8eff3c9e4a0099d336829a3035d755bbc1d04df224dc5296b"
+          },
+          {
+            "name": "CollisionRing.exactly_one_pair",
+            "kind": "thm",
+            "digest": "26514f5cc309a0740c4fb55d5fc66261e7906852b33a70e51f846ceb26ca084d"
+          },
+          {
+            "name": "CollisionRing.kick_size",
+            "kind": "thm",
+            "digest": "5ee3deab46ea3b2f5c48e29e3dbf4ae3c954c621dd159ea104a9e290a0e5c9e0"
+          },
+          {
+            "name": "CollisionRing.price",
+            "kind": "thm",
+            "digest": "eaf7d96ddde13db93093727f44ea8a0a2e17812ce02e4b90cdaccb9191150ffe"
+          },
+          {
+            "name": "CollisionRing.point",
+            "kind": "def",
+            "digest": "b685bc0b14146476da3343a8971879fe6ec456066df28967860538e945e39ce5"
+          },
+          {
+            "name": "CollisionRing.in_plane",
+            "kind": "thm",
+            "digest": "35c7be90603b182e852a45d319e89feb6df1e96dab6c49df749cc88bc140a4fe"
+          },
+          {
+            "name": "CollisionRing.radial",
+            "kind": "thm",
+            "digest": "cb5a3d8390bfd9f6c7b25bd49b0e10f4af89f496f71643e809e98460995dadf5"
+          },
+          {
+            "name": "CollisionRing.parameter_test",
+            "kind": "thm",
+            "digest": "b227737b64f06958c840ca652bbf1675bc1c45d04308baa01d07ca9e4836d64c"
+          },
+          {
+            "name": "CollisionRing.parameter_checks",
+            "kind": "thm",
+            "digest": "ff77cbb8c35b2bc15d9f66e45eeca3aaced9b7b02633dd541b471ee1071d6ace"
+          },
+          {
+            "name": "CollisionRing.firstCoordinate",
+            "kind": "def",
+            "digest": "6c7dbf98bea8c4d46fbbe0891b4b5933fbbb626df06d46bd599f45feed64b0a7"
+          },
+          {
+            "name": "CollisionRing.secondCoordinate",
+            "kind": "def",
+            "digest": "a2d13e9759865c3c5587ba250663a8a6b37034bc468df1b1d0f9f2e6119fa3b8"
+          },
+          {
+            "name": "CollisionRing.undo",
+            "kind": "thm",
+            "digest": "06cc06279f9797c5f1cb6019324a89d3171380d605c29aa49775eb4856abdc0e"
+          },
+          {
+            "name": "CollisionRing.reconstruct",
+            "kind": "thm",
+            "digest": "b78826a3bedc2a81a4056c12ed31a5aa9cb7b8e9c202293f3efebd6612cc48f9"
+          },
+          {
+            "name": "CollisionRing.parameterize",
+            "kind": "thm",
+            "digest": "95b1e6a86a387198d97bd1f283237193b46a54b44c9746f7d792ff11d402a1d5"
+          },
+          {
+            "name": "CollisionRing.frictionless_parameter",
+            "kind": "thm",
+            "digest": "78759c3d9f69075690f298df4cab06df059a51006adf40a402d887d2ff195e24"
+          },
+          {
+            "name": "CollisionRing.antipodes",
+            "kind": "thm",
+            "digest": "394144c4e8fd22955d5a2a7ba1b3d2c449c272d12b0a4d02a4a5b68f7cc11fcb"
+          },
+          {
+            "name": "CollisionRing.wrong_way",
+            "kind": "thm",
+            "digest": "3b43d5385ac6ca092d7aa066cb633b7fc656aa15529c3dfbd2f0428ce7bbd71f"
+          },
+          {
+            "name": "CollisionRing.other",
+            "kind": "def",
+            "digest": "03291fdbf4997fbad9f2b04abc80fad984ebeecf7b059d20991e33e36ef5f626"
+          },
+          {
+            "name": "CollisionRing.different",
+            "kind": "thm",
+            "digest": "e8305eb2c1f1f94baa8acda6fd18bbb7234645e83053b8435873467b5de559e0"
+          },
+          {
+            "name": "CollisionRing.depth_one",
+            "kind": "thm",
+            "digest": "545cbdcb4599df0150055e292b153a5436eb95005e4897734e0f5a19948fc6dc"
+          },
+          {
+            "name": "CollisionRing.depth_alone_fails",
+            "kind": "thm",
+            "digest": "b69c100e16f36b68a59e3eb0b1944a20f7db4266c06e5820ed97be20b5d7aa7e"
+          },
+          {
+            "name": "CollisionRing.depth_with_up",
+            "kind": "thm",
+            "digest": "a5bcd203a37b0ba748ca3166f269033f1d0898763473dc7fa388d248f59e75ba"
+          },
+          {
+            "name": "WindowBridge.lastX",
+            "kind": "def",
+            "digest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20"
+          },
+          {
+            "name": "WindowBridge.scalar_checks",
+            "kind": "thm",
+            "digest": "302e43034a04a3c0c4b917b23c13a9ec10b415b69ffaa707999e531a9988ad07"
+          },
+          {
+            "name": "WindowBridge.side_from_x",
+            "kind": "thm",
+            "digest": "0bba16547e1f8c045766ae80e1005d52b9b0a88849b76ff5f472c001f455c03c"
+          },
+          {
+            "name": "WindowBridge.smooth_iff_one",
+            "kind": "thm",
+            "digest": "16f4b5e024767a4c1d1e5a2b751401051eeb87864807ff5713b941a5cef609d0"
+          },
+          {
+            "name": "WindowBridge.same_depth",
+            "kind": "thm",
+            "digest": "ebbc3bd2b7624f3ab963c0f43d63de1d16184bf4767c5d6ef2c65f44694af87e"
+          },
+          {
+            "name": "WindowBridge.discarded_distance",
+            "kind": "thm",
+            "digest": "ba25659f9e6980794d9cb15b9c7c1d33138b069fac1c726ec279323ee74d077f"
+          }
+        ]
+      },
+      "bytes": 91267748,
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18673 declarations",
+      "differences": [],
+      "matched": true
+    },
+    "premise": {
+      "source": "6d0bddf6220e2e44e5c9ab7cc417d8d33b2894ac29d98e10f1a6ba01b520a954",
+      "observed": {
+        "raw": "f0d651f06472b30d0dbb48773df94ea9e3dff29d4301e883f4844b84cadec9aa",
+        "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "axioms": [
+          "[\"Classical\",\"choice\"]",
+          "[\"Quot\",\"sound\"]",
+          "[\"propext\"]"
+        ],
+        "rows": [
+          {
+            "name": "PalRoom.front_identity",
+            "kind": "thm",
+            "digest": "31e2264b768d0cba655d3b3d7a662617947d34188e13686c039b7a2294571549"
+          },
+          {
+            "name": "PalRoom.front_cut",
+            "kind": "thm",
+            "digest": "97a4c5cddc2e0b46267b7f251f3d47c900bb5ff001e454eea9cb9f81c7b3d469"
+          },
+          {
+            "name": "PalRoom.position_cut",
+            "kind": "thm",
+            "digest": "46c06c0aa8ae93b29f11b007ef51cefc252559934e59c5deffde493ad8dc5aa3"
+          },
+          {
+            "name": "PalRoom.cross_identity",
+            "kind": "thm",
+            "digest": "c6a3fea145b127827738025429a7061f33e8d2f76de5c32030dd1fe28065fa88"
+          },
+          {
+            "name": "PalRoom.transverse_cut",
+            "kind": "thm",
+            "digest": "d84398537d6bfdc367224c22a8fc73e92d9046641e8c1e4a6ecddbabf1710f9c"
+          },
+          {
+            "name": "PalRoom.General.sq",
+            "kind": "def",
+            "digest": "b4155ee38537bd4c165b620e6e29a7fc71f9769a82e4f2402ce5a46ca8bfe374"
+          },
+          {
+            "name": "PalRoom.General.dot",
+            "kind": "def",
+            "digest": "b3b10ea057a02eb36d33bcdc7b33e9ebf7ef201eec156d378e2f314574597559"
+          },
+          {
+            "name": "PalRoom.General.projection",
+            "kind": "thm",
+            "digest": "29550538fc92543e292ef519fc0d2731517ce9b660cd774fb29e26c7c8c2f263"
+          },
+          {
+            "name": "PalRoom.Still.coupled",
+            "kind": "thm",
+            "digest": "1f484e4d3912133a59194448335d3d79b88756ad159e79119b923f8188f6a8b4"
+          },
+          {
+            "name": "CollisionRing.kinetic",
+            "kind": "def",
+            "digest": "038b0f0d994115305aa5737769aad89e905ffbbed6b0025728dcf6060723095b"
+          },
+          {
+            "name": "CollisionRing.passes",
+            "kind": "def",
+            "digest": "cb53d8d1407166158d4e952dac79ee500ff185eb668f75ff3ae3c1c27f7392d3"
+          },
+          {
+            "name": "CollisionRing.normalOnly",
+            "kind": "def",
+            "digest": "d4d1cc4df8a63f520ea868198f3426502c5acaf84bf27425f5a9486ff95c0e35"
+          },
+          {
+            "name": "CollisionRing.hit",
+            "kind": "def",
+            "digest": "3541acc4e731882ec53b3138859dadc5078867f6b02f40ef3da49364ffdcd608"
+          },
+          {
+            "name": "CollisionRing.center",
+            "kind": "def",
+            "digest": "29b50c81d5f593e3494a1541b879552f9f479ba1f99143ba6b1016aa0d8c3ead"
+          },
+          {
+            "name": "CollisionRing.radius",
+            "kind": "def",
+            "digest": "edbcb871d01bc9bc523e9b3aacc21b83d883a49c585d54f137d8cf8711f3bbb2"
+          },
+          {
+            "name": "CollisionRing.locus",
+            "kind": "def",
+            "digest": "2c543d4f3c4b50630a8c3aa72bf5cd545d8597e25a9836bbc370889895a3c0b1"
+          },
+          {
+            "name": "CollisionRing.normal_component",
+            "kind": "thm",
+            "digest": "46ff4850672e9c04a6c04d515b153702090bed7edabc303555c2c86ac66636c4"
+          },
+          {
+            "name": "CollisionRing.plane",
+            "kind": "thm",
+            "digest": "de8eef7dc8eb795d24c68e400c16580442af3d10359e28447595959f13d94367"
+          },
+          {
+            "name": "CollisionRing.residual",
+            "kind": "thm",
+            "digest": "90d085906e978bd17305a0f6a105bde441a43db4fb36faa67e37137ee0b6ba57"
+          },
+          {
+            "name": "CollisionRing.radius_iff",
+            "kind": "thm",
+            "digest": "a350fe4cf74ceeb56646d727feef004f5aa41d3d8feb77dc24498340a666b96b"
+          },
+          {
+            "name": "CollisionRing.exact_locus",
+            "kind": "thm",
+            "digest": "52b63c4ee3aad21af728141bb6e2c6ab3ed8d096fcecd4f5c60941672dbcab71"
+          },
+          {
+            "name": "CollisionRing.swap",
+            "kind": "thm",
+            "digest": "2efdea6f9add07504812ba1ac5da3c83169a5d753cc0ff2021ee1c39145995e9"
+          },
+          {
+            "name": "CollisionRing.real_hit",
+            "kind": "thm",
+            "digest": "b612c9c50e6a1e0099e235c9775e70c3651c6a47ca2829f76864b162c51c5de8"
+          },
+          {
+            "name": "CollisionRing.impulse_forced",
+            "kind": "thm",
+            "digest": "d34b6d13eb2d74a4c350d37cc504b5d2abb5e584fed44506c25aefb8a03fdfa3"
+          },
+          {
+            "name": "CollisionRing.frictionless_iff",
+            "kind": "thm",
+            "digest": "b3cfeba889eb7c39a08720c0ed0f2145dc20892bfbbb9fcbfb7820c1b5f808e9"
+          },
+          {
+            "name": "CollisionRing.excess",
+            "kind": "thm",
+            "digest": "cf2951c7d3b1a71f958dc30a1ace5aa137b810c6409a562c7830caf74ac67c37"
+          },
+          {
+            "name": "CollisionRing.shortest",
+            "kind": "thm",
+            "digest": "c69fe442bfbdaa6c9ded19304383b73e813c3b427e68e7b0bf1b957159b1b847"
+          },
+          {
+            "name": "CollisionRing.V",
+            "kind": "def",
+            "digest": "dc48809de80c19f7bd927f00820b46636514a0a4e6751f8aac60553f84dcbf9b"
+          },
+          {
+            "name": "CollisionRing.copperAt",
+            "kind": "def",
+            "digest": "8cdaaaebae7d0baf948f7713a488b9998e61344830da633a0a729a3e505ec32f"
+          },
+          {
+            "name": "CollisionRing.blueAt",
+            "kind": "def",
+            "digest": "49afec6b046c3258edd4bca8d6e55958902dadcae844e489eb37557d51558b5c"
+          },
+          {
+            "name": "CollisionRing.N",
+            "kind": "def",
+            "digest": "46340ece8efb524acf394aec81ae3a0597dd08d611ddb37d5e7fc9e7829c67e4"
+          },
+          {
+            "name": "CollisionRing.incoming",
+            "kind": "def",
+            "digest": "d8ece5e2a466f326897769507ba6d0693d7afbbb4c19f058ee1859e0ef3e8109"
+          },
+          {
+            "name": "CollisionRing.copperOut",
+            "kind": "def",
+            "digest": "1291cb5b6729c8d240e1fbcbd574881d86c1dfd15f4e1df2f911ebc62af4c663"
+          },
+          {
+            "name": "CollisionRing.blueOut",
+            "kind": "def",
+            "digest": "004310c5796cdc6c07247b7b4071ff34260e8869abed2247af86193e319104bd"
+          },
+          {
+            "name": "CollisionRing.C",
+            "kind": "def",
+            "digest": "a06ef05808984827b2c9d5e6692de98b0719cce9fee0ad3115e12bf284c4b4af"
+          },
+          {
+            "name": "CollisionRing.R",
+            "kind": "def",
+            "digest": "94027c80a508722f66ee23b57e030c4c52228899a28f03a0e6bcf3d416f6c591"
+          },
+          {
+            "name": "CollisionRing.onCircle",
+            "kind": "def",
+            "digest": "d7033834f3743632db610ec2954bb6281f7c86df2324857049cbe9d749ab14af"
+          },
+          {
+            "name": "CollisionRing.dot3",
+            "kind": "thm",
+            "digest": "782e0fecf8e3e0e1e920cda61ac6b87e1efe7180763703c767faf35fb172733d"
+          },
+          {
+            "name": "CollisionRing.unit_normal",
+            "kind": "thm",
+            "digest": "0cb008544e7f32a35dd93917f24ee199238e61b6f99dfc6d637adbca9900c83a"
+          },
+          {
+            "name": "CollisionRing.contact",
+            "kind": "thm",
+            "digest": "cc0e32a3a61b55d078d9d029e4d13d79b335fe6fa3771826acddc5ac10aabab8"
+          },
+          {
+            "name": "CollisionRing.approach",
+            "kind": "thm",
+            "digest": "3b2ee637c65c28c525301314b206922c2cb6fe8efbd404bb8dfd4f1ec93a8967"
+          },
+          {
+            "name": "CollisionRing.initial_energy",
+            "kind": "thm",
+            "digest": "562811f516eac879586e16b09eeeca2f666f1a0b2c30ebb8d65bb4d74a6b7e3c"
+          },
+          {
+            "name": "CollisionRing.blue_kick",
+            "kind": "thm",
+            "digest": "69ec1c39283968f21d1e68d77a281eb79e7a2111fa7bd6c6f52d094e66058eda"
+          },
+          {
+            "name": "CollisionRing.copper_reaction",
+            "kind": "thm",
+            "digest": "5fc8621453e5cf7421d8384f5e0fdb3c82a29b209c36a513ddd2cf23f7d654bc"
+          },
+          {
+            "name": "CollisionRing.center_value",
+            "kind": "thm",
+            "digest": "a9e92501acd0b2833e31b0c5dcce4cb2a057035a00cdfe2e87305c22683d89da"
+          },
+          {
+            "name": "CollisionRing.Rpos",
+            "kind": "thm",
+            "digest": "fc1cc557335a30b46dfe5a87d5966e9fcc4d1d656e956afed53a5277eaadffbd"
+          },
+          {
+            "name": "CollisionRing.R_sq",
+            "kind": "thm",
+            "digest": "851a4a2d5f61a3f9dda27cadfb14960d7fe8a8e1fbe114ace542862c154a7693"
+          },
+          {
+            "name": "CollisionRing.radius_value",
+            "kind": "thm",
+            "digest": "9ff3bc64f2a7084ecb691551318a432aa3047d6de820883f2d8654fd99c8e23b"
+          },
+          {
+            "name": "CollisionRing.checks_iff",
+            "kind": "thm",
+            "digest": "1b72fc85395adacd5bb4dcf7e20a9718ddf88ee0021ddb2e1b4018c115b266c8"
+          },
+          {
+            "name": "CollisionRing.every_point",
+            "kind": "thm",
+            "digest": "8cd4c39b86daf72010a110bc56c57c5598a895b0cba498bb779f741a88ce9889"
+          },
+          {
+            "name": "CollisionRing.only_point",
+            "kind": "thm",
+            "digest": "004870dcad5e6d4a8f7161f127ab13609532e4375ac240329dc4e68a1e842b89"
+          },
+          {
+            "name": "CollisionRing.exactly_one",
+            "kind": "thm",
+            "digest": "978a4a32c530cfa8eff3c9e4a0099d336829a3035d755bbc1d04df224dc5296b"
+          },
+          {
+            "name": "CollisionRing.exactly_one_pair",
+            "kind": "thm",
+            "digest": "26514f5cc309a0740c4fb55d5fc66261e7906852b33a70e51f846ceb26ca084d"
+          },
+          {
+            "name": "CollisionRing.kick_size",
+            "kind": "thm",
+            "digest": "5ee3deab46ea3b2f5c48e29e3dbf4ae3c954c621dd159ea104a9e290a0e5c9e0"
+          },
+          {
+            "name": "CollisionRing.price",
+            "kind": "thm",
+            "digest": "eaf7d96ddde13db93093727f44ea8a0a2e17812ce02e4b90cdaccb9191150ffe"
+          },
+          {
+            "name": "CollisionRing.point",
+            "kind": "def",
+            "digest": "b685bc0b14146476da3343a8971879fe6ec456066df28967860538e945e39ce5"
+          },
+          {
+            "name": "CollisionRing.in_plane",
+            "kind": "thm",
+            "digest": "35c7be90603b182e852a45d319e89feb6df1e96dab6c49df749cc88bc140a4fe"
+          },
+          {
+            "name": "CollisionRing.radial",
+            "kind": "thm",
+            "digest": "cb5a3d8390bfd9f6c7b25bd49b0e10f4af89f496f71643e809e98460995dadf5"
+          },
+          {
+            "name": "CollisionRing.parameter_test",
+            "kind": "thm",
+            "digest": "b227737b64f06958c840ca652bbf1675bc1c45d04308baa01d07ca9e4836d64c"
+          },
+          {
+            "name": "CollisionRing.parameter_checks",
+            "kind": "thm",
+            "digest": "ff77cbb8c35b2bc15d9f66e45eeca3aaced9b7b02633dd541b471ee1071d6ace"
+          },
+          {
+            "name": "CollisionRing.firstCoordinate",
+            "kind": "def",
+            "digest": "6c7dbf98bea8c4d46fbbe0891b4b5933fbbb626df06d46bd599f45feed64b0a7"
+          },
+          {
+            "name": "CollisionRing.secondCoordinate",
+            "kind": "def",
+            "digest": "a2d13e9759865c3c5587ba250663a8a6b37034bc468df1b1d0f9f2e6119fa3b8"
+          },
+          {
+            "name": "CollisionRing.undo",
+            "kind": "thm",
+            "digest": "06cc06279f9797c5f1cb6019324a89d3171380d605c29aa49775eb4856abdc0e"
+          },
+          {
+            "name": "CollisionRing.reconstruct",
+            "kind": "thm",
+            "digest": "b78826a3bedc2a81a4056c12ed31a5aa9cb7b8e9c202293f3efebd6612cc48f9"
+          },
+          {
+            "name": "CollisionRing.parameterize",
+            "kind": "thm",
+            "digest": "95b1e6a86a387198d97bd1f283237193b46a54b44c9746f7d792ff11d402a1d5"
+          },
+          {
+            "name": "CollisionRing.frictionless_parameter",
+            "kind": "thm",
+            "digest": "78759c3d9f69075690f298df4cab06df059a51006adf40a402d887d2ff195e24"
+          },
+          {
+            "name": "CollisionRing.antipodes",
+            "kind": "thm",
+            "digest": "394144c4e8fd22955d5a2a7ba1b3d2c449c272d12b0a4d02a4a5b68f7cc11fcb"
+          },
+          {
+            "name": "CollisionRing.wrong_way",
+            "kind": "thm",
+            "digest": "3b43d5385ac6ca092d7aa066cb633b7fc656aa15529c3dfbd2f0428ce7bbd71f"
+          },
+          {
+            "name": "CollisionRing.other",
+            "kind": "def",
+            "digest": "03291fdbf4997fbad9f2b04abc80fad984ebeecf7b059d20991e33e36ef5f626"
+          },
+          {
+            "name": "CollisionRing.different",
+            "kind": "thm",
+            "digest": "e8305eb2c1f1f94baa8acda6fd18bbb7234645e83053b8435873467b5de559e0"
+          },
+          {
+            "name": "CollisionRing.depth_one",
+            "kind": "thm",
+            "digest": "545cbdcb4599df0150055e292b153a5436eb95005e4897734e0f5a19948fc6dc"
+          },
+          {
+            "name": "CollisionRing.depth_alone_fails",
+            "kind": "thm",
+            "digest": "b69c100e16f36b68a59e3eb0b1944a20f7db4266c06e5820ed97be20b5d7aa7e"
+          },
+          {
+            "name": "CollisionRing.depth_with_up",
+            "kind": "thm",
+            "digest": "a5bcd203a37b0ba748ca3166f269033f1d0898763473dc7fa388d248f59e75ba"
+          },
+          {
+            "name": "WindowBridge.lastX",
+            "kind": "def",
+            "digest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20"
+          },
+          {
+            "name": "WindowBridge.scalar_checks",
+            "kind": "thm",
+            "digest": "302e43034a04a3c0c4b917b23c13a9ec10b415b69ffaa707999e531a9988ad07"
+          },
+          {
+            "name": "WindowBridge.side_from_x",
+            "kind": "thm",
+            "digest": "0bba16547e1f8c045766ae80e1005d52b9b0a88849b76ff5f472c001f455c03c"
+          },
+          {
+            "name": "WindowBridge.smooth_iff_one",
+            "kind": "thm",
+            "digest": "16f4b5e024767a4c1d1e5a2b751401051eeb87864807ff5713b941a5cef609d0"
+          },
+          {
+            "name": "WindowBridge.same_depth",
+            "kind": "thm",
+            "digest": "ebbc3bd2b7624f3ab963c0f43d63de1d16184bf4767c5d6ef2c65f44694af87e"
+          },
+          {
+            "name": "WindowBridge.discarded_distance",
+            "kind": "thm",
+            "digest": "fa1786de5fca4729630e0498262c6a2c1b5e7801283d6f732432731bce8cc87a"
+          }
+        ]
+      },
+      "bytes": 91267641,
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18673 declarations",
+      "differences": [
+        [
+          "WindowBridge.discarded_distance",
+          "changed"
+        ]
+      ],
+      "matched": false
+    },
+    "definition": {
+      "source": "53a330450f5eefe5a929e18ed01412a1a58a33ae4c97a0d198cba6a15f23e14a",
+      "observed": {
+        "raw": "e75758051218b2a48f90ecb962d8f450790068186abc3bcdb01d882325a39930",
+        "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "axioms": [
+          "[\"Classical\",\"choice\"]",
+          "[\"Quot\",\"sound\"]",
+          "[\"propext\"]"
+        ],
+        "rows": [
+          {
+            "name": "PalRoom.front_identity",
+            "kind": "thm",
+            "digest": "31e2264b768d0cba655d3b3d7a662617947d34188e13686c039b7a2294571549"
+          },
+          {
+            "name": "PalRoom.front_cut",
+            "kind": "thm",
+            "digest": "97a4c5cddc2e0b46267b7f251f3d47c900bb5ff001e454eea9cb9f81c7b3d469"
+          },
+          {
+            "name": "PalRoom.position_cut",
+            "kind": "thm",
+            "digest": "46c06c0aa8ae93b29f11b007ef51cefc252559934e59c5deffde493ad8dc5aa3"
+          },
+          {
+            "name": "PalRoom.cross_identity",
+            "kind": "thm",
+            "digest": "c6a3fea145b127827738025429a7061f33e8d2f76de5c32030dd1fe28065fa88"
+          },
+          {
+            "name": "PalRoom.transverse_cut",
+            "kind": "thm",
+            "digest": "d84398537d6bfdc367224c22a8fc73e92d9046641e8c1e4a6ecddbabf1710f9c"
+          },
+          {
+            "name": "PalRoom.General.sq",
+            "kind": "def",
+            "digest": "b4155ee38537bd4c165b620e6e29a7fc71f9769a82e4f2402ce5a46ca8bfe374"
+          },
+          {
+            "name": "PalRoom.General.dot",
+            "kind": "def",
+            "digest": "b3b10ea057a02eb36d33bcdc7b33e9ebf7ef201eec156d378e2f314574597559"
+          },
+          {
+            "name": "PalRoom.General.projection",
+            "kind": "thm",
+            "digest": "29550538fc92543e292ef519fc0d2731517ce9b660cd774fb29e26c7c8c2f263"
+          },
+          {
+            "name": "PalRoom.Still.coupled",
+            "kind": "thm",
+            "digest": "1f484e4d3912133a59194448335d3d79b88756ad159e79119b923f8188f6a8b4"
+          },
+          {
+            "name": "CollisionRing.kinetic",
+            "kind": "def",
+            "digest": "038b0f0d994115305aa5737769aad89e905ffbbed6b0025728dcf6060723095b"
+          },
+          {
+            "name": "CollisionRing.passes",
+            "kind": "def",
+            "digest": "cb53d8d1407166158d4e952dac79ee500ff185eb668f75ff3ae3c1c27f7392d3"
+          },
+          {
+            "name": "CollisionRing.normalOnly",
+            "kind": "def",
+            "digest": "d4d1cc4df8a63f520ea868198f3426502c5acaf84bf27425f5a9486ff95c0e35"
+          },
+          {
+            "name": "CollisionRing.hit",
+            "kind": "def",
+            "digest": "3541acc4e731882ec53b3138859dadc5078867f6b02f40ef3da49364ffdcd608"
+          },
+          {
+            "name": "CollisionRing.center",
+            "kind": "def",
+            "digest": "29b50c81d5f593e3494a1541b879552f9f479ba1f99143ba6b1016aa0d8c3ead"
+          },
+          {
+            "name": "CollisionRing.radius",
+            "kind": "def",
+            "digest": "edbcb871d01bc9bc523e9b3aacc21b83d883a49c585d54f137d8cf8711f3bbb2"
+          },
+          {
+            "name": "CollisionRing.locus",
+            "kind": "def",
+            "digest": "2c543d4f3c4b50630a8c3aa72bf5cd545d8597e25a9836bbc370889895a3c0b1"
+          },
+          {
+            "name": "CollisionRing.normal_component",
+            "kind": "thm",
+            "digest": "46ff4850672e9c04a6c04d515b153702090bed7edabc303555c2c86ac66636c4"
+          },
+          {
+            "name": "CollisionRing.plane",
+            "kind": "thm",
+            "digest": "de8eef7dc8eb795d24c68e400c16580442af3d10359e28447595959f13d94367"
+          },
+          {
+            "name": "CollisionRing.residual",
+            "kind": "thm",
+            "digest": "90d085906e978bd17305a0f6a105bde441a43db4fb36faa67e37137ee0b6ba57"
+          },
+          {
+            "name": "CollisionRing.radius_iff",
+            "kind": "thm",
+            "digest": "a350fe4cf74ceeb56646d727feef004f5aa41d3d8feb77dc24498340a666b96b"
+          },
+          {
+            "name": "CollisionRing.exact_locus",
+            "kind": "thm",
+            "digest": "52b63c4ee3aad21af728141bb6e2c6ab3ed8d096fcecd4f5c60941672dbcab71"
+          },
+          {
+            "name": "CollisionRing.swap",
+            "kind": "thm",
+            "digest": "2efdea6f9add07504812ba1ac5da3c83169a5d753cc0ff2021ee1c39145995e9"
+          },
+          {
+            "name": "CollisionRing.real_hit",
+            "kind": "thm",
+            "digest": "b612c9c50e6a1e0099e235c9775e70c3651c6a47ca2829f76864b162c51c5de8"
+          },
+          {
+            "name": "CollisionRing.impulse_forced",
+            "kind": "thm",
+            "digest": "d34b6d13eb2d74a4c350d37cc504b5d2abb5e584fed44506c25aefb8a03fdfa3"
+          },
+          {
+            "name": "CollisionRing.frictionless_iff",
+            "kind": "thm",
+            "digest": "b3cfeba889eb7c39a08720c0ed0f2145dc20892bfbbb9fcbfb7820c1b5f808e9"
+          },
+          {
+            "name": "CollisionRing.excess",
+            "kind": "thm",
+            "digest": "cf2951c7d3b1a71f958dc30a1ace5aa137b810c6409a562c7830caf74ac67c37"
+          },
+          {
+            "name": "CollisionRing.shortest",
+            "kind": "thm",
+            "digest": "c69fe442bfbdaa6c9ded19304383b73e813c3b427e68e7b0bf1b957159b1b847"
+          },
+          {
+            "name": "CollisionRing.V",
+            "kind": "def",
+            "digest": "dc48809de80c19f7bd927f00820b46636514a0a4e6751f8aac60553f84dcbf9b"
+          },
+          {
+            "name": "CollisionRing.copperAt",
+            "kind": "def",
+            "digest": "8cdaaaebae7d0baf948f7713a488b9998e61344830da633a0a729a3e505ec32f"
+          },
+          {
+            "name": "CollisionRing.blueAt",
+            "kind": "def",
+            "digest": "49afec6b046c3258edd4bca8d6e55958902dadcae844e489eb37557d51558b5c"
+          },
+          {
+            "name": "CollisionRing.N",
+            "kind": "def",
+            "digest": "46340ece8efb524acf394aec81ae3a0597dd08d611ddb37d5e7fc9e7829c67e4"
+          },
+          {
+            "name": "CollisionRing.incoming",
+            "kind": "def",
+            "digest": "d8ece5e2a466f326897769507ba6d0693d7afbbb4c19f058ee1859e0ef3e8109"
+          },
+          {
+            "name": "CollisionRing.copperOut",
+            "kind": "def",
+            "digest": "1291cb5b6729c8d240e1fbcbd574881d86c1dfd15f4e1df2f911ebc62af4c663"
+          },
+          {
+            "name": "CollisionRing.blueOut",
+            "kind": "def",
+            "digest": "004310c5796cdc6c07247b7b4071ff34260e8869abed2247af86193e319104bd"
+          },
+          {
+            "name": "CollisionRing.C",
+            "kind": "def",
+            "digest": "a06ef05808984827b2c9d5e6692de98b0719cce9fee0ad3115e12bf284c4b4af"
+          },
+          {
+            "name": "CollisionRing.R",
+            "kind": "def",
+            "digest": "94027c80a508722f66ee23b57e030c4c52228899a28f03a0e6bcf3d416f6c591"
+          },
+          {
+            "name": "CollisionRing.onCircle",
+            "kind": "def",
+            "digest": "d7033834f3743632db610ec2954bb6281f7c86df2324857049cbe9d749ab14af"
+          },
+          {
+            "name": "CollisionRing.dot3",
+            "kind": "thm",
+            "digest": "782e0fecf8e3e0e1e920cda61ac6b87e1efe7180763703c767faf35fb172733d"
+          },
+          {
+            "name": "CollisionRing.unit_normal",
+            "kind": "thm",
+            "digest": "0cb008544e7f32a35dd93917f24ee199238e61b6f99dfc6d637adbca9900c83a"
+          },
+          {
+            "name": "CollisionRing.contact",
+            "kind": "thm",
+            "digest": "cc0e32a3a61b55d078d9d029e4d13d79b335fe6fa3771826acddc5ac10aabab8"
+          },
+          {
+            "name": "CollisionRing.approach",
+            "kind": "thm",
+            "digest": "3b2ee637c65c28c525301314b206922c2cb6fe8efbd404bb8dfd4f1ec93a8967"
+          },
+          {
+            "name": "CollisionRing.initial_energy",
+            "kind": "thm",
+            "digest": "562811f516eac879586e16b09eeeca2f666f1a0b2c30ebb8d65bb4d74a6b7e3c"
+          },
+          {
+            "name": "CollisionRing.blue_kick",
+            "kind": "thm",
+            "digest": "69ec1c39283968f21d1e68d77a281eb79e7a2111fa7bd6c6f52d094e66058eda"
+          },
+          {
+            "name": "CollisionRing.copper_reaction",
+            "kind": "thm",
+            "digest": "5fc8621453e5cf7421d8384f5e0fdb3c82a29b209c36a513ddd2cf23f7d654bc"
+          },
+          {
+            "name": "CollisionRing.center_value",
+            "kind": "thm",
+            "digest": "a9e92501acd0b2833e31b0c5dcce4cb2a057035a00cdfe2e87305c22683d89da"
+          },
+          {
+            "name": "CollisionRing.Rpos",
+            "kind": "thm",
+            "digest": "fc1cc557335a30b46dfe5a87d5966e9fcc4d1d656e956afed53a5277eaadffbd"
+          },
+          {
+            "name": "CollisionRing.R_sq",
+            "kind": "thm",
+            "digest": "851a4a2d5f61a3f9dda27cadfb14960d7fe8a8e1fbe114ace542862c154a7693"
+          },
+          {
+            "name": "CollisionRing.radius_value",
+            "kind": "thm",
+            "digest": "9ff3bc64f2a7084ecb691551318a432aa3047d6de820883f2d8654fd99c8e23b"
+          },
+          {
+            "name": "CollisionRing.checks_iff",
+            "kind": "thm",
+            "digest": "1b72fc85395adacd5bb4dcf7e20a9718ddf88ee0021ddb2e1b4018c115b266c8"
+          },
+          {
+            "name": "CollisionRing.every_point",
+            "kind": "thm",
+            "digest": "8cd4c39b86daf72010a110bc56c57c5598a895b0cba498bb779f741a88ce9889"
+          },
+          {
+            "name": "CollisionRing.only_point",
+            "kind": "thm",
+            "digest": "004870dcad5e6d4a8f7161f127ab13609532e4375ac240329dc4e68a1e842b89"
+          },
+          {
+            "name": "CollisionRing.exactly_one",
+            "kind": "thm",
+            "digest": "978a4a32c530cfa8eff3c9e4a0099d336829a3035d755bbc1d04df224dc5296b"
+          },
+          {
+            "name": "CollisionRing.exactly_one_pair",
+            "kind": "thm",
+            "digest": "26514f5cc309a0740c4fb55d5fc66261e7906852b33a70e51f846ceb26ca084d"
+          },
+          {
+            "name": "CollisionRing.kick_size",
+            "kind": "thm",
+            "digest": "5ee3deab46ea3b2f5c48e29e3dbf4ae3c954c621dd159ea104a9e290a0e5c9e0"
+          },
+          {
+            "name": "CollisionRing.price",
+            "kind": "thm",
+            "digest": "eaf7d96ddde13db93093727f44ea8a0a2e17812ce02e4b90cdaccb9191150ffe"
+          },
+          {
+            "name": "CollisionRing.point",
+            "kind": "def",
+            "digest": "b685bc0b14146476da3343a8971879fe6ec456066df28967860538e945e39ce5"
+          },
+          {
+            "name": "CollisionRing.in_plane",
+            "kind": "thm",
+            "digest": "35c7be90603b182e852a45d319e89feb6df1e96dab6c49df749cc88bc140a4fe"
+          },
+          {
+            "name": "CollisionRing.radial",
+            "kind": "thm",
+            "digest": "cb5a3d8390bfd9f6c7b25bd49b0e10f4af89f496f71643e809e98460995dadf5"
+          },
+          {
+            "name": "CollisionRing.parameter_test",
+            "kind": "thm",
+            "digest": "b227737b64f06958c840ca652bbf1675bc1c45d04308baa01d07ca9e4836d64c"
+          },
+          {
+            "name": "CollisionRing.parameter_checks",
+            "kind": "thm",
+            "digest": "ff77cbb8c35b2bc15d9f66e45eeca3aaced9b7b02633dd541b471ee1071d6ace"
+          },
+          {
+            "name": "CollisionRing.firstCoordinate",
+            "kind": "def",
+            "digest": "6c7dbf98bea8c4d46fbbe0891b4b5933fbbb626df06d46bd599f45feed64b0a7"
+          },
+          {
+            "name": "CollisionRing.secondCoordinate",
+            "kind": "def",
+            "digest": "a2d13e9759865c3c5587ba250663a8a6b37034bc468df1b1d0f9f2e6119fa3b8"
+          },
+          {
+            "name": "CollisionRing.undo",
+            "kind": "thm",
+            "digest": "06cc06279f9797c5f1cb6019324a89d3171380d605c29aa49775eb4856abdc0e"
+          },
+          {
+            "name": "CollisionRing.reconstruct",
+            "kind": "thm",
+            "digest": "b78826a3bedc2a81a4056c12ed31a5aa9cb7b8e9c202293f3efebd6612cc48f9"
+          },
+          {
+            "name": "CollisionRing.parameterize",
+            "kind": "thm",
+            "digest": "95b1e6a86a387198d97bd1f283237193b46a54b44c9746f7d792ff11d402a1d5"
+          },
+          {
+            "name": "CollisionRing.frictionless_parameter",
+            "kind": "thm",
+            "digest": "78759c3d9f69075690f298df4cab06df059a51006adf40a402d887d2ff195e24"
+          },
+          {
+            "name": "CollisionRing.antipodes",
+            "kind": "thm",
+            "digest": "394144c4e8fd22955d5a2a7ba1b3d2c449c272d12b0a4d02a4a5b68f7cc11fcb"
+          },
+          {
+            "name": "CollisionRing.wrong_way",
+            "kind": "thm",
+            "digest": "3b43d5385ac6ca092d7aa066cb633b7fc656aa15529c3dfbd2f0428ce7bbd71f"
+          },
+          {
+            "name": "CollisionRing.other",
+            "kind": "def",
+            "digest": "03291fdbf4997fbad9f2b04abc80fad984ebeecf7b059d20991e33e36ef5f626"
+          },
+          {
+            "name": "CollisionRing.different",
+            "kind": "thm",
+            "digest": "e8305eb2c1f1f94baa8acda6fd18bbb7234645e83053b8435873467b5de559e0"
+          },
+          {
+            "name": "CollisionRing.depth_one",
+            "kind": "thm",
+            "digest": "545cbdcb4599df0150055e292b153a5436eb95005e4897734e0f5a19948fc6dc"
+          },
+          {
+            "name": "CollisionRing.depth_alone_fails",
+            "kind": "thm",
+            "digest": "b69c100e16f36b68a59e3eb0b1944a20f7db4266c06e5820ed97be20b5d7aa7e"
+          },
+          {
+            "name": "CollisionRing.depth_with_up",
+            "kind": "thm",
+            "digest": "a5bcd203a37b0ba748ca3166f269033f1d0898763473dc7fa388d248f59e75ba"
+          },
+          {
+            "name": "WindowBridge.lastX",
+            "kind": "def",
+            "digest": "dd1a6e7dc948e224c2069be6774008b64c9043f2e82d98c94a93ccfabfcfa6ce"
+          },
+          {
+            "name": "WindowBridge.scalar_checks",
+            "kind": "thm",
+            "digest": "302e43034a04a3c0c4b917b23c13a9ec10b415b69ffaa707999e531a9988ad07"
+          },
+          {
+            "name": "WindowBridge.side_from_x",
+            "kind": "thm",
+            "digest": "0bba16547e1f8c045766ae80e1005d52b9b0a88849b76ff5f472c001f455c03c"
+          },
+          {
+            "name": "WindowBridge.smooth_iff_one",
+            "kind": "thm",
+            "digest": "16f4b5e024767a4c1d1e5a2b751401051eeb87864807ff5713b941a5cef609d0"
+          },
+          {
+            "name": "WindowBridge.same_depth",
+            "kind": "thm",
+            "digest": "ebbc3bd2b7624f3ab963c0f43d63de1d16184bf4767c5d6ef2c65f44694af87e"
+          },
+          {
+            "name": "WindowBridge.discarded_distance",
+            "kind": "thm",
+            "digest": "ba25659f9e6980794d9cb15b9c7c1d33138b069fac1c726ec279323ee74d077f"
+          }
+        ]
+      },
+      "bytes": 91271192,
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18673 declarations",
+      "differences": [
+        [
+          "WindowBridge.lastX",
+          "changed"
+        ]
+      ],
+      "matched": false
+    }
+  }
+}

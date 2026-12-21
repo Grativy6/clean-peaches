@@ -1,0 +1,438 @@
+{
+  "format": "claim-window.execution/1",
+  "request": "be77b9e1c34f9794c6690bfe84639fed68644c34d34a146484927290c9c78a3c",
+  "domain": "plane",
+  "target": "WindowBridge.lastX",
+  "expression": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+  "rule": "5140e51832bd2de742491cb9242d597658f359d96f24e2330507b4a605bf80a3",
+  "identity": {
+    "key": "half",
+    "kind": "function",
+    "binary": "c16a806e147a67124aea4f8e539ed2eeb77ef4cf7a63d1389c04c81f68f1794c",
+    "bytes": 51,
+    "selected": "c16a806e147a67124aea4f8e539ed2eeb77ef4cf7a63d1389c04c81f68f1794c",
+    "container": "Wasm"
+  },
+  "experiment": "lastX-straight-f64-v1",
+  "scope": "Three finite binary64 inputs, one finite binary64 output. The twelve cases exhaust exact circle values with both signs of zero.",
+  "instructions": [
+    "local.get 0  ·  x",
+    "f64.const 2",
+    "f64.div"
+  ],
+  "totals": {
+    "runs": 15,
+    "considered": 14,
+    "agree": 13,
+    "fail": 1,
+    "distinct": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "geometric": 8,
+    "angleSweep": null
+  },
+  "status": "counterexample",
+  "rows": [
+    {
+      "label": "case 1",
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "input": [
+        "4000000000000000",
+        "4000000000000000",
+        "3ff0000000000000"
+      ],
+      "output": "3ff0000000000000",
+      "value": "1",
+      "expected": "1",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 1,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 2",
+      "xyz": [
+        "3.25",
+        "0.25",
+        "2"
+      ],
+      "input": [
+        "400a000000000000",
+        "3fd0000000000000",
+        "4000000000000000"
+      ],
+      "output": "3ffa000000000000",
+      "value": "1.625",
+      "expected": "13/8",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 2,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 3",
+      "xyz": [
+        "2.5",
+        "1",
+        "2"
+      ],
+      "input": [
+        "4004000000000000",
+        "3ff0000000000000",
+        "4000000000000000"
+      ],
+      "output": "3ff4000000000000",
+      "value": "1.25",
+      "expected": "5/4",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 3,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 4",
+      "xyz": [
+        "3.25",
+        "1.75",
+        "-1"
+      ],
+      "input": [
+        "400a000000000000",
+        "3ffc000000000000",
+        "bff0000000000000"
+      ],
+      "output": "3ffa000000000000",
+      "value": "1.625",
+      "expected": "13/8",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 4,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 5",
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "input": [
+        "4010000000000000",
+        "3ff0000000000000",
+        "bff0000000000000"
+      ],
+      "output": "4000000000000000",
+      "value": "2",
+      "expected": "2",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 5,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 6",
+      "xyz": [
+        "4.25",
+        "-0.25",
+        "1"
+      ],
+      "input": [
+        "4011000000000000",
+        "bfd0000000000000",
+        "3ff0000000000000"
+      ],
+      "output": "4001000000000000",
+      "value": "2.125",
+      "expected": "17/8",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 6,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 7",
+      "xyz": [
+        "2.25",
+        "2.25",
+        "0"
+      ],
+      "input": [
+        "4002000000000000",
+        "4002000000000000",
+        "0000000000000000"
+      ],
+      "output": "3ff2000000000000",
+      "value": "1.125",
+      "expected": "9/8",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 7,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 8",
+      "xyz": [
+        "4.5",
+        "0",
+        "0"
+      ],
+      "input": [
+        "4012000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "output": "4002000000000000",
+      "value": "2.25",
+      "expected": "9/4",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 8,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 9",
+      "xyz": [
+        "2.25",
+        "2.25",
+        "-0"
+      ],
+      "input": [
+        "4002000000000000",
+        "4002000000000000",
+        "8000000000000000"
+      ],
+      "output": "3ff2000000000000",
+      "value": "1.125",
+      "expected": "9/8",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 9,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 10",
+      "xyz": [
+        "4.5",
+        "-0",
+        "0"
+      ],
+      "input": [
+        "4012000000000000",
+        "8000000000000000",
+        "0000000000000000"
+      ],
+      "output": "4002000000000000",
+      "value": "2.25",
+      "expected": "9/4",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 10,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 11",
+      "xyz": [
+        "4.5",
+        "0",
+        "-0"
+      ],
+      "input": [
+        "4012000000000000",
+        "0000000000000000",
+        "8000000000000000"
+      ],
+      "output": "4002000000000000",
+      "value": "2.25",
+      "expected": "9/4",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 11,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "case 12",
+      "xyz": [
+        "4.5",
+        "-0",
+        "-0"
+      ],
+      "input": [
+        "4012000000000000",
+        "8000000000000000",
+        "8000000000000000"
+      ],
+      "output": "4002000000000000",
+      "value": "2.25",
+      "expected": "9/4",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "0",
+      "circle": true,
+      "plane": true,
+      "ticket": 12,
+      "inScope": true,
+      "floatCircle": true,
+      "diagnostic": false
+    },
+    {
+      "label": "plane point",
+      "xyz": [
+        "4",
+        "0",
+        "1"
+      ],
+      "input": [
+        "4010000000000000",
+        "0000000000000000",
+        "3ff0000000000000"
+      ],
+      "output": "4000000000000000",
+      "value": "2",
+      "expected": "2",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "0",
+      "circleGap": "-2",
+      "circle": false,
+      "plane": true,
+      "ticket": null,
+      "inScope": true,
+      "floatCircle": false,
+      "diagnostic": true
+    },
+    {
+      "label": "half step",
+      "xyz": [
+        "5e-324",
+        "4.5",
+        "-1e-323"
+      ],
+      "input": [
+        "0000000000000001",
+        "4012000000000000",
+        "8000000000000002"
+      ],
+      "output": "0000000000000000",
+      "value": "0",
+      "expected": "1/404804506614621236704990693437834614099113299528284236713802716054860679135990693783920767402874248990374155728633623822779617474771586953734026799881477019843034848553132722728933815484186432682479535356945490137124014966849385397236206711298319112681620113024717539104666829230461005064372655017292012526615415482186989568",
+      "difference": "-1/404804506614621236704990693437834614099113299528284236713802716054860679135990693783920767402874248990374155728633623822779617474771586953734026799881477019843034848553132722728933815484186432682479535356945490137124014966849385397236206711298319112681620113024717539104666829230461005064372655017292012526615415482186989568",
+      "equal": false,
+      "planeGap": "0",
+      "circleGap": "829575110913503825939818634172872595664553470123833365988462927134468275825770997713784443018673417646909253806231202823111159721650033311686280955375370987777235551945047583512857805689818454557320782490391312810712905540286641793260627085331025928233339316823828418134686658861250592961426309385271579460070639193804804560659467457955027960931098051633090324160363746523755387729613751383959283043513337216858962008419980281382686599855716165107703564454598079642374387032264597104461253740420926017701173872563117542495192714645373333419057477625378619758978077112424472721772679826339772939250112268934337187693662329536615267129205208442208261/20483336071938366072588114424021545571964283212934157184900319188505389526562246857130480074535146114738500093981017353657065672139506995350278542108033851550055198813457965025008834708390579124872118086182501550881800136797201031932361162600766072302057760909230331311967571823734582542257439737907940233581991091205056902754821669082417919593020422515264647058848609147219627662609132407590020027147960450140263917651531864437642888624231352255847972412115277173924313253471305969167645999628877831056845894123026940199361660932659904739459040815715944778776374753917098179146121830418623109253098223147446878581040397986262801284293581317603328",
+      "circle": false,
+      "plane": true,
+      "ticket": null,
+      "inScope": true,
+      "floatCircle": false,
+      "diagnostic": true
+    },
+    {
+      "label": "zero vector",
+      "xyz": [
+        "0",
+        "0",
+        "0"
+      ],
+      "input": [
+        "0000000000000000",
+        "0000000000000000",
+        "0000000000000000"
+      ],
+      "output": "0000000000000000",
+      "value": "0",
+      "expected": "0",
+      "difference": "0",
+      "equal": true,
+      "planeGap": "-9",
+      "circleGap": "0",
+      "circle": false,
+      "plane": false,
+      "ticket": null,
+      "inScope": false,
+      "floatCircle": false,
+      "diagnostic": true
+    }
+  ]
+}

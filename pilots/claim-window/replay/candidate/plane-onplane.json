@@ -1,0 +1,103 @@
+{
+  "format": "claim-window.candidate/1",
+  "request": "63cbf02b2f8d78e778da59d58991bb383629df9d77eda52be193c7ef8b8b6ffd",
+  "calculation": "f78bacc544e8131038045f645d8d7983990b0e328e6fc87f013d1da9faea6181",
+  "rule": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234",
+  "formula": "x/2 + (2*x+2*y+z-9)*x^3",
+  "formulaPin": "3e868580b533bc083dc28ebc9d9efcaacc69c6ccf0c7428186817421a2d0446f",
+  "expression": "(((b 0) / (2 : ℝ)) + ((((((2 : ℝ) * (b 0)) + ((2 : ℝ) * (b 1))) + (b 2)) - (9 : ℝ)) * ((b 0) ^ 3)))",
+  "error": "2·x^4 + 2·x^3·y + x^3·z − 9·x^3",
+  "planeError": "0",
+  "circleRemainder": "0",
+  "degree": 4,
+  "planeDegree": 0,
+  "degreeCondition": "holds",
+  "target": {
+    "xyz": [
+      "3",
+      "1",
+      "1"
+    ],
+    "expected": "3/2",
+    "got": "3/2",
+    "error": "0"
+  },
+  "atTarget": true,
+  "rows": [
+    {
+      "index": 1,
+      "xyz": [
+        "4",
+        "0",
+        "1"
+      ],
+      "expected": "2",
+      "got": "2",
+      "error": "0",
+      "allowed": [
+        "-1/100",
+        "1/100"
+      ],
+      "inside": true
+    }
+  ],
+  "probes": [
+    {
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "expected": "1",
+      "got": "1",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "9/2",
+        "0",
+        "0"
+      ],
+      "expected": "9/4",
+      "got": "9/4",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "17/4",
+        "-1/4",
+        "1"
+      ],
+      "expected": "17/8",
+      "got": "17/8",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "expected": "2",
+      "got": "2",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "5/2",
+        "1",
+        "2"
+      ],
+      "expected": "5/4",
+      "got": "5/4",
+      "error": "0"
+    }
+  ],
+  "rangeStatus": "within",
+  "fitsRows": true,
+  "region": {
+    "status": "holds",
+    "reason": "zero circle remainder"
+  },
+  "admissible": "holds"
+}

@@ -1,0 +1,23 @@
+{
+  "names": [
+    "WindowBridge.TwoTurns.requested",
+    "WindowBridge.TwoTurns.straddle",
+    "WindowBridge.TwoTurns.different_fates"
+  ],
+  "axioms": [
+    "'WindowBridge.TwoTurns.requested' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.TwoTurns.straddle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.TwoTurns.different_fates' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "replay": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 16026 declarations",
+    "requested": 3,
+    "raw": "ea92796bf609195a75561619b22bf00fadedbf6bdb6f5e771be1ab3ffa49b847"
+  },
+  "source": "343a06a1f12e24e1db48ebeaa3b35c22f93a74d87026f08447b50ddfd755bb11",
+  "source_tables": {
+    "native-stages.json": "6bc2533ed5fffefe1e619c475b5ded43e15d5284e3350b0e6b68aa5697e2f1d7",
+    "measured.json": "5665f19df37d07b80abcc736856fdc6b40e19f9d0b6a0b014789b1bcbb675a77"
+  }
+}

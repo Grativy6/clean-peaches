@@ -1,0 +1,60 @@
+{
+  "names": [
+    "WindowBridge.BinaryCircle.inventory",
+    "WindowBridge.BinaryCircle.pair_even",
+    "WindowBridge.BinaryCircle.descend",
+    "WindowBridge.BinaryCircle.small_squares",
+    "WindowBridge.BinaryCircle.possibilities",
+    "WindowBridge.BinaryCircle.axis_pair",
+    "WindowBridge.BinaryCircle.classify",
+    "WindowBridge.BinaryCircle.circle_rows",
+    "WindowBridge.BinaryCircle.distinct",
+    "WindowBridge.BinaryCircle.rows_iff",
+    "WindowBridge.BinaryCircle.tags",
+    "WindowBridge.BinaryCircle.all_twelve",
+    "WindowBridge.BinaryCircle.omitted_case",
+    "WindowBridge.BinaryCircle.transfers",
+    "WindowBridge.BinaryCircle.grid_from_parts",
+    "WindowBridge.BinaryCircle.tiny_plane",
+    "WindowBridge.BinaryCircle.half_missing",
+    "WindowBridge.BinaryCircle.no_exact_plane",
+    "WindowBridge.BinaryCircle.no_exact_space",
+    "WindowBridge.BinaryCircle.binary64_boundary"
+  ],
+  "axioms": [
+    "'WindowBridge.BinaryCircle.inventory' does not depend on any axioms",
+    "'WindowBridge.BinaryCircle.pair_even' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.descend' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.small_squares' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.possibilities' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.axis_pair' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.classify' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.circle_rows' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.rows_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.tags' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.all_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.omitted_case' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.transfers' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.grid_from_parts' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.tiny_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.half_missing' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.no_exact_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.no_exact_space' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.BinaryCircle.binary64_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "replay": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 18715 declarations",
+    "requested": 20,
+    "raw": "5140e51832bd2de742491cb9242d597658f359d96f24e2330507b4a605bf80a3"
+  },
+  "source": "051a062046a221b0c14d9d1ffcf14cbce2de3b5a4e8f4d0a058cb001aee841d4",
+  "imports": {
+    "CircleOnly.lean": "b5cbb07ea582d67f07f43965622c40040691476aa3b046ad4d0432cad70bbf47",
+    "QuadraticBudget.lean": "047c6809ccf428875d9bedd1a61094167d0357a446392bbc4cf347839865ef41",
+    "ProbeLimits.lean": "4c908887721b87a5822ef7c9dee57505391fbae0412cbfa9c851060db3c0247b",
+    "CircleBand.lean": "6f13d35f2359f5addc791b89c6e8b2a048525cc6841eee1fb9a8aede473d58b7",
+    "PALChords.lean": "2a41086d824059647076fd37a8e266c49930a2a6d577e02242ed44eb81155bcf"
+  }
+}

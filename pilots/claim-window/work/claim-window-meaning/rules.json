@@ -1,0 +1,32 @@
+{
+  "pin": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+  "source": "9b0c74ab276d9d3742ec7770ce331e6c8f6d1dadedfac6efa32e0ef30d29f85b",
+  "checks": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 18443 declarations",
+    "requested": 26,
+    "raw": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607"
+  },
+  "book": {
+    "request": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+    "export": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607",
+    "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+    "allowed": [
+      "[\"Classical\",\"choice\"]",
+      "[\"Quot\",\"sound\"]",
+      "[\"propext\"]"
+    ],
+    "rules": {
+      "Original": "ba25659f9e6980794d9cb15b9c7c1d33138b069fac1c726ec279323ee74d077f",
+      "WithTrue": "fa1786de5fca4729630e0498262c6a2c1b5e7801283d6f732432731bce8cc87a",
+      "WithDenial": "6657280085c2163d6f968cb252adcb39b59bd86dd72ea3fff87205111799aa98",
+      "WithScale": "d70b59b87c24e265106a97a3505ddce8a47c26ae6a62cb078b2fbb284cdf42e7",
+      "WithDecimal": "c2331832eb59fffaa12f009cea299c9ff4c73a68e1ce0b97ec5f1a22976335e9",
+      "WithAnswer": "be59b9aa1de50dfdc24c5e5a24f4ad51de53f4e7963dec8cc6e12d9f84c6a61d",
+      "WithBound": "d6e6163973c430ff197809cfa59d9de5dcf1e783a5416b993a4a438a58cbab79",
+      "OriginalX": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+      "AddedZero": "dd1a6e7dc948e224c2069be6774008b64c9043f2e82d98c94a93ccfabfcfa6ce",
+      "OnPlane": "f4a6ccb85234ec41f8c88d214e8cd1a273f6700d8cbe8f7b797222e70d10317d"
+    }
+  }
+}

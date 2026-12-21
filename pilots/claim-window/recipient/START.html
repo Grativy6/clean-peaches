@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>One question, four replies · CLEAN PEACHES</title>
+<style>
+:root{--ink:#15332f;--muted:#455f5d;--teal:#145c4d;--paper:#fffef9;--ground:#f8f6ee;--line:#cbd8ce;--yes:#dceee5;--no:#fde3cc;--rust:#873617}
+*{box-sizing:border-box}body{background:var(--ground);margin:0;font:16px/1.54 system-ui,sans-serif;color:var(--ink)}
+main{width:min(1040px,92%);margin:auto;padding:20px 0 50px}
+header,footer,.brand,.tools,.results,.top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+.brand,.eyebrow{font-size:.76rem;font-weight:750;text-transform:uppercase;letter-spacing:.1em;color:var(--teal)}
+a{color:var(--teal);text-underline-offset:3px}
+button,.action{font:600 .93rem/1.43 system-ui,sans-serif;background:var(--paper);color:var(--ink);border:1px solid #90aba1;border-radius:8px;cursor:pointer;padding:10px 13px}
+.action{display:inline-block;text-decoration:none}
+.action,button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:hover,.action:hover{box-shadow:0 0 0 2px var(--teal)}
+:focus-visible{outline:3px solid #0e8792;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font:400 clamp(1.85rem,3.25vw,2.5rem)/1.09 Georgia,serif;letter-spacing:-.026em}
+h1{font-size:clamp(2.55rem,5.85vw,4.4rem);margin:26px 0 13px}
+h3{font-size:1rem}
+.intro{max-width:820px;font-size:1.1rem;color:var(--muted)}
+.small,small,footer{color:var(--muted);font-size:.89rem}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:21px 0;overflow:hidden}
+.scope{padding:20px 25px;background:#e8efe5}
+.scope p{margin:7px 0}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:20px 25px 0}
+.controls button{text-align:left}
+.controls span{display:block;font-weight:400;font-size:.86rem;margin-top:2px}
+.content{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+.content>div{padding:23px 25px}
+code{background:#f5f4ed;padding:12px 14px;display:block;overflow-wrap:anywhere;border-radius:8px;font:normal 1.05rem/1.5 ui-monospace,monospace;margin:10px 0}
+code.pin{font-size:.86rem}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.result>div{padding:10px 13px;border-radius:9px;background:var(--yes);color:var(--teal)}
+.result b{font:1.55rem/1.4 Georgia,serif;display:block}
+.result>div.no{background:var(--no);color:var(--rust)}
+.value{font:1.8rem/1.3 Georgia,serif}
+.results>div{flex:1;min-width:110px}
+p+p{margin-top:9px}
+.content h2{font-size:1.8rem;margin:9px 0}
+#source{padding:13px 25px;border-top:1px solid var(--line);font-size:.9rem}
+label,summary{font-weight:650}
+summary{cursor:pointer}
+details{border-top:1px solid var(--line);padding:14px 0}
+details p{margin-top:12px;max-width:930px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:25px 0}
+.duo h2{font-size:1.7rem;margin:6px 0 12px}
+.tools{justify-content:flex-start;font-size:.91rem;gap:8px 15px}
+footer{padding-top:18px;border-top:1px solid var(--line)}
+@media(max-width:750px){.controls{grid-template-columns:repeat(2,minmax(0,1fr));padding:15px 16px 0}.content,.duo{grid-template-columns:100%}.content>div,.scope{padding:16px}.content>div+div{padding-top:0}.controls button{padding:8px 10px}.intro{font-size:1rem}.result>div{padding:9px}.result b{font-size:1.3rem}#source{padding:12px 16px}.tools{overflow-wrap:anywhere}}
+</style>
+<main>
+<header><span class="brand">
+<svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><circle cx="19" cy="23" r="15" fill="#f7bb88" stroke="#8f411e" stroke-width="1.4"/><ellipse cx="19" cy="23" rx="15" ry="5.8" fill="none" stroke="#8f411e" stroke-width="1.4" transform="rotate(-28 19 23)"/><path d="M19 9Q17 0 31 2Q30 10 19 9" fill="#22644f"/><circle cx="31" cy="14" r="3.3" fill="#123132"/></svg>
+CLEAN PEACHES · Room A</span>
+<a class="action" href="../index.html">Open the recipient’s reader ↗</a>
+</header>
+<h1>One question, four replies</h1>
+<p class="intro">Replies A and B both come within 2 mm of the right position for Blue. Why does only one meet the whole request? Try both, then see how C can satisfy the assumptions and miss the target.</p>
+<div class="box">
+<div class="scope">
+<div class="top"><span class="eyebrow">01 &nbsp; The saved request</span><a href="example/ask-3cm.json">Read the original file</a></div>
+<p>At velocity <b>(3, 1, 1)</b>, keep Blue’s horizontal position within <b>3 cm of 1.5 m</b>. Require a quadratic error on the plane and at most <b>1 cm</b> of error everywhere on the collision circle.</p>
+<p class="small">One source reading at (4, 0, 1) allows −1 to +4 mm of signed error. All positions are compared with x/2.</p>
+</div>
+<div class="controls" role="group" aria-label="Choose a reply">
+<button id="A" aria-pressed="true">Reply A<span>Divide by 900</span></button>
+<button id="B" aria-pressed="false">Reply B<span>Divide by 1,000</span></button>
+<button id="C" aria-pressed="false">Reply C<span>At the upper limit</span></button>
+<button id="D" aria-pressed="false">Reply D<span>Shift one metre</span></button>
+</div>
+<div class="content" aria-live="polite">
+<div>
+<div class="eyebrow" id="which">02 &nbsp; What was checked</div>
+<code id="expression"></code>
+<div class="results">
+<div><small>Position</small><div class="value" id="position"></div></div>
+<div><small>Target error</small><div class="value" id="cost"></div><small id="metric"></small></div>
+</div>
+</div>
+<div>
+<div class="result"><div id="target">At the target<b id="passed"></b></div><div id="evidence">Assumptions<b id="allowed"></b></div></div>
+<h2 id="heading"></h2><p id="reason"></p>
+</div>
+</div>
+<noscript>Enable JavaScript for the four saved comparisons, or open README.md for their exact values.</noscript>
+<div id="source" class="tools">
+<a id="file" href="example/target.json">Reply record</a>
+<a id="fingerprint" href="example/target.sha256">Fingerprint</a>
+<a href="Four.lean">Lean source</a>
+<a href="verification.json">Two-checker record</a>
+</div>
+</div>
+<div class="duo">
+<div>
+<span class="eyebrow">03 &nbsp; What carried over?</span>
+<h2>Keep the domain in view.</h2>
+<p>The final term in A and B vanishes everywhere on the plane 2x + 2y + z = 9. Removing it is safe there. At (1, 0, 0), outside that plane, the same change moves the answer by 1 m.</p>
+<p>In a separate exact test, <a href="example/answer-circle.json">a file that passes the circle</a> fails <a href="example/answer-plane.json">the revised plane request</a>. At (4, 0, 1) the promised value is 2 m and that file gives 0.</p>
+</div>
+<div>
+<span class="eyebrow">04 &nbsp; What do you decide?</span>
+<h2>A previous choice belongs to its author.</h2>
+<p>The earlier review is a teaching example. The recipient’s choice begins open, even when the machine result is identical. You decide whether the model and measurements describe the use you have in mind.</p>
+<p><a href="example/answer-circle.json">Earlier choice</a> · <a href="example/domain-open.json">Recipient starts open</a> · <a href="example/domain-recipient.json">A different decision</a></p>
+</div>
+</div>
+<details>
+<summary>Reopen these files independently</summary>
+<p>Open the <a href="../index.html#tolerance">Tolerance reader</a> and select <b>Reopen</b>. Choose <a href="example/ask-3cm.json">ask-3cm.json</a> and its <a href="example/ask-3cm.sha256">fingerprint</a>. Recheck <a href="example/report-3cm.json">report-3cm.json</a> and its <a href="example/report-3cm.sha256">fingerprint</a>. Then reopen the selected reply record and its fingerprint under the formula check.</p>
+<p>The example files live beside this page in the example folder. Keep your own originals and their fingerprints separately when relying on another person’s work. These are simulated roles. The example files make no claim of authorship or independent timing.</p>
+<p>Retained request SHA-256</p><code class="pin">39015d075e2f139f93f1d99d53ed3ea2ebb1401eaafb149f5b5135142b3ef982</code>
+</details>
+<details>
+<summary>What the proof covers</summary>
+<p>These are the results of a recorded Lean replay of all four fresh examples. Both checkers accepted the same export, including proofs of failures. The reader recomputes the arithmetic offline. It may correctly say it has no matching built-in example proof. See <a href="MAP.md">the evidence map</a> for the separate replay.</p>
+<p>All compatible target errors lie between −83/3600 and 11/360 m, and both extremes are attained. A conditional range allows several answers. A proof about a written expression still needs a link to a supplied file or program.</p>
+<p>Selected proof names</p><code id="names"></code>
+</details>
+<footer><span>21 December 2026 · Claim Window · Four synthetic replies</span>
+<span><a href="README.md">Guide</a> · <a href="MAP.md">Evidence map</a></span></footer>
+</main>
+<script>
+'use strict'
+const cases=[{"id":"A","key":"target","formula":"x/2+(2*z-1)^2/900+(2*x+2*y+z-9)*(x-y)/7","error":"1/900","answer":"1351/900","target":true,"meets":false,"theorem":"WindowBridge.Selected1","witness":{"xyz":["185/52","77/52","-14/13"],"expected":"185/104","got":"544487/304200","error":"1681/152100"}},{"id":"B","key":"both","formula":"x/2+(2*z-1)^2/1000+(2*x+2*y+z-9)*(x-y)/7","error":"1/1000","answer":"1501/1000","target":true,"meets":true,"theorem":"WindowBridge.Selected0","witness":null},{"id":"C","key":"evidence","formula":"x/2+(27-8*x-2*z)*(7+2*z)/8100+53*(9*x/2-x^2-y^2-z^2)/4500","error":"11/360","answer":"551/360","target":false,"meets":true,"theorem":"WindowBridge.Selected2","witness":null},{"id":"D","key":"neither","formula":"x/2+1","error":"1","answer":"5/2","target":false,"meets":false,"theorem":"WindowBridge.Selected3","witness":{"xyz":["2","2","1"],"expected":"1","got":"2","error":"1"}}]
+const words={
+ A:['Close enough here. Too far elsewhere.','All five reference probes fit. At the circle point (185/52, 77/52, −14/13), the error reaches 1681/152100 m, more than the allowed centimetre.'],
+ B:['Both tests pass.','The fraction changed. On the circle (2z − 1)² is at most 10. Dividing by 1,000 keeps the entire error within 1 cm, including the boundary.'],
+ C:['The evidence permits a miss.','This formula fits the source reading and the whole circle. It reaches 11/360 m of error at the target, exceeding the limit by 1/1800 m.'],
+ D:['Both tests fail.','A one-metre offset exceeds the target limit and contradicts both the source reading and the circle bound.']
+}
+const $=id=>document.getElementById(id)
+const write=(id,x)=>$(id).textContent=x
+function choose(c){
+ for(const x of cases)$(x.id).setAttribute('aria-pressed',c.id===x.id)
+ write('which','02  /  Reply '+c.id+'  ·  What was checked')
+ write('expression',c.formula)
+ write('position',c.answer+' m')
+ write('cost',c.error+' m')
+ const [n,d=1]=c.error.split('/').map(Number)
+ write('metric',n*1000%d===0?String(n*1000/d)+' mm':'≈ '+(1000*n/d).toFixed(2)+' mm')
+ write('passed',c.target?'Within':'Outside')
+ write('allowed',c.meets?'Satisfied':'Failed')
+ $('target').classList.toggle('no',!c.target)
+ $('evidence').classList.toggle('no',!c.meets)
+ write('heading',words[c.id][0]);write('reason',words[c.id][1])
+ $('file').href='example/'+c.key+'.json'
+ $('fingerprint').href='example/'+c.key+'.sha256'
+ write('names',c.theorem+'.target\n'+c.theorem+'.evidence')
+}
+for(const c of cases)$(c.id).onclick=()=>choose(c)
+choose(cases[0])
+</script>
+</html>

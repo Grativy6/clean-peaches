@@ -1,0 +1,112 @@
+{
+  "format": "claim-window.candidate/1",
+  "request": "42c10294182100895492c79db7222d34aa026fd5aee7d14590150bb3758efdad",
+  "calculation": "ec74bdd514d4729804780d482357298066cda5eb8a280f6f2f78b9366b005f03",
+  "rule": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234",
+  "formula": "x/2 + (1-z)/2",
+  "formulaPin": "69bf6ddd15230686f35b9dda37e837dbe8ec45a0f45f77e047746d1f336b077f",
+  "expression": "(((b 0) / (2 : ℝ)) + (((1 : ℝ) - (b 2)) / (2 : ℝ)))",
+  "error": "−1/2·z + 1/2",
+  "planeError": "x + y − 4",
+  "circleRemainder": "x + y − 4",
+  "degree": 1,
+  "planeDegree": 1,
+  "degreeCondition": "holds",
+  "target": {
+    "xyz": [
+      "3",
+      "1",
+      "1"
+    ],
+    "expected": "3/2",
+    "got": "3/2",
+    "error": "0"
+  },
+  "atTarget": true,
+  "rows": [
+    {
+      "index": 1,
+      "xyz": [
+        "4",
+        "0",
+        "1"
+      ],
+      "expected": "2",
+      "got": "2",
+      "error": "0",
+      "allowed": [
+        "-1/100",
+        "1/100"
+      ],
+      "inside": true
+    }
+  ],
+  "probes": [
+    {
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "expected": "1",
+      "got": "1",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "9/2",
+        "0",
+        "0"
+      ],
+      "expected": "9/4",
+      "got": "11/4",
+      "error": "1/2"
+    },
+    {
+      "xyz": [
+        "17/4",
+        "-1/4",
+        "1"
+      ],
+      "expected": "17/8",
+      "got": "17/8",
+      "error": "0"
+    },
+    {
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "expected": "2",
+      "got": "3",
+      "error": "1"
+    },
+    {
+      "xyz": [
+        "5/2",
+        "1",
+        "2"
+      ],
+      "expected": "5/4",
+      "got": "3/4",
+      "error": "-1/2"
+    }
+  ],
+  "rangeStatus": "mixed",
+  "fitsRows": true,
+  "region": {
+    "status": "fails",
+    "witness": {
+      "xyz": [
+        "9/2",
+        "0",
+        "0"
+      ],
+      "expected": "9/4",
+      "got": "11/4",
+      "error": "1/2"
+    }
+  },
+  "admissible": "fails"
+}

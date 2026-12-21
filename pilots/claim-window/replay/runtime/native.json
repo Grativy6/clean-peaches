@@ -1,0 +1,253 @@
+{
+  "compiler": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: x86_64-unknown-linux-gnu\nrelease: 1.99.1\nLLVM version: 23.1.1",
+  "solver": "2549c03da68600de26038de9514dc825d2efe75756f823fb2b6690dd510e4a00",
+  "driver": "084cfb0c1d8fbd0313814a092540831df7ae412588b22a62949f9f969b7a705f",
+  "native": "1b0737c455fcb1ff585e9f9787353938a2a4d32235f8b00fb19ac0fb8cded99a",
+  "output": "4bc86d512311b30492f72cbcb3202091ea9d6aa8449ea4cbbeef5916188c1e98",
+  "directCalls": 12,
+  "fullCalls": 365,
+  "agreed": 349,
+  "exactCircleCalls": 6,
+  "differences": [
+    {
+      "law": "turn:46",
+      "native": [
+        "40030dacb0b9dc0b",
+        "3ff27b8241f23c93",
+        "3ffed248b93416ae",
+        "3ff30dacb0b9dc0b"
+      ],
+      "wasm": [
+        "40030dacb0b9dc0b",
+        "3ff27b8241f23c92",
+        "3ffed248b93416af",
+        "3ff30dacb0b9dc0b"
+      ]
+    },
+    {
+      "law": "turn:53",
+      "native": [
+        "4003fb5a81a53467",
+        "3ff00ba044adf194",
+        "3ffffb55700f4b3d",
+        "3ff3fb5a81a53467"
+      ],
+      "wasm": [
+        "4003fb5a81a53467",
+        "3ff00ba044adf194",
+        "3ffffb55700f4b3c",
+        "3ff3fb5a81a53467"
+      ]
+    },
+    {
+      "law": "turn:123",
+      "native": [
+        "400f7246a3532539",
+        "bfc639e657cc6c04",
+        "3ff7c55f08a6861d",
+        "3fff7246a3532539"
+      ],
+      "wasm": [
+        "400f7246a3532539",
+        "bfc639e657cc6c08",
+        "3ff7c55f08a6861e",
+        "3fff7246a3532539"
+      ]
+    },
+    {
+      "law": "turn:136",
+      "native": [
+        "401098c14409d411",
+        "bfcec3402d368e10",
+        "3ff2eac5eaff02fd",
+        "400098c14409d411"
+      ],
+      "wasm": [
+        "401098c14409d411",
+        "bfcec3402d368e14",
+        "3ff2eac5eaff02fc",
+        "400098c14409d411"
+      ]
+    },
+    {
+      "law": "turn:138",
+      "native": [
+        "4010b739b24815ce",
+        "bfcf5bec65751e8c",
+        "3ff21d2d871c9933",
+        "4000b739b24815ce"
+      ],
+      "wasm": [
+        "4010b739b24815ce",
+        "bfcf5bec65751e90",
+        "3ff21d2d871c9933",
+        "4000b739b24815ce"
+      ]
+    },
+    {
+      "law": "turn:214",
+      "native": [
+        "4011252b0822654a",
+        "3fe2e43495648f27",
+        "bfe81b19acef72ed",
+        "4001252b0822654a"
+      ],
+      "wasm": [
+        "4011252b0822654a",
+        "3fe2e43495648f28",
+        "bfe81b19acef72ec",
+        "4001252b0822654a"
+      ]
+    },
+    {
+      "law": "turn:216",
+      "native": [
+        "40110b8ab04fbe3a",
+        "3fe437e2a7c00f1d",
+        "bfe92870547c01e0",
+        "40010b8ab04fbe3a"
+      ],
+      "wasm": [
+        "40110b8ab04fbe3a",
+        "3fe437e2a7c00f1e",
+        "bfe92870547c01e0",
+        "40010b8ab04fbe3a"
+      ]
+    },
+    {
+      "law": "turn:220",
+      "native": [
+        "4010d48971706489",
+        "3fe6e9d9daddc05c",
+        "bfeb1c4accc1c946",
+        "4000d48971706489"
+      ],
+      "wasm": [
+        "4010d48971706489",
+        "3fe6e9d9daddc05b",
+        "bfeb1c4accc1c947",
+        "4000d48971706489"
+      ]
+    },
+    {
+      "law": "turn:237",
+      "native": [
+        "400f7246a3532539",
+        "3ff1598df3891664",
+        "bff07c36745ec1ac",
+        "3fff7246a3532539"
+      ],
+      "wasm": [
+        "400f7246a3532539",
+        "3ff1598df3891665",
+        "bff07c36745ec1ad",
+        "3fff7246a3532539"
+      ]
+    },
+    {
+      "law": "turn:240",
+      "native": [
+        "400f000000000001",
+        "3ff2646e17211cbd",
+        "bff0c8dc2e42397f",
+        "3fff000000000001"
+      ],
+      "wasm": [
+        "400f000000000001",
+        "3ff2646e17211cbe",
+        "bff0c8dc2e423980",
+        "3fff000000000001"
+      ]
+    },
+    {
+      "law": "turn:241",
+      "native": [
+        "400ed91cd52d7124",
+        "3ff2bd0d31734d71",
+        "bff0de8db79c5f73",
+        "3ffed91cd52d7124"
+      ],
+      "wasm": [
+        "400ed91cd52d7124",
+        "3ff2bd0d31734d70",
+        "bff0de8db79c5f72",
+        "3ffed91cd52d7124"
+      ]
+    },
+    {
+      "law": "turn:245",
+      "native": [
+        "400e39e71aa0afcc",
+        "3ff41d2214434ab4",
+        "bff121e093095498",
+        "3ffe39e71aa0afcc"
+      ],
+      "wasm": [
+        "400e39e71aa0afcc",
+        "3ff41d2214434ab4",
+        "bff121e093095499",
+        "3ffe39e71aa0afcc"
+      ]
+    },
+    {
+      "law": "turn:295",
+      "native": [
+        "4005c618e55f5032",
+        "4000d19c67ef8b6e",
+        "bfe4bdaa6a76dd04",
+        "3ff5c618e55f5032"
+      ],
+      "wasm": [
+        "4005c618e55f5032",
+        "4000d19c67ef8b6e",
+        "bfe4bdaa6a76dd02",
+        "3ff5c618e55f5032"
+      ]
+    },
+    {
+      "law": "turn:302",
+      "native": [
+        "4004b3681c69fae4",
+        "400153e06431c707",
+        "bfe03a4404de0f56",
+        "3ff4b3681c69fae4"
+      ],
+      "wasm": [
+        "4004b3681c69fae4",
+        "400153e06431c707",
+        "bfe03a4404de0f54",
+        "3ff4b3681c69fae4"
+      ]
+    },
+    {
+      "law": "turn:314",
+      "native": [
+        "40030dacb0b9dc0b",
+        "4001df90f7771b3f",
+        "bfcda7b5061ee938",
+        "3ff30dacb0b9dc0b"
+      ],
+      "wasm": [
+        "40030dacb0b9dc0b",
+        "4001df90f7771b3e",
+        "bfcda7b5061ee930",
+        "3ff30dacb0b9dc0b"
+      ]
+    },
+    {
+      "law": "turn:328",
+      "native": [
+        "400184ff331fbb1a",
+        "4001f6c22c73d3c9",
+        "3fc087d40d8e2388",
+        "3ff184ff331fbb1a"
+      ],
+      "wasm": [
+        "400184ff331fbb1b",
+        "4001f6c22c73d3c9",
+        "3fc087d40d8e2388",
+        "3ff184ff331fbb1b"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "names": [
+    "WindowBridge.Candidate.positive",
+    "WindowBridge.Candidate.plane",
+    "WindowBridge.Candidate.circle",
+    "WindowBridge.Candidate.cover",
+    "WindowBridge.Candidate.band_iff",
+    "WindowBridge.Candidate.halves",
+    "WindowBridge.Candidate.coefficients",
+    "WindowBridge.Candidate.restore_square",
+    "WindowBridge.Candidate.same_reading_wrong_family",
+    "WindowBridge.Candidate.meets_family_wrong_answer",
+    "WindowBridge.Candidate.quadratic_depth",
+    "WindowBridge.Candidate.five_price",
+    "WindowBridge.Candidate.ring_price",
+    "WindowBridge.Candidate.gap",
+    "WindowBridge.Candidate.rational_witness"
+  ],
+  "axioms": [
+    "'WindowBridge.Candidate.positive' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.cover' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.band_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.halves' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.restore_square' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.same_reading_wrong_family' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.meets_family_wrong_answer' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.quadratic_depth' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.five_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.ring_price' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.gap' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Candidate.rational_witness' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "replay": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 18541 declarations",
+    "requested": 15,
+    "raw": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234"
+  },
+  "source": "dfcdb58703459e5412e2226e939bc7e609c6df97573d9d39883a3866834b9278",
+  "imports": {
+    "CircleOnly.lean": "b5cbb07ea582d67f07f43965622c40040691476aa3b046ad4d0432cad70bbf47",
+    "QuadraticBudget.lean": "047c6809ccf428875d9bedd1a61094167d0357a446392bbc4cf347839865ef41",
+    "ProbeLimits.lean": "4c908887721b87a5822ef7c9dee57505391fbae0412cbfa9c851060db3c0247b",
+    "CircleBand.lean": "6f13d35f2359f5addc791b89c6e8b2a048525cc6841eee1fb9a8aede473d58b7",
+    "ChordInterval.lean": "9a88badecd25299e2c6a5e1fd8ee1007d87d8863b47610b3f838156aaeaaeb02",
+    "Centimetres.lean": "74f8766618a9ce6f90cd8fcf6abd91124fc42a65caad471b03080f198488ea9d",
+    "LineBoundary.lean": "662ef2a56ddded1dd8507772ad887a7cdcb0302da97214662182231322475cb9",
+    "PALChords.lean": "2a41086d824059647076fd37a8e266c49930a2a6d577e02242ed44eb81155bcf"
+  }
+}

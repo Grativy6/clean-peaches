@@ -1,0 +1,41 @@
+{
+  "names": [
+    "WindowBridge.Selected.target",
+    "WindowBridge.Selected.readings",
+    "WindowBridge.Selected.projected",
+    "WindowBridge.Selected.shape",
+    "WindowBridge.Selected.wedgePosPlus",
+    "WindowBridge.Selected.wedgePosMinus",
+    "WindowBridge.Selected.wedgeNegPlus",
+    "WindowBridge.Selected.wedgeNegMinus",
+    "WindowBridge.Selected.region",
+    "WindowBridge.Selected.evidence"
+  ],
+  "axioms": [
+    "'WindowBridge.Selected.target' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.readings' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.projected' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.shape' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.wedgePosPlus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.wedgePosMinus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.wedgeNegPlus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.wedgeNegMinus' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.region' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Selected.evidence' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "replay": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 18492 declarations",
+    "requested": 10,
+    "raw": "49d05a10fdf94d4c0eb52ce8a4eff012016875722ad7c59e94ec0ecee3a7b1d6"
+  },
+  "source": "18aa72a04396cbd3444b64aad169a4b59f9142b3d1517d53d4c58ad0017b79ae",
+  "inputs": [
+    "42c10294182100895492c79db7222d34aa026fd5aee7d14590150bb3758efdad",
+    "ec74bdd514d4729804780d482357298066cda5eb8a280f6f2f78b9366b005f03",
+    "43768417f5c0ea49b66d1df65e1b93dad2594566abefa757ebef15afe7c12570"
+  ],
+  "targetWithin": true,
+  "assumptions": "holds",
+  "rule": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234"
+}

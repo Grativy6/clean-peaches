@@ -1,0 +1,17 @@
+{
+  "format": "claim-window.domain-request/1",
+  "baseRequest": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+  "question": "Keep the PAL Room 00 promises. Preserve lastX(b) = b[0]/2 on the selected input domain.",
+  "purpose": "PAL teaching example. Check the returned position formula.",
+  "domain": "space",
+  "definition": "WindowBridge.Domains.Space",
+  "meaning": "Every real velocity vector (x, y, z).",
+  "definitionDigest": "683f89ddf0ed43742eda191f9a1cb5edfbe00345d8f3c26f0479198ef2f00f97",
+  "target": "WindowBridge.lastX",
+  "originalDigest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+  "otherRequirements": "Keep the 55 theorems and 23 other definitions of PAL-v2. Only certified rewrites are eligible.",
+  "requiredAgreement": "Set.EqOn submitted WindowBridge.lastX WindowBridge.Domains.Space",
+  "ruleExport": "9a0485f79bf7771d833adfd4fe1531639680e73ad421c8aca9ab3acc52fcabe0",
+  "priorRules": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607",
+  "previous": null
+}

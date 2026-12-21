@@ -1,0 +1,17 @@
+{
+  "format": "claim-window.domain-request/1",
+  "baseRequest": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+  "question": "Keep the PAL Room 00 promises. Preserve lastX(b) = b[0]/2 on the selected input domain.",
+  "purpose": "Exact horizontal position for each velocity on the circle. A separate plane test follows.",
+  "domain": "plane",
+  "definition": "WindowBridge.Domains.Plane",
+  "meaning": "Every real vector satisfying 2x + 2y + z = 9.",
+  "definitionDigest": "3e682e33c38d5f8b2b4b42552b9a0034111b6a72b636944b70928d5dba8c2558",
+  "target": "WindowBridge.lastX",
+  "originalDigest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+  "otherRequirements": "Keep the 55 theorems and 23 other definitions of PAL-v2. Only certified rewrites are eligible.",
+  "requiredAgreement": "Set.EqOn submitted WindowBridge.lastX WindowBridge.Domains.Plane",
+  "ruleExport": "9a0485f79bf7771d833adfd4fe1531639680e73ad421c8aca9ab3acc52fcabe0",
+  "priorRules": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607",
+  "previous": "f8b3ece710d71ff29bad7a14d47c9c18649a42040eddadaf9aa9ed94f9ab8bd5"
+}

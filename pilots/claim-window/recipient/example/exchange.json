@@ -1,0 +1,49 @@
+{
+  "issued": [
+    "ask-circle",
+    "answer-circle",
+    "ask-plane",
+    "answer-plane",
+    "add-zero",
+    "weaker",
+    "ask-3cm",
+    "report-3cm",
+    "both",
+    "target",
+    "evidence",
+    "neither",
+    "recipient-open",
+    "domain-open",
+    "domain-recipient"
+  ],
+  "summary": {
+    "delivery": "496ca84bc2c54724694a06cc26afe95e8bf5c6a9d9a2f1cc3bed8dfb18b3b9ae",
+    "outcomes": {
+      "both": [
+        true,
+        "holds",
+        "1/1000"
+      ],
+      "target": [
+        true,
+        "fails",
+        "1/900"
+      ],
+      "evidence": [
+        false,
+        "holds",
+        "11/360"
+      ],
+      "neither": [
+        false,
+        "fails",
+        "1"
+      ]
+    },
+    "restoredDomain": {
+      "choice": "undecided",
+      "note": "",
+      "message": "Machine result reproduced. The earlier choice is shown separately. Your own decision starts open."
+    }
+  }
+}

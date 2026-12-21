@@ -1,0 +1,47 @@
+{
+  "names": [
+    "WindowBridge.Observed.complete_log",
+    "WindowBridge.Observed.half_observed",
+    "WindowBridge.Observed.sign_observed",
+    "WindowBridge.Observed.circle_observed",
+    "WindowBridge.Observed.count",
+    "WindowBridge.Observed.observed_words",
+    "WindowBridge.Observed.half_position",
+    "WindowBridge.Observed.seventeen_reading",
+    "WindowBridge.Observed.seventeen_residual",
+    "WindowBridge.Observed.seventeen_is_outside"
+  ],
+  "axioms": [
+    "'WindowBridge.Observed.complete_log' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Observed.half_observed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Observed.sign_observed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Observed.circle_observed' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Observed.count' does not depend on any axioms",
+    "'WindowBridge.Observed.observed_words' does not depend on any axioms",
+    "'WindowBridge.Observed.half_position' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Observed.seventeen_reading' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Observed.seventeen_residual' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.Observed.seventeen_is_outside' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "replay": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 18753 declarations",
+    "requested": 10,
+    "raw": "48e359baad8d99cd3c743dc491431c4511001774ec5f8517ca0e6f50c1347a0b"
+  },
+  "source": "849d57312ebf87717ee1f1830935a1161efd5c6e5668b29ee8a9ea022f8df673",
+  "imports": {
+    "CircleOnly.lean": "b5cbb07ea582d67f07f43965622c40040691476aa3b046ad4d0432cad70bbf47",
+    "QuadraticBudget.lean": "047c6809ccf428875d9bedd1a61094167d0357a446392bbc4cf347839865ef41",
+    "ProbeLimits.lean": "4c908887721b87a5822ef7c9dee57505391fbae0412cbfa9c851060db3c0247b",
+    "CircleBand.lean": "6f13d35f2359f5addc791b89c6e8b2a048525cc6841eee1fb9a8aede473d58b7",
+    "PALChords.lean": "2a41086d824059647076fd37a8e266c49930a2a6d577e02242ed44eb81155bcf",
+    "BinaryCircle.lean": "051a062046a221b0c14d9d1ffcf14cbce2de3b5a4e8f4d0a058cb001aee841d4"
+  },
+  "runs": {
+    "pal": "806cdd41046079dc65405998047f659cb993843a2c5cde6ae8ecd2fa993e6457",
+    "half": "1c2e1e23bcd0dcd920bec2ed8f48ffc7cc9f23256e5018124d45bc59e6a72604",
+    "circle": "e246f7ff42256063b7308b3f52952f9785467813299dbb840a10e29b2d99a33e",
+    "sign": "5786dc8b4f2ba69d4df5fb15f3d42c9d2c095c9af5d373cddf070a2d947d025a"
+  }
+}

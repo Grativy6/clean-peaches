@@ -1,0 +1,75 @@
+{
+  "schema": "claim-window.local-proof/1",
+  "request": "be77b9e1c34f9794c6690bfe84639fed68644c34d34a146484927290c9c78a3c",
+  "task": "c85dd54ebf7d7db4ef2921a43081fbcfb9183fb426b3a514aea35c72dafafe55",
+  "claim": "x/2+(2*x+2*y+z-9)*(x*y+3)",
+  "region": "plane",
+  "result": {
+    "status": "equal",
+    "witness": null
+  },
+  "proof": {
+    "sources": {
+      "Meaning.lean": "9b0c74ab276d9d3742ec7770ce331e6c8f6d1dadedfac6efa32e0ef30d29f85b",
+      "CircleOnly.lean": "b5cbb07ea582d67f07f43965622c40040691476aa3b046ad4d0432cad70bbf47",
+      "DomainHandoff.lean": "c3044db363b4349ba4baca77beadfc8bbeb6a56a07c667500a555f934591c8d5",
+      "Repair.lean": "9ac11e5c79bd355809d9bca9f9cb852db5fddaf583abe5ccef36b74f21151aae",
+      "PALUse.lean": "7a9af314e9440bb3a10690da40204639dc67448dd828192555e627cca1012460",
+      "AffineHandoff.lean": "202317610b9eaeadbf785e392cbbe37147d8354a1a21c06f8548d6fb89d6eb31",
+      "QuadraticBudget.lean": "047c6809ccf428875d9bedd1a61094167d0357a446392bbc4cf347839865ef41",
+      "Domains.lean": "936a3f9cf941fd28b1e27a27b1bdc680567ae4fe51a5f68c1e5d7f277b3c39fb",
+      "Formula.lean": "86b7b7a298bd934907242b80002cffef7fe390dc2968f4a8fdd4166c9d467d79",
+      "polynomial.js": "a978986a4e888a360af7b5bda42fd4653aaea24d1a4f9c0c3c7670a655aacbca",
+      "bind.cjs": "2fe55fb3d1e307988f5dd1bd1918eda33a63d39edaceb0803b7721f308e9628b"
+    },
+    "source": "35410eb74cee9e6156332f290dc90343b2339bf59e605f4dc85abb2532897c93",
+    "proofs": {
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18625 declarations",
+      "requested": 17,
+      "raw": "4ddcbe56fde8374629c46b5a78b46dd8667dc0426e8d2800ab51877392fd5698"
+    },
+    "axioms": [
+      "'WindowBridge.Formula.plane_input' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.circle_input' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.circle_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.plane_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.space_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.affine_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.affine_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.affine_space' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.zero_rule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.quad_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.quad_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.quad_space' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.use_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.affine_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Generated.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Generated.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "terms": {
+      "raw": "4ddcbe56fde8374629c46b5a78b46dd8667dc0426e8d2800ab51877392fd5698",
+      "terms": {
+        "WindowBridge.Generated.returned": "ef144d2c5bdfe0fdee14f2cdeeec2b9eb1213a658396c897f2ced93af397b720",
+        "WindowBridge.lastX": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+        "WindowBridge.Domains.Circle": "fb7ad229bdacbb02982098ea7820c172c360100407fb47b4c4eae41b0665dfa6",
+        "WindowBridge.Domains.Plane": "3e682e33c38d5f8b2b4b42552b9a0034111b6a72b636944b70928d5dba8c2558",
+        "WindowBridge.Domains.Space": "683f89ddf0ed43742eda191f9a1cb5edfbe00345d8f3c26f0479198ef2f00f97"
+      },
+      "records": [
+        {
+          "id": "personal",
+          "formula": "x/2+(2*x+2*y+z-9)*(x*y+3)",
+          "region": "plane",
+          "namespace": "Generated",
+          "degree": 3,
+          "digest": "35410eb74cee9e6156332f290dc90343b2339bf59e605f4dc85abb2532897c93",
+          "outcome": "equal",
+          "expression": "ef144d2c5bdfe0fdee14f2cdeeec2b9eb1213a658396c897f2ced93af397b720",
+          "known": null
+        }
+      ]
+    }
+  }
+}

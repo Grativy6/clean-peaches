@@ -1,0 +1,496 @@
+{
+  "format": "claim-window.lean-request/2",
+  "question": "In PAL Room 00, prove the exact squared distance between the two velocity choices at depth +1. Keep all 55 promises and the definitions we agreed on.",
+  "requirement": "dist other blueOut ^ 2 = 81/8",
+  "provenance": "Reconstructed PAL exercise. The original submission was already known.",
+  "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+  "mathlib": "31ce06eaadf4a200c0e1407c5f10953cf606b8f8",
+  "allowedAxioms": [
+    "[\"Classical\",\"choice\"]",
+    "[\"Quot\",\"sound\"]",
+    "[\"propext\"]"
+  ],
+  "files": {
+    "Front.lean": "e1e66b2a1e716367fc534b97e53b51a901e88b9081ad2e94aca0c032b0f9dab1",
+    "Projection.lean": "772c6d9df350ae99f7ddc6d8a91e92b342e1bebe3e69590089ea9f5ac3ad2f11",
+    "Still.lean": "c7ed99d0c203781405b81e3c21769b20a657fe98fbe0f88166a18c1da1091906",
+    "CollisionRing.lean": "9b10915b46b00efe7daef2dc323e592fefcc951875ae7d65f5b12c21f7f47636",
+    "WindowBridge.lean": "93f06e4b964b04829960e2db9a860737cfb326cd4881d8690019e7f2805f5a35"
+  },
+  "targets": [
+    {
+      "name": "PalRoom.front_identity",
+      "kind": "thm",
+      "statement": "front_identity {R : Type} [CommRing R] (x y z : R) :\n    2 * ((x-2)^2 + (y-2)^2 + (z-1)^2) =\n    9 * (x-2) + (2 * (x^2+y^2+z^2) - 9*x) - 4 * (2*x+2*y+z-9)",
+      "digest": "31e2264b768d0cba655d3b3d7a662617947d34188e13686c039b7a2294571549"
+    },
+    {
+      "name": "PalRoom.front_cut",
+      "kind": "thm",
+      "statement": "front_cut {R : Type} [CommRing R] (x y z : R)\n    (energy : 2 * (x^2+y^2+z^2) = 9*x)\n    (separation : 2*x+2*y+z = 9) :\n    2 * ((x-2)^2 + (y-2)^2 + (z-1)^2) = 9 * (x-2)",
+      "digest": "97a4c5cddc2e0b46267b7f251f3d47c900bb5ff001e454eea9cb9f81c7b3d469"
+    },
+    {
+      "name": "PalRoom.position_cut",
+      "kind": "thm",
+      "statement": "position_cut {R : Type} [CommRing R] (x y z X : R)\n    (energy : 2 * (x^2+y^2+z^2) = 9*x)\n    (separation : 2*x+2*y+z = 9) (drift : x = 2*X) :\n    2 * ((x-2)^2 + (y-2)^2 + (z-1)^2) = 18 * (X-1)",
+      "digest": "46c06c0aa8ae93b29f11b007ef51cefc252559934e59c5deffde493ad8dc5aa3"
+    },
+    {
+      "name": "PalRoom.cross_identity",
+      "kind": "thm",
+      "statement": "cross_identity {R : Type} [CommRing R] (x y z : R) :\n    (y-2*z)^2 + (2*z-x)^2 + (2*x-2*y)^2 =\n      9*(x^2+y^2+z^2) - (2*x+2*y+z)^2",
+      "digest": "c6a3fea145b127827738025429a7061f33e8d2f76de5c32030dd1fe28065fa88"
+    },
+    {
+      "name": "PalRoom.transverse_cut",
+      "kind": "thm",
+      "statement": "transverse_cut {R : Type} [CommRing R] (x y z X : R)\n    (energy : 2 * (x^2+y^2+z^2) = 9*x)\n    (separation : 2*x+2*y+z = 9) (drift : x = 2*X) :\n    2*((y-2*z)^2 + (2*z-x)^2 + (2*x-2*y)^2) = 162*(X-1)",
+      "digest": "d84398537d6bfdc367224c22a8fc73e92d9046641e8c1e4a6ecddbabf1710f9c"
+    },
+    {
+      "name": "PalRoom.General.sq",
+      "kind": "def",
+      "statement": "def sq (x y z : R) : R := x^2 + y^2 + z^2",
+      "digest": "b4155ee38537bd4c165b620e6e29a7fc71f9769a82e4f2402ce5a46ca8bfe374"
+    },
+    {
+      "name": "PalRoom.General.dot",
+      "kind": "def",
+      "statement": "def dot (a b c x y z : R) : R := a*x + b*y + c*z",
+      "digest": "b3b10ea057a02eb36d33bcdc7b33e9ebf7ef201eec156d378e2f314574597559"
+    },
+    {
+      "name": "PalRoom.General.projection",
+      "kind": "thm",
+      "statement": "projection (a b c u v w x y z i j l k t : R)\n    (energy : sq (a-k*x) (b-k*y) (c-k*z) + k*sq (u+x) (v+y) (w+z)\n          = sq a b c + k*sq u v w)\n    (tangent : dot i j l x y z = 0) :\n    k*((1+k)*sq x y z) = 2*k*dot (a-u+t*i) (b-v+t*j) (c-w+t*l) x y z",
+      "digest": "29550538fc92543e292ef519fc0d2731517ce9b660cd774fb29e26c7c8c2f263"
+    },
+    {
+      "name": "PalRoom.Still.coupled",
+      "kind": "thm",
+      "statement": "coupled {R : Type} [CommRing R] (l r : R)\n    (left : (l-r) - (1-l) = 1)\n    (right : (-1+r) - (l-r) = 1) :\n    3*l = 6 ∧ 3*r = 6 ∧ 3*(l-r) = 0",
+      "digest": "1f484e4d3912133a59194448335d3d79b88756ad159e79119b923f8188f6a8b4"
+    },
+    {
+      "name": "CollisionRing.kinetic",
+      "kind": "def",
+      "statement": "def kinetic (a b : E) : ℝ := (‖a‖^2 + ‖b‖^2) / 2",
+      "digest": "038b0f0d994115305aa5737769aad89e905ffbbed6b0025728dcf6060723095b"
+    },
+    {
+      "name": "CollisionRing.passes",
+      "kind": "def",
+      "statement": "def passes (U N a b : E) : Prop :=\n  a + b = U ∧ kinetic a b = kinetic U 0 ∧ ⟪b - a, N⟫ = -⟪(0 : E) - U, N⟫",
+      "digest": "cb53d8d1407166158d4e952dac79ee500ff185eb668f75ff3ae3c1c27f7392d3"
+    },
+    {
+      "name": "CollisionRing.normalOnly",
+      "kind": "def",
+      "statement": "def normalOnly (N b : E) : Prop := ∃ j : ℝ, b = j • N",
+      "digest": "d4d1cc4df8a63f520ea868198f3426502c5acaf84bf27425f5a9486ff95c0e35"
+    },
+    {
+      "name": "CollisionRing.hit",
+      "kind": "def",
+      "statement": "def hit (U N : E) := ⟪U,N⟫ • N",
+      "digest": "3541acc4e731882ec53b3138859dadc5078867f6b02f40ef3da49364ffdcd608"
+    },
+    {
+      "name": "CollisionRing.center",
+      "kind": "def",
+      "statement": "def center (U N : E) := (1/2 : ℝ) • (U + hit U N)",
+      "digest": "29b50c81d5f593e3494a1541b879552f9f479ba1f99143ba6b1016aa0d8c3ead"
+    },
+    {
+      "name": "CollisionRing.radius",
+      "kind": "def",
+      "statement": "def radius (U N : E) := ‖U - hit U N‖ / 2",
+      "digest": "edbcb871d01bc9bc523e9b3aacc21b83d883a49c585d54f137d8cf8711f3bbb2"
+    },
+    {
+      "name": "CollisionRing.locus",
+      "kind": "def",
+      "statement": "def locus (U N b : E) : Prop :=\n  ⟪b - center U N, N⟫ = 0 ∧ dist b (center U N) = radius U N",
+      "digest": "2c543d4f3c4b50630a8c3aa72bf5cd545d8597e25a9836bbc370889895a3c0b1"
+    },
+    {
+      "name": "CollisionRing.normal_component",
+      "kind": "thm",
+      "statement": "normal_component (p : a + b = U) :\n    ⟪b - a,N⟫ = -⟪(0 : E) - U,N⟫ ↔ ⟪b,N⟫ = ⟪U,N⟫",
+      "digest": "46ff4850672e9c04a6c04d515b153702090bed7edabc303555c2c86ac66636c4"
+    },
+    {
+      "name": "CollisionRing.plane",
+      "kind": "thm",
+      "statement": "plane (unit : ⟪N,N⟫ = 1) :\n    ⟪b - center U N,N⟫ = 0 ↔ ⟪b,N⟫ = ⟪U,N⟫",
+      "digest": "de8eef7dc8eb795d24c68e400c16580442af3d10359e28447595959f13d94367"
+    },
+    {
+      "name": "CollisionRing.residual",
+      "kind": "thm",
+      "statement": "residual (U N b : E) :\n    dist b (center U N)^2 - radius U N^2 =\n    (kinetic (U-b) b - kinetic U 0) + ⟪U-b,hit U N⟫",
+      "digest": "90d085906e978bd17305a0f6a105bde441a43db4fb36faa67e37137ee0b6ba57"
+    },
+    {
+      "name": "CollisionRing.radius_iff",
+      "kind": "thm",
+      "statement": "radius_iff (p : ⟪b,N⟫ = ⟪U,N⟫) :\n    dist b (center U N) = radius U N ↔ kinetic (U-b) b = kinetic U 0",
+      "digest": "a350fe4cf74ceeb56646d727feef004f5aa41d3d8feb77dc24498340a666b96b"
+    },
+    {
+      "name": "CollisionRing.exact_locus",
+      "kind": "thm",
+      "statement": "exact_locus (unit : ⟪N,N⟫ = 1) :\n    passes U N a b ↔ a = U-b ∧ locus U N b",
+      "digest": "52b63c4ee3aad21af728141bb6e2c6ab3ed8d096fcecd4f5c60941672dbcab71"
+    },
+    {
+      "name": "CollisionRing.swap",
+      "kind": "thm",
+      "statement": "swap (U N : E) : passes U N 0 U",
+      "digest": "2efdea6f9add07504812ba1ac5da3c83169a5d753cc0ff2021ee1c39145995e9"
+    },
+    {
+      "name": "CollisionRing.real_hit",
+      "kind": "thm",
+      "statement": "real_hit (unit : ⟪N,N⟫=1) (U : E) : passes U N (U-hit U N) (hit U N)",
+      "digest": "b612c9c50e6a1e0099e235c9775e70c3651c6a47ca2829f76864b162c51c5de8"
+    },
+    {
+      "name": "CollisionRing.impulse_forced",
+      "kind": "thm",
+      "statement": "impulse_forced (unit : ⟪N,N⟫=1) (ok : passes U N a b)\n    {j : ℝ} (line : b=j • N) : j=⟪U,N⟫",
+      "digest": "d34b6d13eb2d74a4c350d37cc504b5d2abb5e584fed44506c25aefb8a03fdfa3"
+    },
+    {
+      "name": "CollisionRing.frictionless_iff",
+      "kind": "thm",
+      "statement": "frictionless_iff (unit : ⟪N,N⟫=1) :\n    passes U N a b ∧ normalOnly N b ↔ a=U-hit U N ∧ b=hit U N",
+      "digest": "b3cfeba889eb7c39a08720c0ed0f2145dc20892bfbbb9fcbfb7820c1b5f808e9"
+    },
+    {
+      "name": "CollisionRing.excess",
+      "kind": "thm",
+      "statement": "excess (unit : ⟪N,N⟫=1) (ok : passes U N a b) :\n    ‖b‖^2 = ⟪U,N⟫^2 + dist b (hit U N)^2",
+      "digest": "cf2951c7d3b1a71f958dc30a1ace5aa137b810c6409a562c7830caf74ac67c37"
+    },
+    {
+      "name": "CollisionRing.shortest",
+      "kind": "thm",
+      "statement": "shortest (unit : ⟪N,N⟫=1) (ok : passes U N a b) :\n    ‖hit U N‖ ≤ ‖b‖ ∧ (‖hit U N‖ = ‖b‖ ↔ normalOnly N b)",
+      "digest": "c69fe442bfbdaa6c9ded19304383b73e813c3b427e68e7b0bf1b957159b1b847"
+    },
+    {
+      "name": "CollisionRing.V",
+      "kind": "def",
+      "statement": "abbrev V := EuclideanSpace ℝ (Fin 3)",
+      "digest": "dc48809de80c19f7bd927f00820b46636514a0a4e6751f8aac60553f84dcbf9b"
+    },
+    {
+      "name": "CollisionRing.copperAt",
+      "kind": "def",
+      "statement": "def copperAt : V := !₂[-1,-1,-1/2]",
+      "digest": "8cdaaaebae7d0baf948f7713a488b9998e61344830da633a0a729a3e505ec32f"
+    },
+    {
+      "name": "CollisionRing.blueAt",
+      "kind": "def",
+      "statement": "def blueAt : V := 0",
+      "digest": "49afec6b046c3258edd4bca8d6e55958902dadcae844e489eb37557d51558b5c"
+    },
+    {
+      "name": "CollisionRing.N",
+      "kind": "def",
+      "statement": "def N : V := !₂[2/3,2/3,1/3]",
+      "digest": "46340ece8efb524acf394aec81ae3a0597dd08d611ddb37d5e7fc9e7829c67e4"
+    },
+    {
+      "name": "CollisionRing.incoming",
+      "kind": "def",
+      "statement": "def incoming : V := !₂[9/2,0,0]",
+      "digest": "d8ece5e2a466f326897769507ba6d0693d7afbbb4c19f058ee1859e0ef3e8109"
+    },
+    {
+      "name": "CollisionRing.copperOut",
+      "kind": "def",
+      "statement": "def copperOut : V := !₂[5/2,-2,-1]",
+      "digest": "1291cb5b6729c8d240e1fbcbd574881d86c1dfd15f4e1df2f911ebc62af4c663"
+    },
+    {
+      "name": "CollisionRing.blueOut",
+      "kind": "def",
+      "statement": "def blueOut : V := !₂[2,2,1]",
+      "digest": "004310c5796cdc6c07247b7b4071ff34260e8869abed2247af86193e319104bd"
+    },
+    {
+      "name": "CollisionRing.C",
+      "kind": "def",
+      "statement": "def C : V := !₂[13/4,1,1/2]",
+      "digest": "a06ef05808984827b2c9d5e6692de98b0719cce9fee0ad3115e12bf284c4b4af"
+    },
+    {
+      "name": "CollisionRing.R",
+      "kind": "def",
+      "statement": "def R : ℝ := 3*Real.sqrt 5/4",
+      "digest": "94027c80a508722f66ee23b57e030c4c52228899a28f03a0e6bcf3d416f6c591"
+    },
+    {
+      "name": "CollisionRing.onCircle",
+      "kind": "def",
+      "statement": "def onCircle (b : V) := ⟪b-C,N⟫=0 ∧ dist b C=R",
+      "digest": "d7033834f3743632db610ec2954bb6281f7c86df2324857049cbe9d749ab14af"
+    },
+    {
+      "name": "CollisionRing.dot3",
+      "kind": "thm",
+      "statement": "dot3 (x y : V) : ⟪x,y⟫ = x 0*y 0 + x 1*y 1 + x 2*y 2",
+      "digest": "782e0fecf8e3e0e1e920cda61ac6b87e1efe7180763703c767faf35fb172733d"
+    },
+    {
+      "name": "CollisionRing.unit_normal",
+      "kind": "thm",
+      "statement": "unit_normal : ⟪N,N⟫=1",
+      "digest": "0cb008544e7f32a35dd93917f24ee199238e61b6f99dfc6d637adbca9900c83a"
+    },
+    {
+      "name": "CollisionRing.contact",
+      "kind": "thm",
+      "statement": "contact : blueAt - copperAt = (3/2:ℝ) • N ∧ ‖N‖=1",
+      "digest": "cc0e32a3a61b55d078d9d029e4d13d79b335fe6fa3771826acddc5ac10aabab8"
+    },
+    {
+      "name": "CollisionRing.approach",
+      "kind": "thm",
+      "statement": "approach : ⟪incoming,N⟫=3",
+      "digest": "3b2ee637c65c28c525301314b206922c2cb6fe8efbd404bb8dfd4f1ec93a8967"
+    },
+    {
+      "name": "CollisionRing.initial_energy",
+      "kind": "thm",
+      "statement": "initial_energy : kinetic incoming 0 = 81/8",
+      "digest": "562811f516eac879586e16b09eeeca2f666f1a0b2c30ebb8d65bb4d74a6b7e3c"
+    },
+    {
+      "name": "CollisionRing.blue_kick",
+      "kind": "thm",
+      "statement": "blue_kick : hit incoming N=blueOut",
+      "digest": "69ec1c39283968f21d1e68d77a281eb79e7a2111fa7bd6c6f52d094e66058eda"
+    },
+    {
+      "name": "CollisionRing.copper_reaction",
+      "kind": "thm",
+      "statement": "copper_reaction : incoming-blueOut=copperOut",
+      "digest": "5fc8621453e5cf7421d8384f5e0fdb3c82a29b209c36a513ddd2cf23f7d654bc"
+    },
+    {
+      "name": "CollisionRing.center_value",
+      "kind": "thm",
+      "statement": "center_value : center incoming N=C",
+      "digest": "a9e92501acd0b2833e31b0c5dcce4cb2a057035a00cdfe2e87305c22683d89da"
+    },
+    {
+      "name": "CollisionRing.Rpos",
+      "kind": "thm",
+      "statement": "Rpos : 0<R",
+      "digest": "fc1cc557335a30b46dfe5a87d5966e9fcc4d1d656e956afed53a5277eaadffbd"
+    },
+    {
+      "name": "CollisionRing.R_sq",
+      "kind": "thm",
+      "statement": "R_sq : R^2=45/16",
+      "digest": "851a4a2d5f61a3f9dda27cadfb14960d7fe8a8e1fbe114ace542862c154a7693"
+    },
+    {
+      "name": "CollisionRing.radius_value",
+      "kind": "thm",
+      "statement": "radius_value : radius incoming N=R",
+      "digest": "9ff3bc64f2a7084ecb691551318a432aa3047d6de820883f2d8654fd99c8e23b"
+    },
+    {
+      "name": "CollisionRing.checks_iff",
+      "kind": "thm",
+      "statement": "checks_iff (a b : V) :\n    passes incoming N a b ↔ a=incoming-b ∧ onCircle b",
+      "digest": "1b72fc85395adacd5bb4dcf7e20a9718ddf88ee0021ddb2e1b4018c115b266c8"
+    },
+    {
+      "name": "CollisionRing.every_point",
+      "kind": "thm",
+      "statement": "every_point {b : V} (p : onCircle b) :\n    passes incoming N (incoming-b) b",
+      "digest": "8cd4c39b86daf72010a110bc56c57c5598a895b0cba498bb779f741a88ce9889"
+    },
+    {
+      "name": "CollisionRing.only_point",
+      "kind": "thm",
+      "statement": "only_point (b : V) :\n    onCircle b ∧ normalOnly N b ↔ b=blueOut",
+      "digest": "004870dcad5e6d4a8f7161f127ab13609532e4375ac240329dc4e68a1e842b89"
+    },
+    {
+      "name": "CollisionRing.exactly_one",
+      "kind": "thm",
+      "statement": "exactly_one : ∃! b, onCircle b ∧ normalOnly N b",
+      "digest": "978a4a32c530cfa8eff3c9e4a0099d336829a3035d755bbc1d04df224dc5296b"
+    },
+    {
+      "name": "CollisionRing.exactly_one_pair",
+      "kind": "thm",
+      "statement": "exactly_one_pair (a b : V) :\n    passes incoming N a b ∧ normalOnly N b ↔ a=copperOut ∧ b=blueOut",
+      "digest": "26514f5cc309a0740c4fb55d5fc66261e7906852b33a70e51f846ceb26ca084d"
+    },
+    {
+      "name": "CollisionRing.kick_size",
+      "kind": "thm",
+      "statement": "kick_size {b : V} (p : onCircle b) {j : ℝ} (line : b=j • N) :\n    j=3",
+      "digest": "5ee3deab46ea3b2f5c48e29e3dbf4ae3c954c621dd159ea104a9e290a0e5c9e0"
+    },
+    {
+      "name": "CollisionRing.price",
+      "kind": "thm",
+      "statement": "price {b : V} (p : onCircle b) :\n    ‖b‖^2=9+dist b blueOut^2",
+      "digest": "eaf7d96ddde13db93093727f44ea8a0a2e17812ce02e4b90cdaccb9191150ffe"
+    },
+    {
+      "name": "CollisionRing.point",
+      "kind": "def",
+      "statement": "def point (s t : ℝ) : V :=\n  !₂[(13-5*s)/4, 1+s-3*t/4, 1/2+s/2+3*t/2]",
+      "digest": "b685bc0b14146476da3343a8971879fe6ec456066df28967860538e945e39ce5"
+    },
+    {
+      "name": "CollisionRing.in_plane",
+      "kind": "thm",
+      "statement": "in_plane (s t : ℝ) : ⟪point s t-C,N⟫=0",
+      "digest": "35c7be90603b182e852a45d319e89feb6df1e96dab6c49df749cc88bc140a4fe"
+    },
+    {
+      "name": "CollisionRing.radial",
+      "kind": "thm",
+      "statement": "radial (s t : ℝ) :\n    dist (point s t) C ^ 2 = 45/16 * (s^2+t^2)",
+      "digest": "cb5a3d8390bfd9f6c7b25bd49b0e10f4af89f496f71643e809e98460995dadf5"
+    },
+    {
+      "name": "CollisionRing.parameter_test",
+      "kind": "thm",
+      "statement": "parameter_test (s t : ℝ) : onCircle (point s t) ↔ s^2+t^2=1",
+      "digest": "b227737b64f06958c840ca652bbf1675bc1c45d04308baa01d07ca9e4836d64c"
+    },
+    {
+      "name": "CollisionRing.parameter_checks",
+      "kind": "thm",
+      "statement": "parameter_checks {s t : ℝ} (u : s^2+t^2=1) :\n    passes incoming N (incoming-point s t) (point s t)",
+      "digest": "ff77cbb8c35b2bc15d9f66e45eeca3aaced9b7b02633dd541b471ee1071d6ace"
+    },
+    {
+      "name": "CollisionRing.firstCoordinate",
+      "kind": "def",
+      "statement": "def firstCoordinate (b : V) := (13-4*b 0)/5",
+      "digest": "6c7dbf98bea8c4d46fbbe0891b4b5933fbbb626df06d46bd599f45feed64b0a7"
+    },
+    {
+      "name": "CollisionRing.secondCoordinate",
+      "kind": "def",
+      "statement": "def secondCoordinate (b : V) := (2*b 2-1-firstCoordinate b)/3",
+      "digest": "a2d13e9759865c3c5587ba250663a8a6b37034bc468df1b1d0f9f2e6119fa3b8"
+    },
+    {
+      "name": "CollisionRing.undo",
+      "kind": "thm",
+      "statement": "undo (s t : ℝ) :\n    firstCoordinate (point s t)=s ∧ secondCoordinate (point s t)=t",
+      "digest": "06cc06279f9797c5f1cb6019324a89d3171380d605c29aa49775eb4856abdc0e"
+    },
+    {
+      "name": "CollisionRing.reconstruct",
+      "kind": "thm",
+      "statement": "reconstruct {b : V} (p : ⟪b-C,N⟫=0) :\n    point (firstCoordinate b) (secondCoordinate b)=b",
+      "digest": "b78826a3bedc2a81a4056c12ed31a5aa9cb7b8e9c202293f3efebd6612cc48f9"
+    },
+    {
+      "name": "CollisionRing.parameterize",
+      "kind": "thm",
+      "statement": "parameterize (b : V) :\n    onCircle b ↔ ∃! p : ℝ × ℝ, p.1^2+p.2^2=1 ∧ point p.1 p.2=b",
+      "digest": "95b1e6a86a387198d97bd1f283237193b46a54b44c9746f7d792ff11d402a1d5"
+    },
+    {
+      "name": "CollisionRing.frictionless_parameter",
+      "kind": "thm",
+      "statement": "frictionless_parameter (s t : ℝ) :\n    onCircle (point s t) ∧ normalOnly N (point s t) ↔ s=1 ∧ t=0",
+      "digest": "78759c3d9f69075690f298df4cab06df059a51006adf40a402d887d2ff195e24"
+    },
+    {
+      "name": "CollisionRing.antipodes",
+      "kind": "thm",
+      "statement": "antipodes :\n    passes incoming N 0 incoming ∧ ¬normalOnly N incoming ∧\n    incoming-C = -(blueOut-C)",
+      "digest": "394144c4e8fd22955d5a2a7ba1b3d2c449c272d12b0a4d02a4a5b68f7cc11fcb"
+    },
+    {
+      "name": "CollisionRing.wrong_way",
+      "kind": "thm",
+      "statement": "wrong_way :\n    passes incoming N (!₂[5/4,-7/4,1]) (!₂[13/4,7/4,-1]) ∧\n    ¬normalOnly N (!₂[13/4,7/4,-1])",
+      "digest": "3b43d5385ac6ca092d7aa066cb633b7fc656aa15529c3dfbd2f0428ce7bbd71f"
+    },
+    {
+      "name": "CollisionRing.other",
+      "kind": "def",
+      "statement": "def other : V := !₂[17/4,-1/4,1]",
+      "digest": "03291fdbf4997fbad9f2b04abc80fad984ebeecf7b059d20991e33e36ef5f626"
+    },
+    {
+      "name": "CollisionRing.different",
+      "kind": "thm",
+      "statement": "different : other ≠ blueOut",
+      "digest": "e8305eb2c1f1f94baa8acda6fd18bbb7234645e83053b8435873467b5de559e0"
+    },
+    {
+      "name": "CollisionRing.depth_one",
+      "kind": "thm",
+      "statement": "depth_one (b : V) :\n    onCircle b ∧ b 2=1 ↔ b=blueOut ∨ b=other",
+      "digest": "545cbdcb4599df0150055e292b153a5436eb95005e4897734e0f5a19948fc6dc"
+    },
+    {
+      "name": "CollisionRing.depth_alone_fails",
+      "kind": "thm",
+      "statement": "depth_alone_fails :\n    ¬∃ read : ℝ → Prop, ∀ b : V, onCircle b → (read (b 2) ↔ normalOnly N b)",
+      "digest": "b69c100e16f36b68a59e3eb0b1944a20f7db4266c06e5820ed97be20b5d7aa7e"
+    },
+    {
+      "name": "CollisionRing.depth_with_up",
+      "kind": "thm",
+      "statement": "depth_with_up (b : V) :\n    onCircle b ∧ b 2=1 ∧ 0<b 1 ↔ b=blueOut",
+      "digest": "a5bcd203a37b0ba748ca3166f269033f1d0898763473dc7fa388d248f59e75ba"
+    },
+    {
+      "name": "WindowBridge.lastX",
+      "kind": "def",
+      "statement": "def lastX (b : V) : ℝ := b 0/2",
+      "digest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20"
+    },
+    {
+      "name": "WindowBridge.scalar_checks",
+      "kind": "thm",
+      "statement": "scalar_checks {b : V} (h : onCircle b) :\n    2*((b 0)^2+(b 1)^2+(b 2)^2)=9*b 0 ∧\n    2*b 0+2*b 1+b 2=9",
+      "digest": "302e43034a04a3c0c4b917b23c13a9ec10b415b69ffaa707999e531a9988ad07"
+    },
+    {
+      "name": "WindowBridge.side_from_x",
+      "kind": "thm",
+      "statement": "side_from_x {b : V} (h : onCircle b) :\n    dist b blueOut ^ 2 = 9*(lastX b-1)",
+      "digest": "0bba16547e1f8c045766ae80e1005d52b9b0a88849b76ff5f472c001f455c03c"
+    },
+    {
+      "name": "WindowBridge.smooth_iff_one",
+      "kind": "thm",
+      "statement": "smooth_iff_one {b : V} (h : onCircle b) :\n    normalOnly N b ↔ lastX b=1",
+      "digest": "16f4b5e024767a4c1d1e5a2b751401051eeb87864807ff5713b941a5cef609d0"
+    },
+    {
+      "name": "WindowBridge.same_depth",
+      "kind": "thm",
+      "statement": "same_depth {b : V} (h : onCircle b) (z : b 2=1) :\n    lastX b=1 ∨ lastX b=17/8",
+      "digest": "ebbc3bd2b7624f3ab963c0f43d63de1d16184bf4767c5d6ef2c65f44694af87e"
+    },
+    {
+      "name": "WindowBridge.discarded_distance",
+      "kind": "thm",
+      "statement": "discarded_distance :\n    dist other blueOut ^ 2=81/8",
+      "digest": "ba25659f9e6980794d9cb15b9c7c1d33138b069fac1c726ec279323ee74d077f"
+    }
+  ]
+}

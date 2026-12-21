@@ -1,0 +1,106 @@
+{
+  "format": "claim-window.formula-task/1",
+  "request": "8b068175bdb748675c9d52a95588f4295c527342a00bba352ac4f942108db7f2",
+  "scope": "circle",
+  "base": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+  "quantity": "WindowBridge.lastX",
+  "detail": {
+    "input": "x/2 + (2*(x^2+y^2+z^2) - x*(2*x+2*y+z))",
+    "domain": "circle",
+    "expression": "(((b 0) / (2 : ℝ)) + (((2 : ℝ) * ((((b 0) ^ 2) + ((b 1) ^ 2)) + ((b 2) ^ 2))) - ((b 0) * ((((2 : ℝ) * (b 0)) + ((2 : ℝ) * (b 1))) + (b 2)))))",
+    "normalized": "−2·x·y − x·z + 2·y^2 + 2·z^2 + 1/2·x",
+    "error": "−2·x·y − x·z + 2·y^2 + 2·z^2",
+    "degree": 2,
+    "shape": "quadratic",
+    "planeFactor": "0",
+    "circleFactor": "1",
+    "remainder": "0",
+    "coverage": {
+      "circle": {
+        "status": "equal",
+        "witness": null
+      },
+      "plane": {
+        "status": "different",
+        "witness": {
+          "xyz": [
+            "4",
+            "0",
+            "1"
+          ],
+          "expected": "2",
+          "got": "0",
+          "difference": "-2"
+        }
+      },
+      "space": {
+        "status": "different",
+        "witness": {
+          "xyz": [
+            "4",
+            "0",
+            "1"
+          ],
+          "expected": "2",
+          "got": "0",
+          "difference": "-2"
+        }
+      }
+    },
+    "sample": [
+      {
+        "xyz": [
+          "2",
+          "2",
+          "1"
+        ],
+        "expected": "1",
+        "got": "1",
+        "difference": "0"
+      },
+      {
+        "xyz": [
+          "9/2",
+          "0",
+          "0"
+        ],
+        "expected": "9/4",
+        "got": "9/4",
+        "difference": "0"
+      },
+      {
+        "xyz": [
+          "17/4",
+          "-1/4",
+          "1"
+        ],
+        "expected": "17/8",
+        "got": "17/8",
+        "difference": "0"
+      },
+      {
+        "xyz": [
+          "4",
+          "1",
+          "-1"
+        ],
+        "expected": "2",
+        "got": "2",
+        "difference": "0"
+      },
+      {
+        "xyz": [
+          "5/2",
+          "1",
+          "2"
+        ],
+        "expected": "5/4",
+        "got": "5/4",
+        "difference": "0"
+      }
+    ]
+  },
+  "proofSource": "185ca7d9a734b5019b14b3f1b6b5267fb3b05cf7c51b0ebc5d11b2aef3415f30",
+  "library": "86b7b7a298bd934907242b80002cffef7fe390dc2968f4a8fdd4166c9d467d79",
+  "scopeLimit": "Checks the displayed formula only. Other request obligations and personal judgment remain separate."
+}
