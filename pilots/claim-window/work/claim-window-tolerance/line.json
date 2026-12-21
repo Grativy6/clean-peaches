@@ -1,0 +1,43 @@
+{
+  "names": [
+    "WindowBridge.LineBoundary.restrict",
+    "WindowBridge.LineBoundary.extend_trace",
+    "WindowBridge.LineBoundary.all_trace_queries",
+    "WindowBridge.LineBoundary.point_range",
+    "WindowBridge.LineBoundary.guarantee_iff",
+    "WindowBridge.LineBoundary.tilt_trace",
+    "WindowBridge.LineBoundary.tilt_fits",
+    "WindowBridge.LineBoundary.any_off_line",
+    "WindowBridge.LineBoundary.on_line",
+    "WindowBridge.LineBoundary.bounded_iff",
+    "WindowBridge.LineBoundary.lost_outside"
+  ],
+  "axioms": [
+    "'WindowBridge.LineBoundary.restrict' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.extend_trace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.all_trace_queries' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.point_range' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.guarantee_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.tilt_trace' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.tilt_fits' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.any_off_line' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.on_line' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.bounded_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.LineBoundary.lost_outside' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "replay": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 18519 declarations",
+    "requested": 11,
+    "raw": "b6b75ff1d886e7ab2c677cfad3108ce106de1d0abc8d51a05c357a958e4fb44f"
+  },
+  "source": "662ef2a56ddded1dd8507772ad887a7cdcb0302da97214662182231322475cb9",
+  "imports": {
+    "CircleOnly.lean": "b5cbb07ea582d67f07f43965622c40040691476aa3b046ad4d0432cad70bbf47",
+    "QuadraticBudget.lean": "047c6809ccf428875d9bedd1a61094167d0357a446392bbc4cf347839865ef41",
+    "ProbeLimits.lean": "4c908887721b87a5822ef7c9dee57505391fbae0412cbfa9c851060db3c0247b",
+    "CircleBand.lean": "6f13d35f2359f5addc791b89c6e8b2a048525cc6841eee1fb9a8aede473d58b7",
+    "ChordInterval.lean": "9a88badecd25299e2c6a5e1fd8ee1007d87d8863b47610b3f838156aaeaaeb02",
+    "Centimetres.lean": "74f8766618a9ce6f90cd8fcf6abd91124fc42a65caad471b03080f198488ea9d"
+  }
+}

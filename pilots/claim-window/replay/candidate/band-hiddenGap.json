@@ -1,0 +1,112 @@
+{
+  "format": "claim-window.candidate/1",
+  "request": "42c10294182100895492c79db7222d34aa026fd5aee7d14590150bb3758efdad",
+  "calculation": "ec74bdd514d4729804780d482357298066cda5eb8a280f6f2f78b9366b005f03",
+  "rule": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234",
+  "formula": "x/2 + (2*z-1)^2/900",
+  "formulaPin": "58bfb38b74ed21c7f39b4509b6ff327f27eb32d725d7e1b48487a66d702e0383",
+  "expression": "(((b 0) / (2 : ℝ)) + (((((2 : ℝ) * (b 2)) - (1 : ℝ)) ^ 2) / (900 : ℝ)))",
+  "error": "1/225·z^2 − 1/225·z + 1/900",
+  "planeError": "4/225·x^2 + 8/225·x·y + 4/225·y^2 − 34/225·x − 34/225·y + 289/900",
+  "circleRemainder": "8/1125·x·y − 8/1125·x − 26/1125·y + 149/4500",
+  "degree": 2,
+  "planeDegree": 2,
+  "degreeCondition": "holds",
+  "target": {
+    "xyz": [
+      "3",
+      "1",
+      "1"
+    ],
+    "expected": "3/2",
+    "got": "1351/900",
+    "error": "1/900"
+  },
+  "atTarget": true,
+  "rows": [
+    {
+      "index": 1,
+      "xyz": [
+        "4",
+        "0",
+        "1"
+      ],
+      "expected": "2",
+      "got": "1801/900",
+      "error": "1/900",
+      "allowed": [
+        "-1/100",
+        "1/100"
+      ],
+      "inside": true
+    }
+  ],
+  "probes": [
+    {
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "expected": "1",
+      "got": "901/900",
+      "error": "1/900"
+    },
+    {
+      "xyz": [
+        "9/2",
+        "0",
+        "0"
+      ],
+      "expected": "9/4",
+      "got": "1013/450",
+      "error": "1/900"
+    },
+    {
+      "xyz": [
+        "17/4",
+        "-1/4",
+        "1"
+      ],
+      "expected": "17/8",
+      "got": "3827/1800",
+      "error": "1/900"
+    },
+    {
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "expected": "2",
+      "got": "201/100",
+      "error": "1/100"
+    },
+    {
+      "xyz": [
+        "5/2",
+        "1",
+        "2"
+      ],
+      "expected": "5/4",
+      "got": "63/50",
+      "error": "1/100"
+    }
+  ],
+  "rangeStatus": "mixed",
+  "fitsRows": true,
+  "region": {
+    "status": "fails",
+    "witness": {
+      "xyz": [
+        "185/52",
+        "77/52",
+        "-14/13"
+      ],
+      "expected": "185/104",
+      "got": "544487/304200",
+      "error": "1681/152100"
+    }
+  },
+  "admissible": "fails"
+}

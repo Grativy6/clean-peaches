@@ -1,0 +1,179 @@
+{
+  "request": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+  "ruleProof": {
+    "sha": "9b0c74ab276d9d3742ec7770ce331e6c8f6d1dadedfac6efa32e0ef30d29f85b",
+    "audit": [
+      "'WindowBridge.Meaning.guard_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.true_guard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.denial_guard' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.circular_iff' does not depend on any axioms",
+      "'WindowBridge.Meaning.x_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.zero_ext' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.on_plane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.changed_function' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.scaled_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.decimal_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.only_forward' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.witness_ten' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.not_recoverable' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.circular_witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.not_circular' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.anchor' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.specialization' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.transport_true' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.transport_denial' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.transport_scale' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.transport_decimal' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.specialize_bound' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.specialize_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Meaning.closed_trap' does not depend on any axioms"
+    ],
+    "checks": {
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18443 declarations",
+      "requested": 26,
+      "raw": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607"
+    }
+  },
+  "cases": {
+    "original": {
+      "shapes": {},
+      "export": "4707cb8bed7518bab434f95fe88475a5f15a757cb5990fe89d5dd7bab5fdd451",
+      "bytes": 91267418,
+      "input": "7ab4c10345c6317e3217ccbce3e0cabb75d9dc56dc0c00451d19ab6954019028",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "newProof": {
+      "shapes": {},
+      "export": "8cf422f3c819003c3f8363bc1bfc525f455a99ded5cc2651c7fd05f89754e781",
+      "bytes": 91267748,
+      "input": "2f090b2ab922d71a036ba7cd3c4487478cfda620a7dc4253ed07cf742ddb0dfe",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "weaker": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "WithBound"
+      },
+      "export": "dff7e77bab3a52e3e6259f8ec7011d55ed3ffe1ccc961fab617f93fdbdc6c7e8",
+      "bytes": 91269356,
+      "input": "4347f973436557b2f31e294e3f7c4332b695af0b342c64e2106fad7814d1822f",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "omitted": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "absent"
+      },
+      "export": "8d6eba8bfd87457f85e04179f5ce8b140873712641a2c78054a94815e0bc5dee",
+      "bytes": 91256858,
+      "input": "7ab4c10345c6317e3217ccbce3e0cabb75d9dc56dc0c00451d19ab6954019028",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18672 declarations"
+    },
+    "premise": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "WithTrue"
+      },
+      "export": "f0d651f06472b30d0dbb48773df94ea9e3dff29d4301e883f4844b84cadec9aa",
+      "bytes": 91267641,
+      "input": "6d0bddf6220e2e44e5c9ab7cc417d8d33b2894ac29d98e10f1a6ba01b520a954",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "definition": {
+      "shapes": {
+        "WindowBridge.lastX": "AddedZero"
+      },
+      "export": "e75758051218b2a48f90ecb962d8f450790068186abc3bcdb01d882325a39930",
+      "bytes": 91271192,
+      "input": "53a330450f5eefe5a929e18ed01412a1a58a33ae4c97a0d198cba6a15f23e14a",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "circular": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "WithAnswer"
+      },
+      "export": "53682d3809a34f1da631f2b25c0b719226748a519f08c2c1fc155b7d218c17f0",
+      "bytes": 91257524,
+      "input": "54f66ae14dff8c92f989d4f9f59d1441d65d403fd48e6b95649ddecd6f333e94",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "reverseGuard": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "WithDenial"
+      },
+      "export": "ab985740c8dd4c2798a0cddc339080980efe7b9d9d5c6fd2a243022bdbd4c076",
+      "bytes": 91267695,
+      "input": "b3381331567ac3e0452a7a891d8740cdd95249c0b10641aa4b8416faab80d2bd",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "scale": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "WithScale"
+      },
+      "export": "21d58086f763e7c9b7dbeaf74545cb5212ca8a6bb011a14bd13875c83ecfcd54",
+      "bytes": 91269820,
+      "input": "1222e4295c74dfd160f9f41154575ffc117d172675105fcc75e48975bfe1dcbd",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "decimal": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "WithDecimal"
+      },
+      "export": "4004dd08086ced0c2f126fafc845ef48d098b4c5cafde85b3998a2108035feb8",
+      "bytes": 91520240,
+      "input": "079e3abdd09027d20d3c5766b07e750268cfbb87e67a8d6b30c94a96f02d3ffa",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18724 declarations"
+    },
+    "plane": {
+      "shapes": {
+        "WindowBridge.lastX": "OnPlane"
+      },
+      "export": "6d72dfe88a353d5fc0eea08c60e52cfd3be342f98254ea2cdd4029382fe29099",
+      "bytes": 91368644,
+      "input": "74603b918166db27dbec745d184733cb83f44def81b05e6d3fa115abf5916bd6",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18674 declarations"
+    },
+    "composed": {
+      "shapes": {
+        "WindowBridge.lastX": "AddedZero",
+        "WindowBridge.discarded_distance": "WithScale"
+      },
+      "export": "251a62dc9ee89eb47423dfa7dc3d98d78d7e1f0dc779e4805aad61fd253e3729",
+      "bytes": 91273594,
+      "input": "2667310c47c46867a36fb6d7934353cbec2fd0f2e4a4e4742161f29c81e3c8b5",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "echo": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "WithAnswer"
+      },
+      "export": "71e6e583f871816592484dc776a136c3298a30ac17c9b2b20bf09cb7da3c58ba",
+      "bytes": 91257624,
+      "input": "57c10f6948e4d7421239c597ab36df9121ac58558f169f4e8874b48c16ae961f",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    },
+    "unknown": {
+      "shapes": {
+        "WindowBridge.discarded_distance": "unreviewed"
+      },
+      "export": "5ab720ec02ce5bc099e851c4749d71bb286f8df9721e3eeb655d7acdea0a7d6d",
+      "bytes": 91268532,
+      "input": "7701a4406205df809d855053329e65d0736f0f7facebbf4e356ba034889ad0c4",
+      "checker": "Lean default kernel accepts the solution",
+      "other": "checked 18673 declarations"
+    }
+  }
+}

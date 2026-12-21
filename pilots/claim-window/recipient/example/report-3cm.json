@@ -1,0 +1,161 @@
+{
+  "format": "claim-window.tolerance-receipt/1",
+  "spec": {
+    "format": "claim-window.tolerance-request/1",
+    "model": "band",
+    "assumption": "One quadratic error on the plane. The stated allowance applies everywhere on the PAL circle.",
+    "question": "Accepted absolute error means |returned x-position minus x/2| at most the selected tolerance in metres. Signed readings use the same units and one fixed function.",
+    "x": "3",
+    "y": "1",
+    "delta": "3/100",
+    "purpose": "Room A teaching case · 3 cm at Blue’s target.\nCheck the whole circle assumption separately.",
+    "previous": null,
+    "target": {
+      "xyz": [
+        "3",
+        "1",
+        "1"
+      ],
+      "reference": "3/2",
+      "factor": "5/2"
+    },
+    "limit": "3/100",
+    "base": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+    "reference": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+    "proof": "9bf73607c84a186a71b6b5e80085281ebea30a55552c965aa0d66dc321540ef1",
+    "eta": "0.01",
+    "allowance": "1/100",
+    "traceRule": "b6b75ff1d886e7ab2c677cfad3108ce106de1d0abc8d51a05c357a958e4fb44f",
+    "source": "Error readings at A = (4, 0, 1) only. Use one or more signed bands."
+  },
+  "result": {
+    "format": "claim-window.tolerance-result/1",
+    "request": "39015d075e2f139f93f1d99d53ed3ea2ebb1401eaafb149f5b5135142b3ef982",
+    "observed": [
+      {
+        "index": 1,
+        "input": {
+          "x": "4",
+          "y": "0",
+          "center": "0.0015",
+          "radius": "1/400"
+        },
+        "position": [
+          "4",
+          "0",
+          "1"
+        ],
+        "contributes": true,
+        "rate": "1",
+        "signed": [
+          "-1/1000",
+          "1/250"
+        ],
+        "converted": [
+          "-1/1000",
+          "1/250"
+        ]
+      }
+    ],
+    "model": "band",
+    "required": [
+      "3",
+      "1",
+      "1"
+    ],
+    "limit": "3/100",
+    "conflict": null,
+    "targetRate": "5/2",
+    "endpoints": {
+      "lower": 1,
+      "upper": 1
+    },
+    "interval": [
+      "-83/3600",
+      "11/360"
+    ],
+    "sourceRange": [
+      "-1/1000",
+      "1/250"
+    ],
+    "price": "11/360",
+    "passExample": {
+      "targetError": "0",
+      "returned": "3/2",
+      "within": true,
+      "ends": [
+        "-27/19300",
+        "27/19300"
+      ],
+      "sourceError": "111/96500",
+      "tilt": "0",
+      "rowValues": [
+        "111/96500"
+      ]
+    },
+    "failExample": {
+      "targetError": "11/360",
+      "returned": "551/360",
+      "within": false,
+      "ends": [
+        "1/100",
+        "-1/100"
+      ],
+      "sourceError": "1/250",
+      "tilt": "0",
+      "rowValues": [
+        "1/250"
+      ]
+    },
+    "chord": {
+      "on": true,
+      "eta": "1/100",
+      "point": [
+        "5/18",
+        "-16/9",
+        "5/2"
+      ],
+      "contribution": [
+        "37/1800",
+        "1/160"
+      ],
+      "maxEta": "9/925",
+      "fixedTooLarge": false
+    },
+    "rangeWitnesses": [
+      {
+        "targetError": "-83/3600",
+        "returned": "5317/3600",
+        "within": true,
+        "ends": [
+          "-1/100",
+          "1/100"
+        ],
+        "sourceError": "-1/1000",
+        "tilt": "0",
+        "rowValues": [
+          "-1/1000"
+        ]
+      },
+      {
+        "targetError": "11/360",
+        "returned": "551/360",
+        "within": false,
+        "ends": [
+          "1/100",
+          "-1/100"
+        ],
+        "sourceError": "1/250",
+        "tilt": "0",
+        "rowValues": [
+          "1/250"
+        ]
+      }
+    ],
+    "status": "mixed"
+  },
+  "human": {
+    "decision": "more",
+    "note": "Demonstration only · Reviewer A wants evidence of the 1 cm circle bound."
+  }
+}

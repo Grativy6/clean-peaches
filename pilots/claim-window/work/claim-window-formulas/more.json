@@ -1,0 +1,83 @@
+{
+  "replay": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 20500 declarations",
+    "requested": 47,
+    "raw": "4203818df13b18f213bd3ae1fd01cf93a4ea5cc96bbe1ce57ef837f49e103009"
+  },
+  "records": [
+    {
+      "id": "seventh",
+      "formula": "x/2+y*(y-1)*(x+y-4*z)",
+      "region": "circle",
+      "namespace": "Example35",
+      "degree": 3,
+      "digest": "c98bf675537368bc0680d0538a18f6ae5ed8153f29f8e279ed432c0ad867e19b",
+      "batchDigest": "0662f8056aea6e294481f88b1025570771e484b308dcfe779ee76efc42fa7f1f",
+      "outcome": "different",
+      "expression": "9e457158a55d2e6d4ff6bf06d5d5faf8694ace3e986026e24cc7aab16577bfcb",
+      "known": null
+    },
+    {
+      "id": "seventh",
+      "formula": "x/2+y*(y-1)*(x+y-4*z)",
+      "region": "plane",
+      "namespace": "Example36",
+      "degree": 3,
+      "digest": "609a38579cb11215fae0c22fbaa84b62081288ca73be3a55025fad76fe6893e8",
+      "batchDigest": "d91fba0d677fccec4db9411906f01ce7ae607fce17906abfeac318c3aa3a778f",
+      "outcome": "different",
+      "expression": "9e457158a55d2e6d4ff6bf06d5d5faf8694ace3e986026e24cc7aab16577bfcb",
+      "known": null
+    },
+    {
+      "id": "seventh",
+      "formula": "x/2+y*(y-1)*(x+y-4*z)",
+      "region": "space",
+      "namespace": "Example37",
+      "degree": 3,
+      "digest": "2c592617ef1b4827075c51ee2e88e9e48b2b1a9772166933f1c70168facad5b1",
+      "batchDigest": "af6d892a1aeb4b1a72d328e7ba3060cd2c632b30ef4bae6052bd3c5e94b7eaee",
+      "outcome": "different",
+      "expression": "9e457158a55d2e6d4ff6bf06d5d5faf8694ace3e986026e24cc7aab16577bfcb",
+      "known": null
+    },
+    {
+      "id": "ninth",
+      "formula": "x/2+y*(y-1)*(x+y-4*z)*(4*x-13)",
+      "region": "circle",
+      "namespace": "Example38",
+      "degree": 4,
+      "digest": "8f887a49417442b587fc8b7d2b174fb439e6f0fb8c179870c91acd60a463fff9",
+      "batchDigest": "3593abf3f588f3ebe2f8b566ce1edfa4aca695c39ad4879181c7f6937dc201e4",
+      "outcome": "different",
+      "expression": "ba1dd98dc74f35f6edcbf99ea3fde035d9700ee0e3c253f2f7b8e2a37ea5f170",
+      "known": null
+    },
+    {
+      "id": "ninth",
+      "formula": "x/2+y*(y-1)*(x+y-4*z)*(4*x-13)",
+      "region": "plane",
+      "namespace": "Example39",
+      "degree": 4,
+      "digest": "7a09ca72382e0b283cb44b1dfcc780e164bf8fe522c829dd7fad01fd724a0309",
+      "batchDigest": "0e5ac075fb4f0c3c5fb6bcbde6386895541a4975f9589bdae743541882b35f33",
+      "outcome": "different",
+      "expression": "ba1dd98dc74f35f6edcbf99ea3fde035d9700ee0e3c253f2f7b8e2a37ea5f170",
+      "known": null
+    },
+    {
+      "id": "ninth",
+      "formula": "x/2+y*(y-1)*(x+y-4*z)*(4*x-13)",
+      "region": "space",
+      "namespace": "Example40",
+      "degree": 4,
+      "digest": "afe0935fc01d2468b4c318158ad2f6bd9442026ce7ac257edbe1372e2923fcce",
+      "batchDigest": "0a5632e5f9e727cb0d6f3fe0fc34245fa778ae83df6e6bb5c09de203276e08bb",
+      "outcome": "different",
+      "expression": "ba1dd98dc74f35f6edcbf99ea3fde035d9700ee0e3c253f2f7b8e2a37ea5f170",
+      "known": null
+    }
+  ],
+  "compiled": "85c1413abc826d2d00904011893fc274525f830c1bba480d7cceb29f48295db1"
+}

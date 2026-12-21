@@ -32,6 +32,14 @@ Now change just B's source. An independent divisor list earns **yes**. A missing
 | [Lean PEACHES](https://github.com/Grativy6/lean-peaches/blob/main/interop/SEVENTEEN.md) | See why a shared step settles the question. Replay all three projects together. |
 | [Book of PEACHES](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen) | Verify the two test signatures and inspect the exact judgment they preserve. |
 
+## Did the answer keep the promise?
+
+A proposed position is within a few millimetres of the target. The evidence also promises a bound on an entire circle. Can you have one without the other?
+
+**[Download the offline workshop](https://github.com/Grativy6/clean-peaches/archive/refs/heads/main.zip)** and extract it. Open [**One question, four replies**](pilots/claim-window/recipient/START.html) in `pilots/claim-window/recipient`. Compare A, B and C, then open [Claim Window](pilots/claim-window/index.html) to keep your own request, examine a formula or trace the running program. When you reopen a comparison the earlier decision stays with its author. You get your own choice.
+
+[Guide](pilots/claim-window/README.md) · [Replay the evidence](pilots/claim-window/MAP.md) · [The collision geometry in Lean PEACHES](https://github.com/Grativy6/lean-peaches/tree/fdba9d0a7194879faaf5cd90b91777aa5847ac63/examples/collision-ring)
+
 ## Which question was asked?
 
 Two teams receive **22, 64, 17, 54, 7, 47, 71, 797**. One repairs 22 to 24. The other keeps 22 and repairs 71 to 73. Both explanations fit real geometry. Can you answer the question in front of you before deciding which repair to trust?

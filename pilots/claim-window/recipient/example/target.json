@@ -1,0 +1,112 @@
+{
+  "format": "claim-window.candidate/1",
+  "request": "39015d075e2f139f93f1d99d53ed3ea2ebb1401eaafb149f5b5135142b3ef982",
+  "calculation": "4ebcbc2812794bdaadc6c639a95632c8edfa3e4b2ea34675861d8f2e6caf150c",
+  "rule": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234",
+  "formula": "x/2+(2*z-1)^2/900+(2*x+2*y+z-9)*(x-y)/7",
+  "formulaPin": "425401c4728927b6d4ed870f3ad85f394c2c6a94b4ecdfb39d6c8c0cef6e912a",
+  "expression": "((((b 0) / (2 : ℝ)) + (((((2 : ℝ) * (b 2)) - (1 : ℝ)) ^ 2) / (900 : ℝ))) + (((((((2 : ℝ) * (b 0)) + ((2 : ℝ) * (b 1))) + (b 2)) - (9 : ℝ)) * ((b 0) - (b 1))) / (7 : ℝ)))",
+  "error": "2/7·x^2 + 1/7·x·z − 2/7·y^2 − 1/7·y·z + 1/225·z^2 − 9/7·x + 9/7·y − 1/225·z + 1/900",
+  "planeError": "4/225·x^2 + 8/225·x·y + 4/225·y^2 − 34/225·x − 34/225·y + 289/900",
+  "circleRemainder": "8/1125·x·y − 8/1125·x − 26/1125·y + 149/4500",
+  "degree": 2,
+  "planeDegree": 2,
+  "degreeCondition": "holds",
+  "target": {
+    "xyz": [
+      "3",
+      "1",
+      "1"
+    ],
+    "expected": "3/2",
+    "got": "1351/900",
+    "error": "1/900"
+  },
+  "atTarget": true,
+  "rows": [
+    {
+      "index": 1,
+      "xyz": [
+        "4",
+        "0",
+        "1"
+      ],
+      "expected": "2",
+      "got": "1801/900",
+      "error": "1/900",
+      "allowed": [
+        "-1/1000",
+        "1/250"
+      ],
+      "inside": true
+    }
+  ],
+  "probes": [
+    {
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "expected": "1",
+      "got": "901/900",
+      "error": "1/900"
+    },
+    {
+      "xyz": [
+        "9/2",
+        "0",
+        "0"
+      ],
+      "expected": "9/4",
+      "got": "1013/450",
+      "error": "1/900"
+    },
+    {
+      "xyz": [
+        "17/4",
+        "-1/4",
+        "1"
+      ],
+      "expected": "17/8",
+      "got": "3827/1800",
+      "error": "1/900"
+    },
+    {
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "expected": "2",
+      "got": "201/100",
+      "error": "1/100"
+    },
+    {
+      "xyz": [
+        "5/2",
+        "1",
+        "2"
+      ],
+      "expected": "5/4",
+      "got": "63/50",
+      "error": "1/100"
+    }
+  ],
+  "rangeStatus": "mixed",
+  "fitsRows": true,
+  "region": {
+    "status": "fails",
+    "witness": {
+      "xyz": [
+        "185/52",
+        "77/52",
+        "-14/13"
+      ],
+      "expected": "185/104",
+      "got": "544487/304200",
+      "error": "1681/152100"
+    }
+  },
+  "admissible": "fails"
+}

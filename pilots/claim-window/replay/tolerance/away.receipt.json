@@ -1,0 +1,121 @@
+{
+  "format": "claim-window.tolerance-receipt/1",
+  "spec": {
+    "format": "claim-window.tolerance-request/1",
+    "model": "line",
+    "assumption": "One quadratic error on the plane. The stated allowance applies only at (2, 2, 1) and (17/4, −1/4, 1).",
+    "question": "Accepted absolute error means |returned x-position minus x/2| at most the selected tolerance in metres. Signed readings use the same units and one fixed function.",
+    "x": "4",
+    "y": "1",
+    "delta": "0.04",
+    "purpose": "Check the centre at one input.",
+    "previous": null,
+    "target": {
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "reference": "2",
+      "factor": "0"
+    },
+    "limit": "1/25",
+    "base": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+    "reference": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+    "proof": "9bf73607c84a186a71b6b5e80085281ebea30a55552c965aa0d66dc321540ef1",
+    "eta": "0.01",
+    "allowance": "1/100",
+    "traceRule": "b6b75ff1d886e7ab2c677cfad3108ce106de1d0abc8d51a05c357a958e4fb44f",
+    "source": "Error readings at A = (4, 0, 1) only. Use one or more signed bands."
+  },
+  "result": {
+    "format": "claim-window.tolerance-result/1",
+    "request": "538dee6f04025388f68625dc957b6af6570e2a49a22ae853a2abcb888cd6470f",
+    "observed": [
+      {
+        "index": 1,
+        "input": {
+          "x": "4",
+          "y": "0",
+          "center": "0",
+          "radius": "0.01"
+        },
+        "position": [
+          "4",
+          "0",
+          "1"
+        ],
+        "contributes": true,
+        "rate": "1",
+        "signed": [
+          "-1/100",
+          "1/100"
+        ],
+        "converted": [
+          "-1/100",
+          "1/100"
+        ]
+      }
+    ],
+    "model": "line",
+    "required": [
+      "4",
+      "1",
+      "-1"
+    ],
+    "limit": "1/25",
+    "conflict": null,
+    "targetRate": null,
+    "endpoints": {
+      "lower": 1,
+      "upper": 1
+    },
+    "interval": null,
+    "sourceRange": [
+      "-1/100",
+      "1/100"
+    ],
+    "price": null,
+    "passExample": {
+      "targetError": "0",
+      "returned": "2",
+      "within": true,
+      "ends": [
+        "0",
+        "0"
+      ],
+      "sourceError": "0",
+      "tilt": "0",
+      "rowValues": [
+        "0"
+      ]
+    },
+    "failExample": {
+      "targetError": "26/25",
+      "returned": "76/25",
+      "within": false,
+      "ends": [
+        "0",
+        "0"
+      ],
+      "sourceError": "0",
+      "tilt": "-13/25",
+      "rowValues": [
+        "0"
+      ]
+    },
+    "chord": {
+      "on": false,
+      "eta": "1/100",
+      "point": null,
+      "contribution": null,
+      "maxEta": null,
+      "fixedTooLarge": false
+    },
+    "status": "unbounded"
+  },
+  "human": {
+    "decision": "open",
+    "note": ""
+  }
+}

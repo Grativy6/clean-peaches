@@ -1,0 +1,85 @@
+{
+  "format": "claim-window.domain-receipt/1",
+  "original": {
+    "format": "claim-window.domain-request/1",
+    "baseRequest": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+    "question": "Keep the PAL Room 00 promises. Preserve lastX(b) = b[0]/2 on the selected input domain.",
+    "purpose": "Exact horizontal position for each velocity on the circle. A separate plane test follows.",
+    "domain": "circle",
+    "definition": "WindowBridge.Domains.Circle",
+    "meaning": "All collision velocities on the specified circle.",
+    "definitionDigest": "fb7ad229bdacbb02982098ea7820c172c360100407fb47b4c4eae41b0665dfa6",
+    "target": "WindowBridge.lastX",
+    "originalDigest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+    "otherRequirements": "Keep the 55 theorems and 23 other definitions of PAL-v2. Only certified rewrites are eligible.",
+    "requiredAgreement": "Set.EqOn submitted WindowBridge.lastX WindowBridge.Domains.Circle",
+    "ruleExport": "9a0485f79bf7771d833adfd4fe1531639680e73ad421c8aca9ab3acc52fcabe0",
+    "priorRules": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607",
+    "previous": null
+  },
+  "checked": {
+    "format": "claim-window.domain-check/1",
+    "request": "f8b3ece710d71ff29bad7a14d47c9c18649a42040eddadaf9aa9ed94f9ab8bd5",
+    "domain": "circle",
+    "delivery": "496ca84bc2c54724694a06cc26afe95e8bf5c6a9d9a2f1cc3bed8dfb18b3b9ae",
+    "machine": {
+      "replayed": {
+        "leanchecker": "Lean default kernel accepts the solution",
+        "lean4lean": "checked 18673 declarations",
+        "source": "b87a24e3815d7d284639ee5cacf75a9012d91117dace1000e0b833a96d43df77"
+      },
+      "names": 55,
+      "statements": 55,
+      "definitions": 23,
+      "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+      "leanMatches": true,
+      "extraAxioms": [],
+      "allAxioms": [
+        "[\"Classical\",\"choice\"]",
+        "[\"Quot\",\"sound\"]",
+        "[\"propext\"]"
+      ],
+      "differences": [
+        {
+          "name": "WindowBridge.lastX",
+          "kind": "def",
+          "state": "changed",
+          "expected": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+          "received": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4"
+        }
+      ],
+      "strict": false
+    },
+    "transformation": {
+      "rule": "circle",
+      "definition": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4",
+      "reference": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+      "domainOfAgreement": "circle",
+      "scopeMeaning": "Largest of these three nested domains proved for this formula, not necessarily the full equality set.",
+      "requestedAgreement": true,
+      "witness": null,
+      "theorem": "WindowBridge.Domains.circle_law",
+      "ruleExport": "9a0485f79bf7771d833adfd4fe1531639680e73ad421c8aca9ab3acc52fcabe0",
+      "priorExport": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607",
+      "uses": [
+        "WindowBridge.Domains.side_transport",
+        "WindowBridge.Domains.smooth_transport",
+        "WindowBridge.Domains.depth_transport"
+      ],
+      "independentChanges": [],
+      "blocked": [],
+      "environmentOK": true
+    },
+    "result": "covered",
+    "questions": [
+      "Did the chosen region capture the intended use?",
+      "Do the stipulated inputs and physical assumptions describe that use?",
+      "Are the imported meanings, source and separately kept reference trustworthy?"
+    ]
+  },
+  "human": {
+    "review": "decline",
+    "notes": "Demonstration only · Reviewer B needs a larger input set.",
+    "scope": "A stated human choice. This is not an authenticated signature, an override of the evidence, or a timestamp."
+  }
+}

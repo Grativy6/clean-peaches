@@ -1,0 +1,66 @@
+{
+  "pin": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+  "lean": "Lean (version 4.37.0-rc1, x86_64-unknown-linux-gnu, commit 0b77e12952ad39077d80d8bd6b66d601f225c321, Release)",
+  "tools": {
+    "lean": "d42bdbe506509e88ecadfef183c0df6f55ddb4dd0c7a9933cb224000c0688490",
+    "leanexport": "4f5226680a15811444273975284fcb78cf7f8e6af7afa6312ab41a5b945b8542",
+    "leanchecker": "437c52be453b0bd769f2c9f852f4a8f1668888a8e7c50b063722e534c5993dd0",
+    "lean4lean": "baaec030a70c78562ced2c75866ab0d2410e81ce680b835179ed16570ad5ef97"
+  },
+  "proof": {
+    "source": "b5cbb07ea582d67f07f43965622c40040691476aa3b046ad4d0432cad70bbf47",
+    "checks": {
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18439 declarations",
+      "requested": 11,
+      "raw": "6ca9eae2024c62ae216775e747ef9d0f5d67d7be4ba8bad909132fa070dcd197"
+    },
+    "axioms": [
+      "'WindowBridge.RoomA.dot' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.plane_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.error_on_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.exact_on_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.on_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.scaled_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.slider' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.zero_probe' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.separator' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.misses_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.RoomA.false_pass' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "submission": {
+    "source": "b87a24e3815d7d284639ee5cacf75a9012d91117dace1000e0b833a96d43df77",
+    "checks": {
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18673 declarations",
+      "requested": 55,
+      "raw": "496ca84bc2c54724694a06cc26afe95e8bf5c6a9d9a2f1cc3bed8dfb18b3b9ae"
+    }
+  },
+  "comparison": {
+    "change": {
+      "name": "WindowBridge.lastX",
+      "kind": "def",
+      "state": "changed",
+      "expected": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+      "received": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4"
+    },
+    "theoremMatches": 55,
+    "definitionMatches": 23,
+    "decision": "review",
+    "replayListed": null,
+    "rules": [
+      {
+        "name": "WindowBridge.lastX",
+        "kind": "def",
+        "digest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20"
+      },
+      {
+        "name": "WindowBridge.RoomA.CircleOnly",
+        "kind": "def",
+        "digest": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4"
+      }
+    ]
+  }
+}

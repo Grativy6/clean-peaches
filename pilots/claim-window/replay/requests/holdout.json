@@ -1,0 +1,17 @@
+{
+  "request": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+  "export": "53682d3809a34f1da631f2b25c0b719226748a519f08c2c1fc155b7d218c17f0",
+  "source": "54f66ae14dff8c92f989d4f9f59d1441d65d403fd48e6b95649ddecd6f333e94",
+  "replacement": "theorem discarded_distance (given : dist other blueOut ^ 2 = 81/8) :\n    dist other blueOut ^ 2 = 81/8 := given\n\nend WindowBridge\n",
+  "checker": "Lean default kernel accepts the solution",
+  "second": "checked 18673 declarations",
+  "requested": 55,
+  "entry": {
+    "name": "WindowBridge.discarded_distance",
+    "kind": "thm",
+    "state": "changed",
+    "expected": "ba25659f9e6980794d9cb15b9c7c1d33138b069fac1c726ec279323ee74d077f",
+    "received": "be59b9aa1de50dfdc24c5e5a24f4ad51de53f4e7963dec8cc6e12d9f84c6a61d"
+  },
+  "matched": false
+}

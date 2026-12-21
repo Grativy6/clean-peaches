@@ -1,0 +1,117 @@
+{
+  "format": "claim-window.tolerance-receipt/1",
+  "spec": {
+    "format": "claim-window.tolerance-request/1",
+    "model": "plane",
+    "assumption": "Assume exact agreement on the frozen PAL circle and a single quadratic error of total degree at most two throughout the plane.",
+    "question": "Accepted absolute error means |returned x-position minus x/2| at most the selected tolerance in metres. Signed readings use the same units and one fixed function.",
+    "x": "3",
+    "y": "1",
+    "delta": "0.04",
+    "purpose": "Check the centre at one input.",
+    "previous": null,
+    "target": {
+      "xyz": [
+        "3",
+        "1",
+        "1"
+      ],
+      "reference": "3/2",
+      "factor": "5/2"
+    },
+    "limit": "1/25",
+    "base": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+    "reference": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+    "proof": "9bf73607c84a186a71b6b5e80085281ebea30a55552c965aa0d66dc321540ef1"
+  },
+  "result": {
+    "format": "claim-window.tolerance-result/1",
+    "request": "63cbf02b2f8d78e778da59d58991bb383629df9d77eda52be193c7ef8b8b6ffd",
+    "observed": [
+      {
+        "index": 1,
+        "input": {
+          "x": "4",
+          "y": "0",
+          "center": "0",
+          "radius": "0.01"
+        },
+        "position": [
+          "4",
+          "0",
+          "1"
+        ],
+        "contributes": true,
+        "rate": "1",
+        "signed": [
+          "-1/100",
+          "1/100"
+        ],
+        "converted": [
+          "-1/100",
+          "1/100"
+        ]
+      }
+    ],
+    "model": "plane",
+    "required": [
+      "3",
+      "1",
+      "1"
+    ],
+    "limit": "1/25",
+    "conflict": null,
+    "targetRate": "5/2",
+    "endpoints": {
+      "lower": 1,
+      "upper": 1
+    },
+    "interval": [
+      "-1/40",
+      "1/40"
+    ],
+    "sourceRange": [
+      "-1/100",
+      "1/100"
+    ],
+    "price": "1/40",
+    "passExample": {
+      "targetError": "0",
+      "returned": "3/2",
+      "sourceError": "0",
+      "coefficientOfQ": "0",
+      "rowValues": [
+        "0"
+      ],
+      "within": true
+    },
+    "failExample": null,
+    "rangeWitnesses": [
+      {
+        "targetError": "-1/40",
+        "returned": "59/40",
+        "sourceError": "-1/100",
+        "coefficientOfQ": "1/200",
+        "rowValues": [
+          "-1/100"
+        ],
+        "within": true
+      },
+      {
+        "targetError": "1/40",
+        "returned": "61/40",
+        "sourceError": "1/100",
+        "coefficientOfQ": "-1/200",
+        "rowValues": [
+          "1/100"
+        ],
+        "within": true
+      }
+    ],
+    "status": "within"
+  },
+  "human": {
+    "decision": "open",
+    "note": ""
+  }
+}

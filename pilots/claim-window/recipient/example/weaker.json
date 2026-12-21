@@ -1,0 +1,102 @@
+{
+  "format": "claim-window.domain-receipt/1",
+  "original": {
+    "format": "claim-window.domain-request/1",
+    "baseRequest": "6189e52c35e09748fa7c202da170047d8a0e733b050e73ceab274b3a85b90420",
+    "question": "Keep the PAL Room 00 promises. Preserve lastX(b) = b[0]/2 on the selected input domain.",
+    "purpose": "Exact horizontal position for each velocity on the circle. A separate plane test follows.",
+    "domain": "plane",
+    "definition": "WindowBridge.Domains.Plane",
+    "meaning": "Every real vector satisfying 2x + 2y + z = 9.",
+    "definitionDigest": "3e682e33c38d5f8b2b4b42552b9a0034111b6a72b636944b70928d5dba8c2558",
+    "target": "WindowBridge.lastX",
+    "originalDigest": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+    "otherRequirements": "Keep the 55 theorems and 23 other definitions of PAL-v2. Only certified rewrites are eligible.",
+    "requiredAgreement": "Set.EqOn submitted WindowBridge.lastX WindowBridge.Domains.Plane",
+    "ruleExport": "9a0485f79bf7771d833adfd4fe1531639680e73ad421c8aca9ab3acc52fcabe0",
+    "priorRules": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607",
+    "previous": "f8b3ece710d71ff29bad7a14d47c9c18649a42040eddadaf9aa9ed94f9ab8bd5"
+  },
+  "checked": {
+    "format": "claim-window.domain-check/1",
+    "request": "ed990cae3f3d7718223752c89486e2c58b180fc4caa0a6e40f1c9375513a5462",
+    "domain": "plane",
+    "delivery": "dff7e77bab3a52e3e6259f8ec7011d55ed3ffe1ccc961fab617f93fdbdc6c7e8",
+    "machine": {
+      "replayed": {
+        "leanchecker": "Lean default kernel accepts the solution",
+        "lean4lean": "checked 18673 declarations",
+        "source": "4347f973436557b2f31e294e3f7c4332b695af0b342c64e2106fad7814d1822f"
+      },
+      "names": 55,
+      "statements": 54,
+      "definitions": 24,
+      "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+      "leanMatches": true,
+      "extraAxioms": [],
+      "allAxioms": [
+        "[\"Classical\",\"choice\"]",
+        "[\"Quot\",\"sound\"]",
+        "[\"propext\"]"
+      ],
+      "differences": [
+        {
+          "name": "WindowBridge.discarded_distance",
+          "kind": "thm",
+          "state": "changed",
+          "expected": "ba25659f9e6980794d9cb15b9c7c1d33138b069fac1c726ec279323ee74d077f",
+          "received": "d6e6163973c430ff197809cfa59d9de5dcf1e783a5416b993a4a438a58cbab79"
+        }
+      ],
+      "strict": false
+    },
+    "transformation": {
+      "rule": "original",
+      "definition": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+      "reference": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+      "domainOfAgreement": "space",
+      "scopeMeaning": "Largest of these three nested domains proved for this formula, not necessarily the full equality set.",
+      "requestedAgreement": true,
+      "witness": null,
+      "theorem": "WindowBridge.Domains.original_all",
+      "ruleExport": "9a0485f79bf7771d833adfd4fe1531639680e73ad421c8aca9ab3acc52fcabe0",
+      "priorExport": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607",
+      "uses": [
+        "WindowBridge.Domains.side_transport",
+        "WindowBridge.Domains.smooth_transport",
+        "WindowBridge.Domains.depth_transport"
+      ],
+      "independentChanges": [
+        {
+          "name": "WindowBridge.discarded_distance",
+          "expected": "ba25659f9e6980794d9cb15b9c7c1d33138b069fac1c726ec279323ee74d077f",
+          "received": "d6e6163973c430ff197809cfa59d9de5dcf1e783a5416b993a4a438a58cbab79",
+          "rule": "WithBound",
+          "status": "weaker",
+          "returned": "q ≤ 11",
+          "theorems": [
+            "WindowBridge.Meaning.only_forward",
+            "WindowBridge.Meaning.witness_ten",
+            "WindowBridge.Meaning.not_recoverable",
+            "WindowBridge.Meaning.specialize_bound"
+          ]
+        }
+      ],
+      "blocked": [
+        "WindowBridge.discarded_distance"
+      ],
+      "environmentOK": true
+    },
+    "result": "review",
+    "questions": [
+      "Did the chosen region capture the intended use?",
+      "Do the stipulated inputs and physical assumptions describe that use?",
+      "Are the imported meanings, source and separately kept reference trustworthy?"
+    ]
+  },
+  "human": {
+    "review": "undecided",
+    "notes": "",
+    "scope": "A stated human choice. This is not an authenticated signature, an override of the evidence, or a timestamp."
+  }
+}

@@ -1,0 +1,193 @@
+{
+  "format": "claim-window.candidate/1",
+  "request": "42c10294182100895492c79db7222d34aa026fd5aee7d14590150bb3758efdad",
+  "calculation": "ec74bdd514d4729804780d482357298066cda5eb8a280f6f2f78b9366b005f03",
+  "rule": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234",
+  "formula": "x/2 + (2*z-1)^2/1000",
+  "formulaPin": "5ac1c1bdf1cea498dde9f520b7d51a50dea527b4f1b22b1f321159149fdbaf36",
+  "expression": "(((b 0) / (2 : ℝ)) + (((((2 : ℝ) * (b 2)) - (1 : ℝ)) ^ 2) / (1000 : ℝ)))",
+  "error": "1/250·z^2 − 1/250·z + 1/1000",
+  "planeError": "2/125·x^2 + 4/125·x·y + 2/125·y^2 − 17/125·x − 17/125·y + 289/1000",
+  "circleRemainder": "4/625·x·y − 4/625·x − 13/625·y + 149/5000",
+  "degree": 2,
+  "planeDegree": 2,
+  "degreeCondition": "holds",
+  "target": {
+    "xyz": [
+      "3",
+      "1",
+      "1"
+    ],
+    "expected": "3/2",
+    "got": "1501/1000",
+    "error": "1/1000"
+  },
+  "atTarget": true,
+  "rows": [
+    {
+      "index": 1,
+      "xyz": [
+        "4",
+        "0",
+        "1"
+      ],
+      "expected": "2",
+      "got": "2001/1000",
+      "error": "1/1000",
+      "allowed": [
+        "-1/100",
+        "1/100"
+      ],
+      "inside": true
+    }
+  ],
+  "probes": [
+    {
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "expected": "1",
+      "got": "1001/1000",
+      "error": "1/1000"
+    },
+    {
+      "xyz": [
+        "9/2",
+        "0",
+        "0"
+      ],
+      "expected": "9/4",
+      "got": "2251/1000",
+      "error": "1/1000"
+    },
+    {
+      "xyz": [
+        "17/4",
+        "-1/4",
+        "1"
+      ],
+      "expected": "17/8",
+      "got": "1063/500",
+      "error": "1/1000"
+    },
+    {
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "expected": "2",
+      "got": "2009/1000",
+      "error": "9/1000"
+    },
+    {
+      "xyz": [
+        "5/2",
+        "1",
+        "2"
+      ],
+      "expected": "5/4",
+      "got": "1259/1000",
+      "error": "9/1000"
+    }
+  ],
+  "rangeStatus": "mixed",
+  "fitsRows": true,
+  "region": {
+    "status": "holds",
+    "reason": "four nonnegative forms",
+    "records": [
+      {
+        "sign": 1,
+        "side": 1,
+        "original": [
+          "419/250",
+          "106/25",
+          "111/25",
+          "14/5",
+          "11/10"
+        ],
+        "powerOfA": 0,
+        "square": [
+          "1"
+        ],
+        "reduced": [
+          "419/250",
+          "106/25",
+          "111/25",
+          "14/5",
+          "11/10"
+        ],
+        "tree": "L"
+      },
+      {
+        "sign": 1,
+        "side": -1,
+        "original": [
+          "81/250",
+          "54/25",
+          "117/25",
+          "18/5",
+          "9/10"
+        ],
+        "powerOfA": 0,
+        "square": [
+          "3/5",
+          "2",
+          "1"
+        ],
+        "reduced": [
+          "9/10"
+        ],
+        "tree": "L"
+      },
+      {
+        "sign": -1,
+        "side": 1,
+        "original": [
+          "419/250",
+          "-106/25",
+          "111/25",
+          "-14/5",
+          "11/10"
+        ],
+        "powerOfA": 0,
+        "square": [
+          "1"
+        ],
+        "reduced": [
+          "419/250",
+          "-106/25",
+          "111/25",
+          "-14/5",
+          "11/10"
+        ],
+        "tree": "ILL"
+      },
+      {
+        "sign": -1,
+        "side": -1,
+        "original": [
+          "81/250",
+          "-54/25",
+          "117/25",
+          "-18/5",
+          "9/10"
+        ],
+        "powerOfA": 0,
+        "square": [
+          "3/5",
+          "-2",
+          "1"
+        ],
+        "reduced": [
+          "9/10"
+        ],
+        "tree": "L"
+      }
+    ]
+  },
+  "admissible": "holds"
+}

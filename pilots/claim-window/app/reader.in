@@ -1,0 +1,78 @@
+// --- check.js ---
+@@source:app/check.js@@
+// --- fixtures.json ---
+const roomExamples=@@data:roomExamples@@;
+// --- model.js ---
+@@source:app/model.js@@
+// --- interface.js ---
+@@source:app/interface.js@@
+// --- room.js ---
+@@source:app/room.js@@
+const PACKET=@@data:PACKET@@;
+const LIBRARY=@@data:LIBRARY@@;
+// --- reader.js ---
+@@source:work/claim-window-requests/reader.js@@
+
+// --- personal.js ---
+@@source:work/claim-window-requests/personal.js@@
+
+// --- meaning.js ---
+@@source:work/claim-window-meaning/meaning.js@@
+// --- lab.js ---
+@@source:app/lab.js@@
+const DOMAIN=@@data:DOMAIN@@;
+
+// --- domains.js ---
+@@source:work/claim-window-domains/domains.js@@
+
+// --- polynomial.js ---
+@@source:work/claim-window-candidate/project.cjs@@
+const RUNTIME=@@data:RUNTIME@@;
+// --- straight.js ---
+@@source:work/claim-window-runtime/straight.js@@
+// --- execution.js ---
+@@source:work/claim-window-runtime/execution.js@@
+
+// --- domain-ui.js ---
+@@source:app/domain-ui.js@@
+const POLICY=@@data:POLICY@@;
+
+
+
+// --- jobs.cjs ---
+@@source:work/claim-window-formulas/jobs.cjs@@
+
+// --- formula-ui.js ---
+@@source:app/formula-ui.js@@
+// --- runtime-ui.js ---
+@@source:app/runtime-ui.js@@
+const DIFF=@@data:DIFF@@;
+// --- trace.js ---
+@@source:work/claim-window-divergence/trace.js@@
+// --- divergence-ui.js ---
+@@source:app/divergence-ui.js@@
+// --- resume-formula.js ---
+@@source:app/resume-formula.js@@
+// --- end ---
+say('dFamilyLean',DOMAIN.sources['Domains.lean'].split('def mix ')[1].replace(/^/,'def mix '))
+lab();mode('dCurrent')
+desk.ready.catch(e=>{get('dmAsk').replaceChildren(mk('p',e.message,'answer warn'));show('dOpen',false);show('dLab',false)})
+})()
+
+const TOLERANCE=@@data:TOLERANCE@@;
+
+// --- tolerance.js ---
+@@source:work/claim-window-tolerance/tolerance.js@@
+
+const CHART=@@data:CHART@@;
+// --- candidate.js ---
+@@source:work/claim-window-candidate/candidate.js@@
+
+// --- tolerance-ui.js ---
+@@source:app/tolerance-ui.js@@
+// --- candidate-ui.js ---
+@@source:app/candidate-ui.js@@
+// --- ask.js ---
+@@source:app/ask.js@@
+// --- end ---
+})()

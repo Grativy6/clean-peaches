@@ -1,0 +1,37 @@
+{
+  "names": [
+    "WindowBridge.FirstDifference.nearer_iff",
+    "WindowBridge.FirstDifference.switch_iff",
+    "WindowBridge.FirstDifference.interval_suffices",
+    "WindowBridge.FirstDifference.all_intervals",
+    "WindowBridge.FirstDifference.native_for_received",
+    "WindowBridge.FirstDifference.preference_for_requested",
+    "WindowBridge.FirstDifference.population",
+    "WindowBridge.FirstDifference.same_end",
+    "WindowBridge.FirstDifference.fifty_eight"
+  ],
+  "axioms": [
+    "'WindowBridge.FirstDifference.nearer_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.FirstDifference.switch_iff' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.FirstDifference.interval_suffices' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.FirstDifference.all_intervals' does not depend on any axioms",
+    "'WindowBridge.FirstDifference.native_for_received' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.FirstDifference.preference_for_requested' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'WindowBridge.FirstDifference.population' does not depend on any axioms",
+    "'WindowBridge.FirstDifference.same_end' does not depend on any axioms",
+    "'WindowBridge.FirstDifference.fifty_eight' does not depend on any axioms"
+  ],
+  "replay": {
+    "leanchecker": "Lean default kernel accepts the solution",
+    "lean4lean": "checked 7019 declarations",
+    "requested": 9,
+    "raw": "7309184a78abc747ffdffe4647b8f4cb080e861c80861a09d797bceadcb00b49"
+  },
+  "source": "425b64f44c73712aa603d7b32ba838acf29a991e76d326667c954b3ea87a4bb2",
+  "record": {
+    "native-stages.json": "6bc2533ed5fffefe1e619c475b5ded43e15d5284e3350b0e6b68aa5697e2f1d7",
+    "measured.json": "5665f19df37d07b80abcc736856fdc6b40e19f9d0b6a0b014789b1bcbb675a77",
+    "bounds.json": "ea2707a7046c6322066409a1c002131c36210059b524043481412d603e51ef0c",
+    "requested.json": "7d72b372aaad8757e1e8170db7db60ec1ae82658c8bb2bfed2e52a54f3a50bb7"
+  }
+}

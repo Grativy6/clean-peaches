@@ -1,0 +1,1106 @@
+{
+  "format": "claim-window.first-difference/1",
+  "request": "8b068175bdb748675c9d52a95588f4295c527342a00bba352ac4f942108db7f2",
+  "run": "806cdd41046079dc65405998047f659cb993843a2c5cde6ae8ecd2fa993e6457",
+  "shipped": "b12c0e24952559eaaeefa3be0e51f103db4cdce193a89221364296db2dc9feaa",
+  "observedCopy": "affe0db58bf6c46dad38b6ea7b0a5bc5be272409f13230e9d0b5fed1f7222be4",
+  "nativeReference": "1b0737c455fcb1ff585e9f9787353938a2a4d32235f8b00fb19ac0fb8cded99a",
+  "observedNative": "945dafc43d4aaaa30519585dd587bb8706c5e4c6d4cd52135854936e132ef0c3",
+  "hashes": {
+    "measured": "5665f19df37d07b80abcc736856fdc6b40e19f9d0b6a0b014789b1bcbb675a77",
+    "native": "6bc2533ed5fffefe1e619c475b5ded43e15d5284e3350b0e6b68aa5697e2f1d7",
+    "probe": "26a5741829e0e064dc1bbdb8a04c6d0459622f0e12a5268ff41d327e0b876fda",
+    "bounds": "ea2707a7046c6322066409a1c002131c36210059b524043481412d603e51ef0c",
+    "requested": "7d72b372aaad8757e1e8170db7db60ec1ae82658c8bb2bfed2e52a54f3a50bb7",
+    "shared": "473f7a133fcb26552f63b15d896f0b9c9e689ca3be082558977f1a263514082d"
+  },
+  "proof": "7309184a78abc747ffdffe4647b8f4cb080e861c80861a09d797bceadcb00b49",
+  "summary": {
+    "traced": 362,
+    "controls": 3,
+    "splits": 21,
+    "sine": 10,
+    "cosine": 11,
+    "visible": 16,
+    "position": 1,
+    "closerRoomDegrees": 12,
+    "closerNativeRadians": 21
+  },
+  "scope": "Fresh room execution and diagnostic copy against recorded native values. First unequal named calculation in the shared turn path. Internal library instructions are outside this comparison.",
+  "differences": [
+    {
+      "law": "turn:46",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "3fe704d4e6a54d39",
+      "native": "3fe704d4e6a54d38",
+      "finalRoom": [
+        "40030dacb0b9dc0b",
+        "3ff27b8241f23c92",
+        "3ffed248b93416af",
+        "3ff30dacb0b9dc0b"
+      ],
+      "finalNative": [
+        "40030dacb0b9dc0b",
+        "3ff27b8241f23c93",
+        "3ffed248b93416ae",
+        "3ff30dacb0b9dc0b"
+      ],
+      "interventions": [
+        [
+          "40030dacb0b9dc0b",
+          "3ff27b8241f23c93",
+          "3ffed248b93416ae",
+          "3ff30dacb0b9dc0b"
+        ],
+        [
+          "40030dacb0b9dc0b",
+          "3ff27b8241f23c92",
+          "3ffed248b93416af",
+          "3ff30dacb0b9dc0b"
+        ],
+        [
+          "40030dacb0b9dc0b",
+          "3ff27b8241f23c93",
+          "3ffed248b93416ae",
+          "3ff30dacb0b9dc0b"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:53",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16,
+        18,
+        19,
+        25
+      ],
+      "visible": [
+        2
+      ],
+      "room": "3fe342119455beb6",
+      "native": "3fe342119455beb7",
+      "finalRoom": [
+        "4003fb5a81a53467",
+        "3ff00ba044adf194",
+        "3ffffb55700f4b3c",
+        "3ff3fb5a81a53467"
+      ],
+      "finalNative": [
+        "4003fb5a81a53467",
+        "3ff00ba044adf194",
+        "3ffffb55700f4b3d",
+        "3ff3fb5a81a53467"
+      ],
+      "interventions": [
+        [
+          "4003fb5a81a53467",
+          "3ff00ba044adf194",
+          "3ffffb55700f4b3c",
+          "3ff3fb5a81a53467"
+        ],
+        [
+          "4003fb5a81a53467",
+          "3ff00ba044adf194",
+          "3ffffb55700f4b3d",
+          "3ff3fb5a81a53467"
+        ],
+        [
+          "4003fb5a81a53467",
+          "3ff00ba044adf194",
+          "3ffffb55700f4b3d",
+          "3ff3fb5a81a53467"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:55",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16
+      ],
+      "visible": [],
+      "room": "3fe25abcf87c4978",
+      "native": "3fe25abcf87c4979",
+      "finalRoom": [
+        "400443a4f259290a",
+        "3feeb1de35ac2403",
+        "40001fc700779bea",
+        "3ff443a4f259290a"
+      ],
+      "finalNative": [
+        "400443a4f259290a",
+        "3feeb1de35ac2403",
+        "40001fc700779bea",
+        "3ff443a4f259290a"
+      ],
+      "interventions": [
+        [
+          "400443a4f259290a",
+          "3feeb1de35ac2403",
+          "40001fc700779bea",
+          "3ff443a4f259290a"
+        ],
+        [
+          "400443a4f259290a",
+          "3feeb1de35ac2403",
+          "40001fc700779bea",
+          "3ff443a4f259290a"
+        ],
+        [
+          "400443a4f259290a",
+          "3feeb1de35ac2403",
+          "40001fc700779bea",
+          "3ff443a4f259290a"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:58",
+      "step": "sine",
+      "changed": [
+        3
+      ],
+      "visible": [],
+      "room": "3feb2335c2cda946",
+      "native": "3feb2335c2cda945",
+      "finalRoom": [
+        "4004b3681c69fae3",
+        "3fec9ab0ec929e36",
+        "40004bd750e2bb1f",
+        "3ff4b3681c69fae3"
+      ],
+      "finalNative": [
+        "4004b3681c69fae3",
+        "3fec9ab0ec929e36",
+        "40004bd750e2bb1f",
+        "3ff4b3681c69fae3"
+      ],
+      "interventions": [
+        [
+          "4004b3681c69fae3",
+          "3fec9ab0ec929e36",
+          "40004bd750e2bb1f",
+          "3ff4b3681c69fae3"
+        ],
+        [
+          "4004b3681c69fae3",
+          "3fec9ab0ec929e36",
+          "40004bd750e2bb1f",
+          "3ff4b3681c69fae3"
+        ],
+        [
+          "4004b3681c69fae3",
+          "3fec9ab0ec929e36",
+          "40004bd750e2bb1f",
+          "3ff4b3681c69fae3"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:63",
+      "step": "cosine",
+      "changed": [
+        4,
+        15,
+        16
+      ],
+      "visible": [],
+      "room": "3fdd0e2e2b44de02",
+      "native": "3fdd0e2e2b44de01",
+      "finalRoom": [
+        "400575c8c93d3d50",
+        "3fe924beffb48daf",
+        "4000820eedab3e88",
+        "3ff575c8c93d3d50"
+      ],
+      "finalNative": [
+        "400575c8c93d3d50",
+        "3fe924beffb48daf",
+        "4000820eedab3e88",
+        "3ff575c8c93d3d50"
+      ],
+      "interventions": [
+        [
+          "400575c8c93d3d50",
+          "3fe924beffb48daf",
+          "4000820eedab3e88",
+          "3ff575c8c93d3d50"
+        ],
+        [
+          "400575c8c93d3d50",
+          "3fe924beffb48daf",
+          "4000820eedab3e88",
+          "3ff575c8c93d3d50"
+        ],
+        [
+          "400575c8c93d3d50",
+          "3fe924beffb48daf",
+          "4000820eedab3e88",
+          "3ff575c8c93d3d50"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:117",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16
+      ],
+      "visible": [],
+      "room": "bfdd0e2e2b44de00",
+      "native": "bfdd0e2e2b44ddff",
+      "finalRoom": [
+        "400e8a3736c2c2b0",
+        "bfbf4b795c828290",
+        "3ff9c09250854592",
+        "3ffe8a3736c2c2b0"
+      ],
+      "finalNative": [
+        "400e8a3736c2c2b0",
+        "bfbf4b795c828290",
+        "3ff9c09250854592",
+        "3ffe8a3736c2c2b0"
+      ],
+      "interventions": [
+        [
+          "400e8a3736c2c2b0",
+          "bfbf4b795c828290",
+          "3ff9c09250854592",
+          "3ffe8a3736c2c2b0"
+        ],
+        [
+          "400e8a3736c2c2b0",
+          "bfbf4b795c828290",
+          "3ff9c09250854592",
+          "3ffe8a3736c2c2b0"
+        ],
+        [
+          "400e8a3736c2c2b0",
+          "bfbf4b795c828290",
+          "3ff9c09250854592",
+          "3ffe8a3736c2c2b0"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:123",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "3fead663a8ae2fdc",
+      "native": "3fead663a8ae2fdb",
+      "finalRoom": [
+        "400f7246a3532539",
+        "bfc639e657cc6c08",
+        "3ff7c55f08a6861e",
+        "3fff7246a3532539"
+      ],
+      "finalNative": [
+        "400f7246a3532539",
+        "bfc639e657cc6c04",
+        "3ff7c55f08a6861d",
+        "3fff7246a3532539"
+      ],
+      "interventions": [
+        [
+          "400f7246a3532539",
+          "bfc639e657cc6c04",
+          "3ff7c55f08a6861d",
+          "3fff7246a3532539"
+        ],
+        [
+          "400f7246a3532539",
+          "bfc639e657cc6c08",
+          "3ff7c55f08a6861e",
+          "3fff7246a3532539"
+        ],
+        [
+          "400f7246a3532539",
+          "bfc639e657cc6c04",
+          "3ff7c55f08a6861d",
+          "3fff7246a3532539"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:136",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16,
+        18,
+        19,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "bfe704d4e6a54d3a",
+      "native": "bfe704d4e6a54d39",
+      "finalRoom": [
+        "401098c14409d411",
+        "bfcec3402d368e14",
+        "3ff2eac5eaff02fc",
+        "400098c14409d411"
+      ],
+      "finalNative": [
+        "401098c14409d411",
+        "bfcec3402d368e10",
+        "3ff2eac5eaff02fd",
+        "400098c14409d411"
+      ],
+      "interventions": [
+        [
+          "401098c14409d411",
+          "bfcec3402d368e14",
+          "3ff2eac5eaff02fc",
+          "400098c14409d411"
+        ],
+        [
+          "401098c14409d411",
+          "bfcec3402d368e10",
+          "3ff2eac5eaff02fd",
+          "400098c14409d411"
+        ],
+        [
+          "401098c14409d411",
+          "bfcec3402d368e10",
+          "3ff2eac5eaff02fd",
+          "400098c14409d411"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:138",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16,
+        18,
+        19,
+        24
+      ],
+      "visible": [
+        1
+      ],
+      "room": "bfe7c7d7a833bec1",
+      "native": "bfe7c7d7a833bec0",
+      "finalRoom": [
+        "4010b739b24815ce",
+        "bfcf5bec65751e90",
+        "3ff21d2d871c9933",
+        "4000b739b24815ce"
+      ],
+      "finalNative": [
+        "4010b739b24815ce",
+        "bfcf5bec65751e8c",
+        "3ff21d2d871c9933",
+        "4000b739b24815ce"
+      ],
+      "interventions": [
+        [
+          "4010b739b24815ce",
+          "bfcf5bec65751e90",
+          "3ff21d2d871c9933",
+          "4000b739b24815ce"
+        ],
+        [
+          "4010b739b24815ce",
+          "bfcf5bec65751e8c",
+          "3ff21d2d871c9933",
+          "4000b739b24815ce"
+        ],
+        [
+          "4010b739b24815ce",
+          "bfcf5bec65751e8c",
+          "3ff21d2d871c9933",
+          "4000b739b24815ce"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:214",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16,
+        18,
+        19,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "bfea8779cda8eea5",
+      "native": "bfea8779cda8eea6",
+      "finalRoom": [
+        "4011252b0822654a",
+        "3fe2e43495648f28",
+        "bfe81b19acef72ec",
+        "4001252b0822654a"
+      ],
+      "finalNative": [
+        "4011252b0822654a",
+        "3fe2e43495648f27",
+        "bfe81b19acef72ed",
+        "4001252b0822654a"
+      ],
+      "interventions": [
+        [
+          "4011252b0822654a",
+          "3fe2e43495648f28",
+          "bfe81b19acef72ec",
+          "4001252b0822654a"
+        ],
+        [
+          "4011252b0822654a",
+          "3fe2e43495648f27",
+          "bfe81b19acef72ed",
+          "4001252b0822654a"
+        ],
+        [
+          "4011252b0822654a",
+          "3fe2e43495648f27",
+          "bfe81b19acef72ed",
+          "4001252b0822654a"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:216",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16,
+        18,
+        19,
+        24
+      ],
+      "visible": [
+        1
+      ],
+      "room": "bfe9e3779b97f4a8",
+      "native": "bfe9e3779b97f4a9",
+      "finalRoom": [
+        "40110b8ab04fbe3a",
+        "3fe437e2a7c00f1e",
+        "bfe92870547c01e0",
+        "40010b8ab04fbe3a"
+      ],
+      "finalNative": [
+        "40110b8ab04fbe3a",
+        "3fe437e2a7c00f1d",
+        "bfe92870547c01e0",
+        "40010b8ab04fbe3a"
+      ],
+      "interventions": [
+        [
+          "40110b8ab04fbe3a",
+          "3fe437e2a7c00f1e",
+          "bfe92870547c01e0",
+          "40010b8ab04fbe3a"
+        ],
+        [
+          "40110b8ab04fbe3a",
+          "3fe437e2a7c00f1d",
+          "bfe92870547c01e0",
+          "40010b8ab04fbe3a"
+        ],
+        [
+          "40110b8ab04fbe3a",
+          "3fe437e2a7c00f1d",
+          "bfe92870547c01e0",
+          "40010b8ab04fbe3a"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:220",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16,
+        18,
+        19,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "bfe8836fa2cf503a",
+      "native": "bfe8836fa2cf5039",
+      "finalRoom": [
+        "4010d48971706489",
+        "3fe6e9d9daddc05b",
+        "bfeb1c4accc1c947",
+        "4000d48971706489"
+      ],
+      "finalNative": [
+        "4010d48971706489",
+        "3fe6e9d9daddc05c",
+        "bfeb1c4accc1c946",
+        "4000d48971706489"
+      ],
+      "interventions": [
+        [
+          "4010d48971706489",
+          "3fe6e9d9daddc05b",
+          "bfeb1c4accc1c947",
+          "4000d48971706489"
+        ],
+        [
+          "4010d48971706489",
+          "3fe6e9d9daddc05c",
+          "bfeb1c4accc1c946",
+          "4000d48971706489"
+        ],
+        [
+          "4010d48971706489",
+          "3fe6e9d9daddc05c",
+          "bfeb1c4accc1c946",
+          "4000d48971706489"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:237",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "bfead663a8ae2fdd",
+      "native": "bfead663a8ae2fdc",
+      "finalRoom": [
+        "400f7246a3532539",
+        "3ff1598df3891665",
+        "bff07c36745ec1ad",
+        "3fff7246a3532539"
+      ],
+      "finalNative": [
+        "400f7246a3532539",
+        "3ff1598df3891664",
+        "bff07c36745ec1ac",
+        "3fff7246a3532539"
+      ],
+      "interventions": [
+        [
+          "400f7246a3532539",
+          "3ff1598df3891664",
+          "bff07c36745ec1ac",
+          "3fff7246a3532539"
+        ],
+        [
+          "400f7246a3532539",
+          "3ff1598df3891665",
+          "bff07c36745ec1ad",
+          "3fff7246a3532539"
+        ],
+        [
+          "400f7246a3532539",
+          "3ff1598df3891664",
+          "bff07c36745ec1ac",
+          "3fff7246a3532539"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:240",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "bfebb67ae8584ca9",
+      "native": "bfebb67ae8584ca8",
+      "finalRoom": [
+        "400f000000000001",
+        "3ff2646e17211cbe",
+        "bff0c8dc2e423980",
+        "3fff000000000001"
+      ],
+      "finalNative": [
+        "400f000000000001",
+        "3ff2646e17211cbd",
+        "bff0c8dc2e42397f",
+        "3fff000000000001"
+      ],
+      "interventions": [
+        [
+          "400f000000000001",
+          "3ff2646e17211cbd",
+          "bff0c8dc2e42397f",
+          "3fff000000000001"
+        ],
+        [
+          "400f000000000001",
+          "3ff2646e17211cbe",
+          "bff0c8dc2e423980",
+          "3fff000000000001"
+        ],
+        [
+          "400f000000000001",
+          "3ff2646e17211cbd",
+          "bff0c8dc2e42397f",
+          "3fff000000000001"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:241",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "bfebfce277d339c7",
+      "native": "bfebfce277d339c8",
+      "finalRoom": [
+        "400ed91cd52d7124",
+        "3ff2bd0d31734d70",
+        "bff0de8db79c5f72",
+        "3ffed91cd52d7124"
+      ],
+      "finalNative": [
+        "400ed91cd52d7124",
+        "3ff2bd0d31734d71",
+        "bff0de8db79c5f73",
+        "3ffed91cd52d7124"
+      ],
+      "interventions": [
+        [
+          "400ed91cd52d7124",
+          "3ff2bd0d31734d71",
+          "bff0de8db79c5f73",
+          "3ffed91cd52d7124"
+        ],
+        [
+          "400ed91cd52d7124",
+          "3ff2bd0d31734d70",
+          "bff0de8db79c5f72",
+          "3ffed91cd52d7124"
+        ],
+        [
+          "400ed91cd52d7124",
+          "3ff2bd0d31734d71",
+          "bff0de8db79c5f73",
+          "3ffed91cd52d7124"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:245",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        25
+      ],
+      "visible": [
+        2
+      ],
+      "room": "bfed0079302dd769",
+      "native": "bfed0079302dd768",
+      "finalRoom": [
+        "400e39e71aa0afcc",
+        "3ff41d2214434ab4",
+        "bff121e093095499",
+        "3ffe39e71aa0afcc"
+      ],
+      "finalNative": [
+        "400e39e71aa0afcc",
+        "3ff41d2214434ab4",
+        "bff121e093095498",
+        "3ffe39e71aa0afcc"
+      ],
+      "interventions": [
+        [
+          "400e39e71aa0afcc",
+          "3ff41d2214434ab4",
+          "bff121e093095498",
+          "3ffe39e71aa0afcc"
+        ],
+        [
+          "400e39e71aa0afcc",
+          "3ff41d2214434ab4",
+          "bff121e093095499",
+          "3ffe39e71aa0afcc"
+        ],
+        [
+          "400e39e71aa0afcc",
+          "3ff41d2214434ab4",
+          "bff121e093095498",
+          "3ffe39e71aa0afcc"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:295",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        25
+      ],
+      "visible": [
+        2
+      ],
+      "room": "bfed0079302dd766",
+      "native": "bfed0079302dd767",
+      "finalRoom": [
+        "4005c618e55f5032",
+        "4000d19c67ef8b6e",
+        "bfe4bdaa6a76dd02",
+        "3ff5c618e55f5032"
+      ],
+      "finalNative": [
+        "4005c618e55f5032",
+        "4000d19c67ef8b6e",
+        "bfe4bdaa6a76dd04",
+        "3ff5c618e55f5032"
+      ],
+      "interventions": [
+        [
+          "4005c618e55f5032",
+          "4000d19c67ef8b6e",
+          "bfe4bdaa6a76dd04",
+          "3ff5c618e55f5032"
+        ],
+        [
+          "4005c618e55f5032",
+          "4000d19c67ef8b6e",
+          "bfe4bdaa6a76dd02",
+          "3ff5c618e55f5032"
+        ],
+        [
+          "4005c618e55f5032",
+          "4000d19c67ef8b6e",
+          "bfe4bdaa6a76dd04",
+          "3ff5c618e55f5032"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:302",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        25
+      ],
+      "visible": [
+        2
+      ],
+      "room": "bfeb2335c2cda946",
+      "native": "bfeb2335c2cda947",
+      "finalRoom": [
+        "4004b3681c69fae4",
+        "400153e06431c707",
+        "bfe03a4404de0f54",
+        "3ff4b3681c69fae4"
+      ],
+      "finalNative": [
+        "4004b3681c69fae4",
+        "400153e06431c707",
+        "bfe03a4404de0f56",
+        "3ff4b3681c69fae4"
+      ],
+      "interventions": [
+        [
+          "4004b3681c69fae4",
+          "400153e06431c707",
+          "bfe03a4404de0f56",
+          "3ff4b3681c69fae4"
+        ],
+        [
+          "4004b3681c69fae4",
+          "400153e06431c707",
+          "bfe03a4404de0f54",
+          "3ff4b3681c69fae4"
+        ],
+        [
+          "4004b3681c69fae4",
+          "400153e06431c707",
+          "bfe03a4404de0f56",
+          "3ff4b3681c69fae4"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    },
+    {
+      "law": "turn:314",
+      "step": "sine",
+      "changed": [
+        3,
+        21,
+        22,
+        24,
+        25
+      ],
+      "visible": [
+        1,
+        2
+      ],
+      "room": "bfe704d4e6a54d38",
+      "native": "bfe704d4e6a54d39",
+      "finalRoom": [
+        "40030dacb0b9dc0b",
+        "4001df90f7771b3e",
+        "bfcda7b5061ee930",
+        "3ff30dacb0b9dc0b"
+      ],
+      "finalNative": [
+        "40030dacb0b9dc0b",
+        "4001df90f7771b3f",
+        "bfcda7b5061ee938",
+        "3ff30dacb0b9dc0b"
+      ],
+      "interventions": [
+        [
+          "40030dacb0b9dc0b",
+          "4001df90f7771b3f",
+          "bfcda7b5061ee938",
+          "3ff30dacb0b9dc0b"
+        ],
+        [
+          "40030dacb0b9dc0b",
+          "4001df90f7771b3e",
+          "bfcda7b5061ee930",
+          "3ff30dacb0b9dc0b"
+        ],
+        [
+          "40030dacb0b9dc0b",
+          "4001df90f7771b3f",
+          "bfcda7b5061ee938",
+          "3ff30dacb0b9dc0b"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:328",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16,
+        17,
+        23
+      ],
+      "visible": [
+        0,
+        3
+      ],
+      "room": "3feb2335c2cda944",
+      "native": "3feb2335c2cda945",
+      "finalRoom": [
+        "400184ff331fbb1b",
+        "4001f6c22c73d3c9",
+        "3fc087d40d8e2388",
+        "3ff184ff331fbb1b"
+      ],
+      "finalNative": [
+        "400184ff331fbb1a",
+        "4001f6c22c73d3c9",
+        "3fc087d40d8e2388",
+        "3ff184ff331fbb1a"
+      ],
+      "interventions": [
+        [
+          "400184ff331fbb1b",
+          "4001f6c22c73d3c9",
+          "3fc087d40d8e2388",
+          "3ff184ff331fbb1b"
+        ],
+        [
+          "400184ff331fbb1a",
+          "4001f6c22c73d3c9",
+          "3fc087d40d8e2388",
+          "3ff184ff331fbb1a"
+        ],
+        [
+          "400184ff331fbb1a",
+          "4001f6c22c73d3c9",
+          "3fc087d40d8e2388",
+          "3ff184ff331fbb1a"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "native"
+    },
+    {
+      "law": "turn:332",
+      "step": "cosine",
+      "changed": [
+        4,
+        14,
+        15,
+        16
+      ],
+      "visible": [],
+      "room": "3fec411b4f6d2708",
+      "native": "3fec411b4f6d2707",
+      "finalRoom": [
+        "40012ba7772de3ce",
+        "4001e1628ebeb14d",
+        "3fce5ebf426d5ca4",
+        "3ff12ba7772de3ce"
+      ],
+      "finalNative": [
+        "40012ba7772de3ce",
+        "4001e1628ebeb14d",
+        "3fce5ebf426d5ca4",
+        "3ff12ba7772de3ce"
+      ],
+      "interventions": [
+        [
+          "40012ba7772de3ce",
+          "4001e1628ebeb14d",
+          "3fce5ebf426d5ca4",
+          "3ff12ba7772de3ce"
+        ],
+        [
+          "40012ba7772de3ce",
+          "4001e1628ebeb14d",
+          "3fce5ebf426d5ca4",
+          "3ff12ba7772de3ce"
+        ],
+        [
+          "40012ba7772de3ce",
+          "4001e1628ebeb14d",
+          "3fce5ebf426d5ca4",
+          "3ff12ba7772de3ce"
+        ]
+      ],
+      "closerAtRadians": "native",
+      "closerAtDegrees": "room"
+    }
+  ],
+  "sharedExceptions": [
+    {
+      "law": "turn:297",
+      "kind": "sine",
+      "both": "bfec83201d3d2c6e",
+      "nearby": "bfec83201d3d2c6d",
+      "low": "-89100652418836795409608160905524512522",
+      "high": "-89100652418836795409608160905524512521",
+      "digits": 38
+    },
+    {
+      "law": "turn:351",
+      "kind": "sine",
+      "both": "bfc4060b67a8537e",
+      "nearby": "bfc4060b67a8537d",
+      "low": "-15643446504023110487613146814141878725",
+      "high": "-15643446504023110487613146814141878724",
+      "digits": 38
+    }
+  ]
+}

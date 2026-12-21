@@ -1,0 +1,142 @@
+{
+  "schema": "claim-window.local-proof/1",
+  "request": "8b068175bdb748675c9d52a95588f4295c527342a00bba352ac4f942108db7f2",
+  "task": "6b35f0ea4a001e25dad6e08f4bcbf71de1a3c2f5a5bf04d1e3bea8b09b9be753",
+  "claim": "x/2 + (2*(x^2+y^2+z^2) - x*(2*x+2*y+z))",
+  "region": "circle",
+  "result": {
+    "status": "equal",
+    "witness": null
+  },
+  "proof": {
+    "sources": {
+      "Meaning.lean": "9b0c74ab276d9d3742ec7770ce331e6c8f6d1dadedfac6efa32e0ef30d29f85b",
+      "CircleOnly.lean": "b5cbb07ea582d67f07f43965622c40040691476aa3b046ad4d0432cad70bbf47",
+      "DomainHandoff.lean": "c3044db363b4349ba4baca77beadfc8bbeb6a56a07c667500a555f934591c8d5",
+      "Repair.lean": "9ac11e5c79bd355809d9bca9f9cb852db5fddaf583abe5ccef36b74f21151aae",
+      "PALUse.lean": "7a9af314e9440bb3a10690da40204639dc67448dd828192555e627cca1012460",
+      "AffineHandoff.lean": "202317610b9eaeadbf785e392cbbe37147d8354a1a21c06f8548d6fb89d6eb31",
+      "QuadraticBudget.lean": "047c6809ccf428875d9bedd1a61094167d0357a446392bbc4cf347839865ef41",
+      "Domains.lean": "936a3f9cf941fd28b1e27a27b1bdc680567ae4fe51a5f68c1e5d7f277b3c39fb",
+      "Formula.lean": "86b7b7a298bd934907242b80002cffef7fe390dc2968f4a8fdd4166c9d467d79",
+      "polynomial.js": "a978986a4e888a360af7b5bda42fd4653aaea24d1a4f9c0c3c7670a655aacbca",
+      "bind.cjs": "2fe55fb3d1e307988f5dd1bd1918eda33a63d39edaceb0803b7721f308e9628b"
+    },
+    "source": "185ca7d9a734b5019b14b3f1b6b5267fb3b05cf7c51b0ebc5d11b2aef3415f30",
+    "proofs": {
+      "leanchecker": "Lean default kernel accepts the solution",
+      "lean4lean": "checked 18624 declarations",
+      "requested": 18,
+      "raw": "369d62a258f0bcaf6152bb5a55142e989d2b568bea913f71b3a41be63cad35e2"
+    },
+    "axioms": [
+      "'WindowBridge.Formula.plane_input' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.circle_input' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.circle_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.plane_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.space_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.witness' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.affine_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.affine_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.affine_space' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.zero_rule' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.quad_circle' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.quad_plane' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.quad_space' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.use_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Formula.affine_limit' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Generated.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Generated.shape' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'WindowBridge.Generated.verdict' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "terms": {
+      "raw": "369d62a258f0bcaf6152bb5a55142e989d2b568bea913f71b3a41be63cad35e2",
+      "terms": {
+        "WindowBridge.Generated.returned": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4",
+        "WindowBridge.lastX": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+        "WindowBridge.Domains.Circle": "fb7ad229bdacbb02982098ea7820c172c360100407fb47b4c4eae41b0665dfa6",
+        "WindowBridge.Domains.Plane": "3e682e33c38d5f8b2b4b42552b9a0034111b6a72b636944b70928d5dba8c2558",
+        "WindowBridge.Domains.Space": "683f89ddf0ed43742eda191f9a1cb5edfbe00345d8f3c26f0479198ef2f00f97"
+      },
+      "records": [
+        {
+          "id": "personal",
+          "formula": "x/2 + (2*(x^2+y^2+z^2) - x*(2*x+2*y+z))",
+          "region": "circle",
+          "namespace": "Generated",
+          "degree": 2,
+          "digest": "185ca7d9a734b5019b14b3f1b6b5267fb3b05cf7c51b0ebc5d11b2aef3415f30",
+          "outcome": "equal",
+          "expression": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4",
+          "known": null
+        }
+      ]
+    }
+  },
+  "submission": {
+    "expression": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4",
+    "file": "496ca84bc2c54724694a06cc26afe95e8bf5c6a9d9a2f1cc3bed8dfb18b3b9ae",
+    "matchingBody": true,
+    "domainReport": {
+      "format": "claim-window.domain-check/1",
+      "request": "8b068175bdb748675c9d52a95588f4295c527342a00bba352ac4f942108db7f2",
+      "domain": "circle",
+      "delivery": "496ca84bc2c54724694a06cc26afe95e8bf5c6a9d9a2f1cc3bed8dfb18b3b9ae",
+      "machine": {
+        "replayed": {
+          "leanchecker": "Lean default kernel accepts the solution",
+          "lean4lean": "checked 18673 declarations",
+          "source": "b87a24e3815d7d284639ee5cacf75a9012d91117dace1000e0b833a96d43df77"
+        },
+        "names": 55,
+        "statements": 55,
+        "definitions": 23,
+        "lean": "0b77e12952ad39077d80d8bd6b66d601f225c321",
+        "leanMatches": true,
+        "extraAxioms": [],
+        "allAxioms": [
+          "[\"Classical\",\"choice\"]",
+          "[\"Quot\",\"sound\"]",
+          "[\"propext\"]"
+        ],
+        "differences": [
+          {
+            "name": "WindowBridge.lastX",
+            "kind": "def",
+            "state": "changed",
+            "expected": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+            "received": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4"
+          }
+        ],
+        "strict": false
+      },
+      "transformation": {
+        "rule": "circle",
+        "definition": "c99111b336ab43f08f15473d4ce9c169de629b57200f200966039c0ce2955fb4",
+        "reference": "636e63d7994307dfde04e26cbc713dad4e938c2891a983c91494ccf3a4650d20",
+        "domainOfAgreement": "circle",
+        "scopeMeaning": "Largest of these three nested domains proved for this formula, not necessarily the full equality set.",
+        "requestedAgreement": true,
+        "witness": null,
+        "theorem": "WindowBridge.Domains.circle_law",
+        "ruleExport": "9a0485f79bf7771d833adfd4fe1531639680e73ad421c8aca9ab3acc52fcabe0",
+        "priorExport": "abc59cfc0cd0d2d7485642a17e032ceb48328d9315e79cc26e204ea5745f8607",
+        "uses": [
+          "WindowBridge.Domains.side_transport",
+          "WindowBridge.Domains.smooth_transport",
+          "WindowBridge.Domains.depth_transport"
+        ],
+        "independentChanges": [],
+        "blocked": [],
+        "environmentOK": true
+      },
+      "result": "covered",
+      "questions": [
+        "Did the chosen region capture the intended use?",
+        "Do the stipulated inputs and physical assumptions describe that use?",
+        "Are the imported meanings, source and separately kept reference trustworthy?"
+      ]
+    },
+    "limit": "This link compares the formula. It does not replay a third-party submission or clear other obligations."
+  }
+}

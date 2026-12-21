@@ -1,0 +1,112 @@
+{
+  "format": "claim-window.candidate/1",
+  "request": "39015d075e2f139f93f1d99d53ed3ea2ebb1401eaafb149f5b5135142b3ef982",
+  "calculation": "4ebcbc2812794bdaadc6c639a95632c8edfa3e4b2ea34675861d8f2e6caf150c",
+  "rule": "ab9f156da139c51d5bac3d345a48fcf38ceff7e976f79ff0303539c927c0f234",
+  "formula": "x/2+1",
+  "formulaPin": "dc1005d98eab37a2a3da683358197a2de2ccaf51a9229daa181b8cbaec69b050",
+  "expression": "(((b 0) / (2 : ℝ)) + (1 : ℝ))",
+  "error": "1",
+  "planeError": "1",
+  "circleRemainder": "1",
+  "degree": 0,
+  "planeDegree": 0,
+  "degreeCondition": "holds",
+  "target": {
+    "xyz": [
+      "3",
+      "1",
+      "1"
+    ],
+    "expected": "3/2",
+    "got": "5/2",
+    "error": "1"
+  },
+  "atTarget": false,
+  "rows": [
+    {
+      "index": 1,
+      "xyz": [
+        "4",
+        "0",
+        "1"
+      ],
+      "expected": "2",
+      "got": "3",
+      "error": "1",
+      "allowed": [
+        "-1/1000",
+        "1/250"
+      ],
+      "inside": false
+    }
+  ],
+  "probes": [
+    {
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "expected": "1",
+      "got": "2",
+      "error": "1"
+    },
+    {
+      "xyz": [
+        "9/2",
+        "0",
+        "0"
+      ],
+      "expected": "9/4",
+      "got": "13/4",
+      "error": "1"
+    },
+    {
+      "xyz": [
+        "17/4",
+        "-1/4",
+        "1"
+      ],
+      "expected": "17/8",
+      "got": "25/8",
+      "error": "1"
+    },
+    {
+      "xyz": [
+        "4",
+        "1",
+        "-1"
+      ],
+      "expected": "2",
+      "got": "3",
+      "error": "1"
+    },
+    {
+      "xyz": [
+        "5/2",
+        "1",
+        "2"
+      ],
+      "expected": "5/4",
+      "got": "9/4",
+      "error": "1"
+    }
+  ],
+  "rangeStatus": "mixed",
+  "fitsRows": false,
+  "region": {
+    "status": "fails",
+    "witness": {
+      "xyz": [
+        "2",
+        "2",
+        "1"
+      ],
+      "expected": "1",
+      "got": "2",
+      "error": "1"
+    }
+  },
+  "admissible": "fails"
+}
