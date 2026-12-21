@@ -1,0 +1,110 @@
+import Mathlib.Basic.Real.Basic
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.NormNum
+
+/- The analytic bounds and machine readings are inputs. The comparisons
+   below are over exact integers and reals. No floating arithmetic is used. -/
+namespace WindowBridge.FirstDifference
+
+/-- Strict closeness is determined by a signed midpoint. -/
+theorem nearer_iff (u v x : ℝ) :
+    |x-u| < |x-v| ↔ 0 < (v-u)*(u+v-2*x) := by
+  have order : |x-u| < |x-v| ↔ |x-u|^2 < |x-v|^2 := by
+    have p := abs_nonneg (x-u)
+    have q := abs_nonneg (x-v)
+    constructor
+    · intro h
+      nlinarith
+    · intro h
+      by_contra! e
+      nlinarith
+  rw [order,sq_abs,sq_abs]
+  constructor <;> intro h <;> linarith
+
+/-- For fixed candidates, the two reference values give opposite strict
+    preferences exactly when they fall strictly on opposite sides. -/
+theorem switch_iff {u v : ℝ} (h : u < v) (x y : ℝ) :
+    (|x-u| < |x-v| ∧ |y-v| < |y-u|) ↔ (2*x < u+v ∧ u+v < 2*y) := by
+  rw [nearer_iff,nearer_iff]
+  have pos : 0 < v-u := by linarith
+  rw [show (u-v)*(v+u-2*y) = (v-u)*(2*y-(u+v)) by ring]
+  rw [mul_pos_iff_of_pos_left pos,mul_pos_iff_of_pos_left pos]
+  constructor <;> intro e <;> constructor <;> linarith
+
+def Cert (a b lo hi : ℤ) : Prop :=
+  lo ≤ hi ∧ ((a < b ∧ 2*hi < a+b) ∨ (b < a ∧ a+b < 2*lo))
+instance (a b lo hi : ℤ) : Decidable (Cert a b lo hi) := by unfold Cert; infer_instance
+
+theorem interval_suffices {a b lo hi : ℤ} (c : Cert a b lo hi) (x : ℝ)
+    (lower : lo ≤ x) (upper : x ≤ hi) :
+    |x-a| < |x-b| := by
+  apply (nearer_iff _ _ _).mpr
+  rcases c.2 with ⟨ab,hi'⟩|⟨ba,lo'⟩
+  · have h₁ : (a:ℝ) < b := by exact_mod_cast ab
+    have h₂ : 2*(hi:ℝ) < a+b := by exact_mod_cast hi'
+    exact mul_pos (by linarith) (by linarith)
+  · have h₁ : (b:ℝ) < a := by exact_mod_cast ba
+    have h₂ : (a:ℝ)+b < 2*lo := by exact_mod_cast lo'
+    exact mul_pos_of_neg_of_neg (by linarith) (by linarith)
+
+structure Row where
+  degree : ℕ
+  sine : Bool
+  visible : Bool
+  posChanged : Bool
+  room : ℤ
+  native : ℤ
+  r0 : ℤ
+  r1 : ℤ
+  d0 : ℤ
+  d1 : ℤ
+  preferRoom : Bool
+
+def Correct (r : Row) : Prop :=
+  Cert r.native r.room r.r0 r.r1 ∧
+  if r.preferRoom then Cert r.room r.native r.d0 r.d1
+  else Cert r.native r.room r.d0 r.d1
+
+instance (r : Row) : Decidable (Correct r) := by unfold Correct; infer_instance
+
+-- All six numerical fields in each row are scaled by the same 10^60.
+def splits : List Row :=
+  [ROWS]
+
+theorem all_intervals : ∀ r ∈ splits, Correct r := by decide
+
+theorem native_for_received (r : Row) (h : r ∈ splits) (x : ℝ)
+    (lo : r.r0 ≤ x) (hi : x ≤ r.r1) : |x-r.native| < |x-r.room| :=
+  interval_suffices (all_intervals r h).1 x lo hi
+
+theorem preference_for_requested (r : Row) (h : r ∈ splits) (x : ℝ)
+    (lo : r.d0 ≤ x) (hi : x ≤ r.d1) :
+    if r.preferRoom then |x-r.room| < |x-r.native| else |x-r.native| < |x-r.room| := by
+  have c := (all_intervals r h).2
+  split
+  · rename_i z
+    rw [ite_eq_left z] at c
+    exact interval_suffices c _ lo hi
+  · rename_i z
+    rw [ite_eq_right z] at c
+    exact interval_suffices c _ lo hi
+
+theorem population :
+    splits.length = 21 ∧ (splits.filter Row.sine).length = 10 ∧
+    (splits.filter Row.visible).length = 16 ∧ (splits.filter Row.preferRoom).length = 12 ∧
+    ((splits.filter Row.posChanged).map Row.degree) = [328] ∧
+    ((splits.filter (fun r => !r.visible)).map Row.degree) = [55,58,63,117,332] := by decide
+
+/-- One common published result and two distinct intermediate answers
+    prevent even a nonlinear decoder from recovering the hidden step. -/
+theorem same_end {A B : Type} {x y : A} {a b : B} (e : x = y) (d : a ≠ b) :
+    ¬ ∃ f : A → B, f x = a ∧ f y = b := by
+  rintro ⟨f,u,v⟩
+  exact d (u.symm.trans ((congrArg f e).trans v))
+
+theorem fifty_eight :
+    ¬ ∃ f : List ℕ → ℕ, f [END1] = SINE1 ∧ f [END2] = SINE2 :=
+  same_end rfl (by decide)
+
+end WindowBridge.FirstDifference
