@@ -1,0 +1,205 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The same 348? · Branchline Systems</title>
+<style>
+:root{--ink:#11283b;--muted:#47616d;--pine:#245e4c;--rust:#a13f22;--gold:#d6b56a;--sand:#fbf7ee;--line:#d7d1bf;--leaf:#e1eee7;--ui:'Segoe UI',system-ui,sans-serif;--serif:Georgia,serif}
+*{box-sizing:border-box}body{margin:0;background:#f3eee2;color:var(--ink);font:16px/1.5 var(--ui)}
+header{background:#0d1b2a;color:white}main,footer,.mast{width:min(1160px,93%);margin:auto}
+.mast,.mark,.head,.row,.change,.tools,footer,.numbers,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mast{min-height:69px;padding:14px 0}.mark{font-size:15px;letter-spacing:.052em;font-weight:700}.mark svg{width:25px;height:31px}
+small,.cap{font:700 11px/1.35 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--pine)}header small{color:#f0d799}
+h1,h2,h3,p{margin:0}h1,h2,h3{font:normal 33px/1.08 var(--serif);letter-spacing:-.035em}
+h1{font-size:clamp(39px,5.25vw,65px);margin:4px 0 13px}h1 i{color:var(--pine)}h3{font-size:24px}.head{padding:28px 0 25px}.head p{max-width:770px;font-size:17px;color:#32505d}
+a{color:var(--pine);text-underline-offset:4px}
+button,select,summary{cursor:pointer;color:var(--ink);font:600 14px/1.3 var(--ui)}
+button,select{border:1px solid #bdb7a3;border-radius:6px;background:var(--sand);padding:10px 12px;min-height:42px}
+button:hover,summary:hover{background:#f4e4bf}button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+:focus-visible{outline:3px solid #cf923f;outline-offset:3px}
+.grid{display:grid;grid-template-columns:minmax(0,1.16fr) minmax(345px,1fr);border:1px solid #d8cfb8;overflow:hidden;background:#fffdf7;border-radius:16px;box-shadow:0 8px 40px #15221e0a}
+.board{padding:24px 28px;background:#122c39;color:#fcfbef;display:flex;flex-direction:column;gap:14px}
+.board small{color:#edd494}.board .minor{color:#b4cfce}.minor{font-size:14px;color:var(--muted)}
+.panel{padding:24px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.group{display:flex;gap:5px}.group button{flex:1;padding:10px 7px;font-size:14px}
+#result{background:var(--leaf);border-left:4px solid var(--pine);padding:15px 17px}
+#result h2{font-size:31px;margin:4px 0 8px}#result p{font-size:15px}#result.warn{background:#fbeadd;border-color:var(--rust)}#result.warn small{color:var(--rust)}
+#result.unknown{background:#f3edde;border-color:#a87128}
+label.caption{font-size:14px;font-weight:600;display:block;padding-bottom:7px}.panel select{width:100%;font-size:14px}
+details{background:#fffef9;border:1px solid var(--line);margin:16px 0;border-radius:12px}
+.room{padding:24px}.room h2{margin:6px 0 10px}.room p{max-width:85ch;color:var(--muted)}
+.tools{padding:12px 0;gap:8px;justify-content:start}
+summary{padding:17px 21px;font-size:16px}
+.inside{padding:0 21px 22px;display:grid;grid-template-columns:1fr 1fr;gap:18px 24px}
+.inside p{margin:9px 0;color:#3f555e;font-size:15px}
+footer{margin:15px auto 42px;font-size:14px;color:var(--muted)}
+
+@media(max-width:970px){.board,.panel,.room{padding:17px}.head{padding:20px 0}}
+@media(max-width:825px){.grid,.inside{grid-template-columns:1fr}.mast{gap:5px}.head p{font-size:15px}}
+@media(max-width:500px){.mark{font-size:14px}.mast small{font-size:10px}.board,.room,.panel{padding:15px}.group button{font-size:13px}h2{font-size:28px}.minor{font-size:13px}.head button{display:none}}
+[hidden]{display:none!important}
+.head p{max-width:735px}.print{font-weight:600;text-decoration:none;background:var(--pine);color:white;border-radius:8px;padding:12px 18px}
+.grid{grid-template-columns:1fr 1.05fr}
+.promise{display:grid;gap:7px;margin:0 0 9px}
+.promise button{text-align:left;font-size:16px;font-weight:500;min-height:53px;display:flex;align-items:center;gap:12px}
+.promise button:before{content:"";flex-shrink:0;width:13px;height:13px;border:1px solid #90aa95;border-radius:50%}
+.promise button[aria-pressed=true]:before{background:#ffdd91;box-shadow:inset 0 0 0 3px var(--pine);border-color:#fff7e4}
+.board{justify-content:center;gap:17px}
+#badge{background:#304c59;border-radius:8px;padding:6px 12px;font-size:14px}
+.scores,.pair,#timeline,#choices{display:flex;gap:10px;align-items:stretch;font-variant-numeric:tabular-nums}
+.scores div{flex:1;padding:12px 0;border-block:1px solid #466874;color:#afdaf5;font-weight:600}
+.scores div+div{color:#ffdda6}
+.scores strong{display:block;font:61px/1 var(--serif);letter-spacing:-.04em}
+.board h2{font-size:37px;color:#ffe3a5}
+.pair div{flex:1;font-size:13px;color:#c8dedc}.pair b{display:block;font:29px var(--serif);color:white}
+#change{width:fit-content;background:#ffde9d;border-color:#ffde9d;padding:12px}
+.room{border-radius:15px;margin-top:16px;background:#fffdf7;border:1px solid var(--line)}
+.room h2{margin:14px 0}.room p{margin:10px 0}
+#timeline,#choices{margin:18px 0}
+#timeline div,#choices div{flex:1;text-align:center;padding:10px 4px;background:#e2eee3;color:#174932;border:1px solid #bacdbc;border-radius:8px;font-size:14px}
+#timeline div b,#choices div b{display:block;font:30px/1.1 var(--serif)}
+#choices .diff,#timeline .star{color:#723b1c;background:#fbe5bb;border-color:#d9ba80}
+.group{flex-wrap:wrap}.group button{padding:9px 14px;white-space:nowrap}
+.resources{display:flex;gap:18px;flex-wrap:wrap;margin:16px 0 0;font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:10px}td,th{text-align:left;border-block:1px solid var(--line);padding:6px}
+td.free{background:#d9ecda;color:var(--pine)}code{overflow-wrap:anywhere}
+@media(max-width:825px){.grid{grid-template-columns:minmax(0,1fr)}.head h1{font-size:47px}.scores strong{font-size:48px}.promise button{font-size:15px}.board h2{font-size:31px}.group button{font-size:13px;padding:8px 11px}#choices div{font-size:12px}#timeline,#choices{gap:5px}.room h2{font-size:28px}.print{font-size:14px;padding:9px 13px}}
+@media(max-width:370px){#choices{display:grid;grid-template-columns:1fr 1fr}.pair{flex-wrap:wrap}.pair>div{min-width:54px}.group button{font-size:12px}}
+
+#result{color:#173c31;border-left:4px solid #89c8a6;line-height:1.5}.promise button:before{flex:0 0 13px}
+
+</style></head><body>
+<header><div class="mast"><div class="mark"><svg viewBox="0 0 28 40" aria-hidden="true"><g fill="#dfbc6d" stroke="#dfbc6d" stroke-width="2"><path d="M5 5V34M5 27L22 10"/><circle cx="5" cy="5" r="2.6"/><circle cx="5" cy="34" r="2.6"/><circle cx="22" cy="10" r="2.6"/></g></svg>BRANCHLINE SYSTEMS</div><small>CLEAN PEACHES &nbsp; · &nbsp; FICTIONAL EXERCISE</small></div></header>
+<main>
+<section class="head"><div>
+<small>CLEAN PEACHES &nbsp; / &nbsp; Decision review</small>
+<h1>The same <i>348</i>?</h1>
+<p>A supplier says a change to the review kept every approval intact. Both reports say 348 approvals out of 720. What would you sign off on?</p></div>
+<a href="example.pdf" class="print">Printable example ↗</a></section>
+<section class="grid">
+<div class="panel">
+<small>1 &nbsp; / &nbsp; Choose the promise</small>
+<div class="promise"><button id="amount">The number of approvals stayed the same.</button>
+<button id="old">Every old approval still passes.</button>
+<button id="equal">Every order gets the same decision.</button></div>
+<small>2 &nbsp; / &nbsp; Choose your evidence</small>
+<div class="group"><button id="counts">Totals only</button><button id="pairs">Pair every case</button></div>
+<p class="minor">Each case uses the same six quote positions on the Blue and Gold sheets. An approval means the quote covering everything finishes alone.</p>
+</div>
+<div class="board">
+<div class="row"><small>3 &nbsp; / &nbsp; What follows?</small><span id="badge"></span></div>
+<div class="scores"><div>Blue<strong id="blue"></strong></div><div>Gold<strong id="gold"></strong></div></div>
+<h2 id="outcome" aria-live="polite"></h2><p id="result"></p>
+<div class="pair" id="revealed" hidden><div>Both<b id="both"></b></div><div>Only Blue<b id="lost"></b></div><div>Only Gold<b id="gained"></b></div><div>Neither<b id="neither"></b></div></div>
+<button id="change">Show the paired evidence</button>
+</div>
+</section>
+<section id="trace" class="room" hidden>
+<div class="row"><small>Inspect one order</small><div class="group"><button id="left">Only Blue</button><button id="right">Only Gold</button><button id="agree">Both</button><button id="no">Neither</button></div></div>
+<h2 id="case"></h2><div id="timeline"></div>
+<p id="why"></p><div class="row"><div class="group"><button id="previous">← Previous</button><button id="next">Next →</button></div><span class="minor" id="position"></span></div>
+<details><summary>How did the desk decide?</summary><div class="inside"><div><h3>One item at a time</h3>
+<p>Try removing each quote once in the displayed order. Keep it if some item would lose its last match. The broad quote ★ covers everything, so all rivals tested before it can go.</p><p>At its turn, ★ stays if any item has no rivals left. Otherwise ★ goes. The buyer’s actual purchasing decision is separate.</p>
+</div><div><h3>Who still matches?</h3><table><thead><tr><th>Item</th><th>Blue</th><th>Gold</th></tr></thead><tbody id="waiting"></tbody></table></div></div></details>
+</section>
+<section class="room">
+<div class="row"><small>Follow a different distinction</small><div class="group"><button id="x27">Choice 27</button><button id="x29">Choice 29</button></div></div>
+<h2>Same rule. Which choice?</h2>
+<p>Pick one rival per item on Blue. At least one of the chosen names must be tested before ★ for the broad quote to stay. Two paths give the rule <b>C or E before ★</b>.</p>
+<div id="choices"></div><p id="choice"></p>
+<p class="minor">Each path has its own test stamp in the Book of PEACHES. If the request names choice 29, a stamp for 27 cannot fill it.</p>
+</section>
+<section class="room last">
+<small>Bring the evidence</small>
+<h2>Check the case yourself</h2>
+<p>Compare <a href="blue.tsv">Blue</a> and <a href="gold.tsv">Gold</a>. Inspect the <a href="pairs.tsv">paired decisions</a>, the <a href="comparison.json">comparison receipt</a> and the <a href="choices.json">choice receipt</a>. From this folder, run <code>python3 -B audit.py</code> to reconstruct the outcomes and compare the files.</p>
+<p>This page uses a fictional example. It recomputes the review in this browser. It cannot establish the source of a real record, who approved it or which rule you should adopt.</p>
+<div class="resources"><a href="README.md">Read the walkthrough</a><a href="MAP.md">Replay map</a><a href="../claim-window/index.html">Claim Window</a><a href="https://github.com/Grativy6/lean-peaches/tree/96b29b11c300e2d243193ef14fb356c0cb8daf6e/examples/baskets">44 baskets on GitHub ↗</a></div>
+</section>
+</main>
+<footer><span>Branchline Systems &nbsp;·&nbsp; Local workshop</span><a href="README.md">Read the argument</a><a href="MAP.md">Inspect the checks</a></footer>
+<script>
+"use strict";
+const $=s=>document.getElementById(s);
+const set=(s,v)=>$(s).textContent=v;
+const toggle=(key,on)=>$(key).setAttribute('aria-pressed',String(on));
+const fields=['Plate','Cut','Finish','Delivery'];
+const sheets=[['ABE','CD','BCE','DE'],['BCD','AE','BCE','DE']];
+function waiting(group,prefix){return [...group].filter(v=>!prefix.includes(v)).join('')}
+function answer(rows,prefix){return rows.findIndex(g=>!waiting(g,prefix))}
+const byKind=[[],[],[],[]];
+function visit(prefix,left){
+ if(left.length){for(let x of left)visit(prefix+x,left.replace(x,''));return}
+ const ahead=prefix.split('★')[0],wins=sheets.map(q=>answer(q,ahead));
+ const value=Number(wins[0]>=0)+2*Number(wins[1]>=0);
+ byKind[value].push({order:prefix,ahead,wins,value})
+}
+visit('','★ABCDE');
+const [neither,lost,gained,both]=byKind.map(x=>x.length);
+set('blue',both+lost);set('gold',both+gained);
+set('both',both);set('lost',lost);set('gained',gained);set('neither',neither);
+let question='old',show=false,group=1,position=0;
+function ask(){
+ for(let k of ['amount','old','equal'])toggle(k,k===question);
+ toggle('pairs',show);toggle('counts',!show);
+ $('trace').hidden=$('revealed').hidden=!show;
+ set('change',show?'Hide the paired evidence':'Show the paired evidence');
+ set('badge',show?'Matched orders':'Totals only');
+ if(question==='amount'){
+   set('outcome','Yes, the totals agree.');
+   set('result','Both sheets approve '+(both+lost)+' orders. This promise asks only how many.');
+ }else if(!show){
+   set('outcome','Still open.');
+   set('result','The same 348 orders could have passed on both sheets. Or some approvals could have switched places. To tell, match the order labels.');
+ }else if(question==='old'){
+   set('outcome','No. '+lost+' approvals were lost.');
+   set('result','Gold drops the broad quote in '+lost+' orders where Blue kept it. One example is enough to challenge the promise.');
+ }else{
+   set('outcome','No. '+(lost+gained)+' decisions changed.');
+   set('result',lost+' approvals were lost and '+gained+' were gained. The two changes cancel in the totals.');
+ }
+ if(show)pick(1,'CD★ABE')
+}
+function pick(k,key){
+ const rows=byKind[k];group=k;
+ position=typeof key==='string'?rows.findIndex(r=>r.order===key):key;
+ const r=rows[position];
+ ['no','left','right','agree'].forEach((id,i)=>toggle(id,i===group));
+ set('case',['Neither sheet keeps ★','Only Blue keeps ★','Only Gold keeps ★','Both sheets keep ★'][k]);
+ $('timeline').replaceChildren();
+ [...r.order].forEach((x,i)=>{
+   const d=document.createElement('div'),b=document.createElement('b');
+   d.textContent=String(i+1);b.textContent=x;d.append(b);
+   if(x==='★')d.className='star';$('timeline').append(d)
+ });
+ const note=(name,w)=>w<0?name+' can still match every item.':name+' needs ★ for '+fields[w].toLowerCase()+'.';
+ set('why',note('Blue',r.wins[0])+' '+note('Gold',r.wins[1]));
+ set('position','Example '+(position+1)+' of '+rows.length+' · Original positions '+[...r.order].map(x=>'★ABCDE'.indexOf(x)+1).join(','));
+ $('previous').disabled=position===0;$('next').disabled=position+1===rows.length;
+ $('waiting').replaceChildren();
+ fields.forEach((x,i)=>{
+   const tr=document.createElement('tr'),th=document.createElement('th');
+   th.textContent=x;tr.append(th);
+   for(const data of sheets){let active=waiting(data[i],r.ahead),cell=tr.insertCell();cell.textContent=[...active].join(', ')||'None';if(!active)cell.className='free'}
+   $('waiting').append(tr)
+ });
+}
+function choice(id){
+ let rank=id;const result=[];
+ for(let row of sheets[0].slice().reverse()){
+   result.unshift(row[rank%row.length]);rank=Math.floor(rank/row.length)
+ }
+ toggle('x27',id===27);toggle('x29',id===29);$('choices').replaceChildren();
+ result.forEach((x,i)=>{
+    const el=document.createElement('div'),b=document.createElement('b');
+    if(i===2)el.className='diff';el.textContent=fields[i];b.textContent=x;el.append(b);$('choices').append(el)
+ });
+ set('choice','Blue choice '+id+' picks '+result[2]+' for finish. The group still contains exactly '+[...new Set(result)].sort().join(' and ')+'.');
+}
+for(const k of ['amount','old','equal'])$(k).onclick=()=>{question=k;ask()};
+$('pairs').onclick=()=>{show=true;ask()};$('counts').onclick=()=>{show=false;ask()};
+$('change').onclick=()=>{show=!show;ask()};
+$('previous').onclick=()=>pick(group,position-1);$('next').onclick=()=>pick(group,position+1);
+$('left').onclick=()=>pick(1,'CD★ABE');$('right').onclick=()=>pick(2,'AE★BCD');
+$('agree').onclick=()=>pick(3,0);$('no').onclick=()=>pick(0,0);
+$('x27').onclick=()=>choice(27);$('x29').onclick=()=>choice(29);
+ask();choice(27);
+</script></body></html>

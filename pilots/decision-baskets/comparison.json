@@ -1,0 +1,162 @@
+{
+  "blue_passes": 348,
+  "blue_rules": [
+    10,
+    13,
+    20,
+    24
+  ],
+  "blue_to_gold": {
+    "keeps": false,
+    "order": [
+      4,
+      5,
+      1,
+      2,
+      3,
+      6
+    ],
+    "prior_mask": 12,
+    "selection": 2
+  },
+  "boundary": "Comparison flags, order, alignment and identity are inputs. Position subtotals here are a finite replay. No conclusion about actual review history, legal clearance or who deserves an award.",
+  "changes": 48,
+  "counts_in_order": [
+    "neither",
+    "blue_only",
+    "gold_only",
+    "both"
+  ],
+  "decision": "different favorable orders",
+  "format": "same-score/1",
+  "gold_passes": 348,
+  "gold_rules": [
+    11,
+    13,
+    18,
+    20,
+    24
+  ],
+  "gold_to_blue": {
+    "keeps": false,
+    "order": [
+      2,
+      6,
+      1,
+      3,
+      4,
+      5
+    ],
+    "prior_mask": 17,
+    "selection": 2
+  },
+  "indexing": "Quote positions and selection IDs start at 1. Position 1 matches all items. Rival masks put the first rival at bit zero. Selection IDs follow increasing item masks, with the first item at bit zero.",
+  "kit_sha256": {
+    "certify.py": "8d334b42438d9f001899647ae44bf44c52940cea307139c94be3cabf5d0c6a33",
+    "check.py": "286bd496ae95e4dd37900a7c82a9f00ea2e63e984d8fd3767ae8568a51d85e27",
+    "common/AllPairs.terms": "26e273a0e89acab80b1b6f412b15000957d9705bfe50d38d518ea5d6edde25ea",
+    "common/BeforeGroups.terms": "85dbbee27b9fa1729c153572f2b3bb962dae6cb30ea2757561c27a4906fbb4e1",
+    "common/DecisionTime.terms": "01152bfbbe7e8969e96637349a753ede743f20a85262573a39af5d20a16c3534",
+    "common/EveryQuote.terms": "c7f19180e9bfcc5bbbd2174c2de6c564678fb5cd4e952a46f5f051e05b7df8f9",
+    "common/LineItems.terms": "773031105d8a2dff7c4317c612ced0b5439c3c1ce141cf8aad0839d97a3c2391",
+    "common/OmissionClock.terms": "46e39d0a6b4ccf48b66f5ea5ee128e5eb10fbc56d3ddc0d481b281c691d1712a",
+    "common/RunNames.terms": "76fbcbcffc094a97c39fb96387e80817e13ab3aa45f7f114d8d08ff03c9dd9c5",
+    "common/SameScore.terms": "050db522d5bc3c8fd6a0758b9e0b10aebe8a2567a5d4c204b440d61ce439f027",
+    "common/Vocabulary.txt": "e07a35822a00391c07e8fe8cf7fe0d00a914ee6050bc22d056d60448ed18b660",
+    "crosscheck.py": "49ce34881d41fe6b6beac1234f3b304dc1b01132635f8279f3127f9eec3d08b7",
+    "lean/SameScore.lean": "98ebbef65db881aabe569f5703eaa91c5e0d776cf648e050a4301ea49d3beb50",
+    "lean/lean-toolchain": "f11739c25d1640e2b3fda8a98af6d64e97d7b2b1c99840535587a9079b3afee7",
+    "lean/pinned/AllPairs.lean": "9d979adc9187c6da47c3e1e8aa67ca07670f30d4b82d27198eb2b8f9c40f2296",
+    "lean/pinned/BeforeGroups.lean": "389a0b2e1ff7354066bc03705fdb120d95ccf19beb0a8c8ccbf67cc4bc5ff217",
+    "lean/pinned/DecisionTime.lean": "130117c0c6764b22f41b63caedfe96cf80c90671380947bc31a5c15c2f112e68",
+    "lean/pinned/EveryQuote.lean": "5f88191d8adbe45277028519ae2c259447cd300d46c5d925887f448db9bf95ec",
+    "lean/pinned/LineItems.lean": "0a109b74bb7ca217ab6baba10a50149028c321ee3d703f303484fa6876f22b40",
+    "lean/pinned/OmissionClock.lean": "2ed9e53aa3f63df443f48e54db1be04c1aa2f910c319c1d499abcdda8bf3409f",
+    "lean/pinned/RunNames.lean": "2aeaa77897aa11253b45479a15c710ae7315557c55d41d07004353a3393c7aea",
+    "lean/pinned/TwoReadings.lean": "84e5ba93c78301e44e8d2221fc2949920d8da2375e0db2437b73e9419d6af32d",
+    "proof/Reader.lean": "e4d8ceeefe69215be77b44dd2fc2c7e001654bb215002f20635722861b4f7049",
+    "proof/Reader.v": "ba5f8fa8ca25fd61b649f211fcaff4ae6c3e7d64ebee0f4b26a7fdc7f6f0145b",
+    "proof/Turn.lean": "5b427ba84a5ee6e29ae6502378eec98f18acd79b588846fc28b71671f46316cb",
+    "proof/Turn.v": "e0becc9220fd01e2df9ce45065f093dbd06f9952a731f75e2bed294856749ad5",
+    "rocq/SameScore.v": "3c253db04df74f3046175659d29ed3cdb2572b332c61b5826cb8490cf9d7281e",
+    "rocq/pinned/AllPairs.v": "eab04430b5f24a36e1ddac49534afc8f5974ca63aba5a0787ff5b8d9c5c62c65",
+    "rocq/pinned/BeforeGroups.v": "2f6fd426b60e13ba0cd9059327ad762167b62b6e3b2ec25d94c263b37672d46b",
+    "rocq/pinned/DecisionTime.v": "7ee57f420891f7eec03b8e6acb60983c8e577176249b056ee983b61a60b7fbf4",
+    "rocq/pinned/EveryQuote.v": "072db608a076a839c21428720198e3e0a82597d20c35dca443a79ce01a3f3e01",
+    "rocq/pinned/LineItems.v": "929f4654c1d2df134a799dcca7acfd46de45fc8b8c713a2572e5d6f81227776c",
+    "rocq/pinned/OmissionClock.v": "928d40f3efccb1e6ed804ac474cb1cbaff6181d8553c365ef707b631be14b4b8",
+    "rocq/pinned/RunNames.v": "8a985693ad71d136aec812e5320998d0c99aa0b88122e7f1f2e95c231d05cbb2",
+    "rust/compare.rs": "d2cc438bb7c5a27b933e158d93b9d70ab39d36f88bd013fab9ab0f495a2fc9b1",
+    "rust/groups.rs": "8fae0fca64fbb2fd00258259cce201e249db0f3f7836572d105ff824a66250a7",
+    "verify.py": "6a752416465db9ab752b8c703f90c3719bcf593cfd8ad418d3544edd27dd9014"
+  },
+  "position_rows": "The first row places the broad quote first. Each row uses counts_in_order.",
+  "positions": [
+    [
+      120,
+      0,
+      0,
+      0
+    ],
+    [
+      120,
+      0,
+      0,
+      0
+    ],
+    [
+      84,
+      12,
+      12,
+      12
+    ],
+    [
+      24,
+      12,
+      12,
+      72
+    ],
+    [
+      0,
+      0,
+      0,
+      120
+    ],
+    [
+      0,
+      0,
+      0,
+      120
+    ]
+  ],
+  "proof_sha256": {
+    "Invoice.lean": "3b0aa695a2e5ebc3895203394cd7faac244732972c623e78c9668a17fad7eb70",
+    "Invoice.v": "940deb08a3c0230d451a60c3591dee3d61f954183442637b2496862737064b74"
+  },
+  "proved": "All four cross-counts, both directions of preservation or a concrete switch per failed direction, and the minimal groups. A supplied order also receives a verdict in each language.",
+  "request": "compare 4 1 4 1 5 0111 0101 1001 1010 0100 1011 0101 0101 0110 1000",
+  "response": "348,24,24,324 | 120,0,0,0 120,0,0,0 84,12,12,12 24,12,12,72 0,0,0,120 0,0,0,120 | switch 2 12 4,5,1,2,3,6 | switch 2 17 2,6,1,3,4,5",
+  "supplied_order": {
+    "blue": true,
+    "gold": false,
+    "order": [
+      4,
+      5,
+      1,
+      2,
+      3,
+      6
+    ],
+    "response": "set 12 blue 2 gold 0"
+  },
+  "totals": [
+    348,
+    24,
+    24,
+    324
+  ],
+  "visible_source_sha256": [
+    "8193dce38c02a29620ab337e06673ee8fa9e0eae93cb259dc794c31a7457839f",
+    "f451bf35939a2d00dd1dc24a7f6cf8965d0d0b95b4cb36527c43a5bc4cee68c7"
+  ]
+}

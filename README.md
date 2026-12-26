@@ -32,6 +32,14 @@ Now change just B's source. An independent divisor list earns **yes**. A missing
 | [Lean PEACHES](https://github.com/Grativy6/lean-peaches/blob/main/interop/SEVENTEEN.md) | See why a shared step settles the question. Replay all three projects together. |
 | [Book of PEACHES](https://github.com/Grativy6/book-of-peaches/tree/main/vectors/seventeen) | Verify the two test signatures and inspect the exact judgment they preserve. |
 
+## Did the change keep every approval?
+
+**Both versions approved 348 of 720 cases. Did they approve the same 348?** A buyer can settle the count from two totals. To check whether every old approval survived, match the cases by order.
+
+[Try the one-page review](pilots/decision-baskets/example.pdf) · [Walk through the evidence](pilots/decision-baskets/README.md) · [Replay from the price sheets](pilots/decision-baskets/MAP.md)
+
+[Download CLEAN PEACHES](https://github.com/Grativy6/clean-peaches/archive/refs/heads/main.zip), extract the folder and open **pilots/decision-baskets/index.html**. Choose the promise before revealing the paired evidence. Then follow one case through [44 decision baskets with Lean and Rocq](https://github.com/Grativy6/lean-peaches/tree/96b29b11c300e2d243193ef14fb356c0cb8daf6e/examples/baskets), [two signed choices](https://github.com/Grativy6/book-of-peaches/tree/3e6f7c70a113141ca84dde09bd946d1dcb3464d1/vectors/one-line-twice) and [a four-instruction machine](https://github.com/Grativy6/wisp-peaches/blob/654eba287ff7711dcdeb17f7db931d3624ba3655/checks/PAIRED-ORDERS.md).
+
 ## Did the answer keep the promise?
 
 A proposed position is within a few millimetres of the target. The evidence also promises a bound on an entire circle. Can you have one without the other?
